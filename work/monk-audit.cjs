@@ -1,0 +1,18 @@
+"use strict";
+const fs=require("fs"),path=require("path"),crypto=require("crypto"),assert=require("assert");
+const root=path.resolve(__dirname,"..");process.chdir(root);
+const t=require("./attributes/parsed-tables.json"),d=require("../outputs/副本与BD数据.json"),p=require("./monk-plans.json");
+const zh=JSON.parse(fs.readFileSync("work/extracted/lang/zh-CN.json","utf8")).src;const tr=s=>zh[s]||s;
+const hash=f=>crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+const source=Object.fromEntries(fs.readdirSync("outputs/recovered/core").filter(f=>f.endsWith(".gd")).map(f=>[f,hash("outputs/recovered/core/"+f)]));
+const upgrades=[1,2,4,5,7,10,15,18,22,26,30,35],ch=[1,.9,.8,.7,.6,.45,.4,.4,.3,.2,.2,.2];
+const expectedUpgradeCosts=[1,2,3,4,5,6,9,12].map(n=>({to:n,firstAttemptOnly:upgrades.slice(0,n).reduce((a,b)=>a+b,0),expectedFlame:upgrades.slice(0,n).reduce((a,b,i)=>a+b/ch[i],0),statMultiplier:1+.05*n}));
+const ordinary=t.kit_data.TALENTS;
+const plans=Object.fromEntries(Object.entries(p.plans).map(([main,x])=>[main,x.order.map((id,i)=>({point:i+1,id,name:tr(ordinary[id].name),board:ordinary[id].path,requiredInBoard:ordinary[id].req,description:tr(ordinary[id].desc),tok:ordinary[id].tok}))]));
+const skills=Object.fromEntries(Object.entries(t.skill_data.SKILLS).filter(([id,v])=>v.cls==="monk").map(([id,v])=>[id,{...v,name:tr(v.name),desc:tr(v.desc)}]));
+const bosses=d.stages.filter(s=>s.diff===0&&[4,7].includes(s.depth)).map(s=>({zone:s.zone,depth:s.depth,name:s.zoneName,levels:s.levels,waves:s.waves,infusion:s.infusion,mobs:s.mobs.filter(m=>m.kind==="final").map(m=>({...m,abilities:m.abilities.map(id=>({id,...t.desk_data.EABIL[id]}))}))}));
+const sigils=Object.fromEntries(Object.entries(t.sigil_data.SIGILS).filter(([id,v])=>v.cls.includes("monk")&&v.t===3).map(([id,v])=>{const u=t.wiki_data.UNIQUES[v.fx.slice(2)];return [id,{...v,name:tr(u.name),desc:tr(u.desc),rules:u.rules,fx:u.fx,tok:u.tok,mods:u.mods}]}));
+const artifact={date:"2026-12-10",version:d.version,pckSHA256:d.pckSHA256,sourceSHA256:source,expectedUpgradeCosts,plans,skills,bosses,sigils,explicitLimits:["Recovered client offline mechanics, not live server or leaderboard","Checkpoint equipment is a controlled generated pool, not a self-found promise","Campaign limitations are in each test record; no online character or credentials read"],craftBands:t.forge_data.BASE_BANDS.map(([il,name],i)=>({il,name:tr(name),small_taz:t.forge_data.BAND_TAZ[i],ash:t.forge_data.BAND_ASH[i]}))};
+assert.equal(artifact.skills.mk_rising.lvl,16);assert.equal(artifact.skills.mk_pillar.lvl,32);assert.equal(bosses.length,20);assert.equal(plans.titan.length,70);
+fs.writeFileSync("outputs/武僧开荒-机制核对.json",JSON.stringify(artifact,null,2));
+console.log(JSON.stringify({sourceCount:Object.keys(source).length,skills:Object.keys(skills).length,bosses:bosses.length,expectedUpgradeCosts},null,2));

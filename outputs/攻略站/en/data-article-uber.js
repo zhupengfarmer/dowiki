@@ -1,0 +1,1 @@
+window.WIKI_CHUNKS["article-uber"]={"article":{"id":"uber","title":"Uber maps","icon":"sigil_primal","group":"Endgame","lead":"Uber Void Devourer, daily Primal Sigil, two shell rounds and Wrath mechanics.","route":"world/uber","image":"../assets/2d728f41eba3f651.png","sections":[]}};

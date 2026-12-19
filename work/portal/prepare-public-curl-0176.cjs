@@ -1,0 +1,1 @@
+const fs=require('fs'),path=require('path'),p=path.join(__dirname,'test-live-0176.cjs');let s=fs.readFileSync(p,'utf8');s=s.replace("async function wait(expr)","const fetch=require('./public-fetch-curl.cjs')(path.join(root,'work/tests/game-update-0176-public-http'));\nasync function wait(expr)");fs.writeFileSync(path.join(__dirname,'test-live-curl-0176.cjs'),s);

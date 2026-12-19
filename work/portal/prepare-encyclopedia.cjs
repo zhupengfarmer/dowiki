@@ -1,0 +1,4 @@
+'use strict';
+const fs=require('fs'),path=require('path'),file=path.join(__dirname,'updates.json'),all=JSON.parse(fs.readFileSync(file));
+if(all[0].siteVersion!=='1.8.0')all.unshift({id:'wiki-1.8.0',date:'2026-12-11',siteVersion:'1.8.0',gameVersion:'0.53.170',title:'百科关联、词缀范围与材料地图反查',summary:'补齐技能效果关联、装等词缀查询、材料来源和地图奖励，修正定向掉落与技能名称。',tags:['百科完善','词缀查询','材料反查'],changes:[{type:'新增',text:'技能与辅助、装备、纹章、升华、星盘节点和状态的分组双向关联；技能逐级效果与实际标签。',route:'classes/skill/r_hail'},{type:'新增',text:'按数值装等、部位、职业、品质、词条条件和强化查询属性范围，单独展示战斗上限。',route:'tools/affixes'},{type:'新增',text:'基础材料每怪概率、用途与配方消耗，反查符合等级的地图和钥匙要求。',route:'tools/acquisition'},{type:'更新',text:'210 个难度关卡补充钥匙、数值装等、基础经验参考和每波结算的金币收益。',route:'world'},{type:'修正',text:'取消已停用的首领定向掉落引导，修正部分敌人技能名称，统一游侠升华称谓。',route:'enemies/ability/AirWarlordDamageUp'},{type:'新增',text:'属性词典直达入口、状态持续与层数、生活节点前置、十项常见问题。',route:'guide/faq'}]});
+fs.writeFileSync(file,JSON.stringify(all,null,2)+String.fromCharCode(10));

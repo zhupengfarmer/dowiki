@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'../..'),fixture=path.join(root,'work/tests/endgame-release-20261212'),pkg=path.join(fixture,'package'),{createWikiServer}=require(path.join(pkg,'server.cjs')),log=path.join(root,'work/logs/endgame-wiki-20261212/package-validation.json');
+const checks=[];function check(name,pass){assert.ok(pass,name);checks.push({name,pass:true});}
+let server;const open=async()=>{server=createWikiServer({root:path.join(pkg,'public'),dataDir:path.join(fixture,'stats'),trustedProxyCidrs:''});await new Promise(r=>server.listen(0,'127.0.0.1',r));return 'http://127.0.0.1:'+server.address().port;};
+async function main(){try{let base=await open();const d={window:{}};vm.runInNewContext(await(await fetch(base+'/data.js')).text(),d);check('Packaged website version',d.window.WIKI_DATA.updates[0].siteVersion==='1.12.0'&&d.window.WIKI_DATA.expansion.siteVersion==='1.12.0');check('All endless layers packaged',d.window.WIKI_DATA.endgame.endless.layers.length===2000);
+for(const route of ['/','/updates/','/queue-monitor/','/guide/systems/zenith/','/world/uber/','/world/endless/','/guide/systems/combat/','/guide/knight/7/','/guide/monk/7/','/guide/elementalist/7/','/guide/assassin/7/','/guide/mage/7/','/guide/ranger/7/'])check('Packaged route '+route,(await fetch(base+route)).status===200);
+const h=await(await fetch(base+'/updates/')).text();check('Static updates queue card removed',!h.includes('class="update-queue"')&&!h.includes('id="server-queue"'));
+check('Website has no Steam account provider',!fs.readFileSync(path.join(pkg,'server.cjs'),'utf8').includes('SteamAccountAuth'));
+const before=await(await fetch(base+'/api/site-stats')).json();for(let i=0;i<5;i++)await fetch(base+'/api/queue-status');const after=await(await fetch(base+'/api/site-stats')).json();check('Queue reads do not change statistics',before.pageViews===after.pageViews&&before.uniqueIps===after.uniqueIps);
+const id=crypto.randomUUID();for(let i=0;i<2;i++)await fetch(base+'/api/site-stats',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})});const stats=await(await fetch(base+'/api/site-stats')).json();check('Visit statistics idempotent',stats.pageViews===1&&stats.uniqueIps===1);
+for(const route of ['/steam-account.json','/authenticator.maFile','/steam-helper-client.cjs'])check('Private collector path not served '+route,(await fetch(base+route)).status===404);
+await new Promise(r=>server.close(r));base=await open();check('Statistics survive packaged service restart',(await(await fetch(base+'/api/site-stats')).json()).pageViews===1);
+}finally{if(server?.listening)await new Promise(r=>server.close(r));}
+fs.writeFileSync(log,JSON.stringify({siteVersion:'1.12.0',total:checks.length,passed:checks.length,checks},null,2));console.log(JSON.stringify({total:checks.length,passed:checks.length}));}main().catch(e=>{console.error(e);process.exitCode=1;});

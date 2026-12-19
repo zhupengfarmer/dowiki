@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs'),path=require('path'),{readAll,split}=require('./split-bootstrap-1191.cjs'),site=path.resolve(__dirname,'../../outputs/攻略站');
+const text='配装新增装备原职业选项，元素词条按当前角色与装备原职业合并筛选；修正末日唤者通用装备词条的职业筛选。旧配装的宠物伤害魔盒数值随版本自动迁移一次，保留历史取整结果。收款码下方新增感谢捐赠说明。';
+const eng='The planner now lets you choose the original item class and combines its damage types with your current class. Fixed Doomcaller filtering for generic gear affixes. Pet damage Cube values in older builds migrate once to the new version, preserving historical rounding. Added a donation thank-you note below the payment QR code.';
+const record={type:'网站调整',text,route:'planner'};
+const file=path.join(__dirname,'updates.json'),records=JSON.parse(fs.readFileSync(file)),existing=records[0].changes.find(c=>c.route==='planner');if(existing)Object.assign(existing,record);else records[0].changes.push(record);fs.writeFileSync(file,JSON.stringify(records,null,2));
+const w=readAll(site);w.WIKI_DATA.updates=records;
+for(const g of Object.values(w.WIKI_DATA.guides))for(const ph of g.phases)for(const item of ph.adjust||[])if(item.title==='0.53.180 生存与投入')item.text=item.text.replace('吸血按单来源每次最多 500 基础生命','本次限额吸血来源每次最多回复 500 基础生命');
+split(site,'zh-CN',false,w);
+const manualFile=path.join(__dirname,'i18n/manual.json'),manual=JSON.parse(fs.readFileSync(manualFile));manual[text]=eng;manual['网站调整']='Website improvements';fs.writeFileSync(manualFile,JSON.stringify(manual,null,2));
+console.log('Release history includes crafting filters and donation note');

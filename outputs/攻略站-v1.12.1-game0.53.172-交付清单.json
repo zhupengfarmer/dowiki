@@ -1,0 +1,31 @@
+{
+  "statsDatabaseIncluded": false,
+  "assets": 1337,
+  "gameVersion": "0.53.172",
+  "tests": {
+    "browser": 31,
+    "runtime": 33600,
+    "public": 13
+  },
+  "date": "2026-12-12",
+  "packages": [
+    {
+      "kind": "发布包",
+      "files": 4875,
+      "bytes": 43285858,
+      "sha256": "3456894fd8bc1915eb6f77ed813453561a2173ab9064fa9f9c34706a2752c794",
+      "file": "攻略站-v1.12.1-game0.53.172-发布包.zip"
+    },
+    {
+      "kind": "服务部署包",
+      "files": 4882,
+      "bytes": 43368303,
+      "sha256": "6a11c6add2ef99cdcaccfb8b297786825a85820c9cc15a320c6ee280e5ef4dac",
+      "file": "攻略站-v1.12.1-game0.53.172-服务部署包.zip"
+    }
+  ],
+  "publicOnly": true,
+  "deployed": true,
+  "siteVersion": "1.12.1",
+  "deployedAt": "2026-12-12T11:32:59Z"
+}

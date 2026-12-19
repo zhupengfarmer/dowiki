@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),root=path.resolve(__dirname,'../..'),logs=path.join(root,'work/logs/game-update-20261215');
+function adapt(from,to,fn){let s=fs.readFileSync(path.join(__dirname,from),'utf8');s=s.replaceAll('game-update-20261214b','game-update-20261215').replaceAll('game-update-0176','game-update-0177').replaceAll('check-update-0176','check-update-0177').replaceAll('0.53.176','0.53.177').replaceAll('1.19.0','1.20.0');if(fn)s=fn(s);fs.writeFileSync(path.join(__dirname,to),s);}
+adapt('test-planner-update-0176.cjs','test-planner-update-0177.cjs',s=>s.replace(/^function boardBuild\(\).*$/m,`function boardBuild(){const p=require('./split-bootstrap-1191.cjs').readAll(options.root).WIKI_DATA.guides.knight.phases[3],s=C.blank('knight');s.l=p.level;s.st=[...p.boards];while(s.st.length<4)s.st.push('');for(const n of p.nodes){const id=n.id.replace(/^node:/,'');if(d.talents[id]?.special)s.sp.push(id);else s.tp[id]=n.rank;}return C.normalize(d,s);}`));
+adapt('test-planner-engine-parity-0176.cjs','test-planner-engine-parity-0177.cjs');
+adapt('test-bootstrap-sweep-1191.cjs','test-bootstrap-sweep-0177.cjs',s=>s.replaceAll('bootstrap-1191','game-update-20261215').replace('sweep-validation.json','sweep-validation.json'));
+adapt('test-bootstrap-cache-1192.cjs','test-bootstrap-cache-0177.cjs',s=>s.replaceAll('bootstrap-1191','game-update-20261215').replaceAll('1.19.2','1.20.0'));
+adapt('test-planner-fan-pet-0176.cjs','test-planner-fan-pet-0177.cjs',s=>s.replace("logs=path.join(root,'work/logs/planner-fan-pet')","logs=path.join(root,'work/logs/game-update-20261215')").replace("path.join(logs,'shared-build.json')","path.join(root,'work/logs/planner-fan-pet/shared-build.json')"));
+let s=fs.readFileSync(path.join(__dirname,'test-bootstrap-1192.cjs'),'utf8').replaceAll('bootstrap-1191','game-update-20261215').replaceAll('1.19.2','1.20.0');
+s=s.replace(/function normalizeOriginal\(value\)\{[^\n]+\}/,'function normalizeOriginal(value){return value;}');
+s=s.replace('Object.entries(original.chunks.guides.guides)','Object.entries(original.data.guides)');
+fs.writeFileSync(path.join(__dirname,'test-bootstrap-0177.cjs'),s);
+for(const locale of ['zh-CN','en']){const w=require('./split-bootstrap-1191.cjs').readAll(path.join(root,'outputs/攻略站',locale==='en'?'en':''));fs.writeFileSync(path.join(logs,locale+'-original.json'),JSON.stringify({data:w.WIKI_DATA,chunks:w.WIKI_CHUNKS}));}

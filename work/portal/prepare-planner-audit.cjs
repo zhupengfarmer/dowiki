@@ -1,0 +1,4 @@
+const fs=require('fs');let src=fs.readFileSync('work/portal/audit-all-page-styles-bilingual.cjs','utf8').replace("work/logs/i18n-final-20261213","work/logs/planner/all-pages");src=src.replace("if(state.ready&&state.route===item.route)break;","if(state.ready&&state.route===item.route&&(item.route!=='planner'||await c.evaluate('!!document.querySelector(\".pl-toolbar\")')))break;");src=src.replace("const c=await connect();await c.call", "const c=await connect();await c.call");
+// The planner name is user input. Use a clean draft for language acceptance.
+src=src.replace("c.events.exceptions.length=0;c.events.network.length=0;await c.call('Page.navigate'", "c.events.exceptions.length=0;c.events.network.length=0;if(item.route==='planner'){await c.evaluate('try{localStorage.removeItem(\"dungekon-planner.draft\")}catch{}');}await c.call('Page.navigate'");
+fs.writeFileSync('work/portal/audit-all-pages-planner.cjs',src);

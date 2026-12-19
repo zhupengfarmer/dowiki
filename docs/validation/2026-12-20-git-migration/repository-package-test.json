@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "sourceCommit": "606446809f186f4113fc32132668994a198cb75a",
+  "siteVersion": "1.23.0",
+  "gameVersion": "0.53.180",
+  "filesVerified": 12946,
+  "engineVector": "basic",
+  "archiveBytes": 114270782,
+  "sha256": "a7e2d12aff37a54a13055e6e4b21aa28eba139dc100eb9f61b1f4e560e9f230f"
+}

@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+const file=path.join(__dirname,'planner.js');let js=fs.readFileSync(file,'utf8');
+if(!js.includes('function damageTypeLabel'))js=js.replace('function skillPanel()',"function damageTypeLabel(v){return v.damageTypes?.length?v.damageTypes.map(t=>d.ui.elem[t]||t).join(' / '):L('增益 / 功能','Buff / utility');}\nfunction skillPanel()");
+js=js.replace("v?d.ui.elem[v.type]+' · '+levelText(v.lvl)","v?damageTypeLabel(v)+' · '+levelText(v.lvl)");fs.writeFileSync(file,js);
+const calc=path.join(__dirname,'planner-calculation.js');let source=fs.readFileSync(calc,'utf8');
+source=source.replace("statusLine()+'</p><div class=\"pl-calc-fields\">'","statusLine()+'</p><details class=\"pl-calc-options\"><summary>'+L('调整目标、装备取值与战斗条件','Adjust target, gear rolls & combat conditions')+'</summary><div class=\"pl-calc-fields\">'");
+source=source.replace("+'</div></details><p class=\"pl-note\">'+L('每个技能从相同快照", "+'</div></details></details><p class=\"pl-note\">'+L('每个技能从相同快照");
+source=source.replace("t.group==='enemy'&&!c.status[id]","t.group==='enemy'&&t.max>0&&!c.status[id]");
+fs.writeFileSync(calc,source);
+console.log('Calculation display polished');

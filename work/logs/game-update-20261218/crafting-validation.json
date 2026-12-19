@@ -1,0 +1,7 @@
+{
+  "pass": true,
+  "checks": 241,
+  "nativeClassPairs": 49,
+  "statsClassPools": 62,
+  "simulationVectors": 20
+}

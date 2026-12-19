@@ -1,0 +1,1 @@
+const fs=require('fs');let s=fs.readFileSync('work/speed-boundary-lab.gd','utf8');s=s.slice(0,s.indexOf('func _init('))+fs.readFileSync('work/regen-boss-lab-body.gd','utf8');fs.writeFileSync('work/regen-boss-lab.gd',s);fs.writeFileSync('work/tests/knight-runtime/regen-boss-lab.gd',s);

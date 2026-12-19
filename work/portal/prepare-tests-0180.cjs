@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+fs.copyFileSync(path.join(__dirname,'test-planner-ultimate-0179.gd'),path.join(__dirname,'test-planner-ultimate-0180.gd'));
+let s=fs.readFileSync(path.join(__dirname,'test-coffee-preview.cjs'),'utf8');
+s=s.replace("revision=process.env.COFFEE_TEST_REV||''","revision='1.23.0'").replaceAll('coffee-preview-20261218','coffee-0180-20261218').replaceAll('codex-clipboard-56d30e48-4781-41db-a2c9-08d77e0cb333.png','codex-clipboard-91143e00-02cf-468b-b3b4-834e5bab4c2e.png');
+const captureStart=s.indexOf(" const capturePath="),captureEnd=s.indexOf('\n let calls=',captureStart);if(captureStart<0||captureEnd<0)throw Error('Capture anchor');s=s.slice(0,captureStart)+s.slice(captureEnd);
+s=s.replace("const realOrigin='http://127.0.0.1:4195';","mode='offline';offset+=60001;const realOrigin=origin;");
+s=s.replace("if(await c.evaluate('!!document.querySelector(\"[data-coffee-updated]\").textContent.includes(\":\")'))break;","if(await c.evaluate('document.querySelector(\".coffee-live\").hidden'))break;");
+s=s.replace("ok(label.removed,'removed popover copy');","ok(label.removed,'removed popover copy');const thanks=await c.evaluate('(()=>{const p=document.querySelector(\".coffee-thanks\"),q=document.querySelector(\".coffee-pay\"),r=p.getBoundingClientRect(),qr=q.getBoundingClientRect();return {text:p.textContent,below:r.y>=qr.bottom,visible:r.height>0,natural:document.querySelector(\".coffee-pay img\").naturalWidth};})()');ok(thanks.below&&thanks.visible&&thanks.natural===279&&thanks.text===(locale?'Thank you for your donation. It helps improve our servers and build more guide sites.':'感谢捐赠，用于提升服务器品质，创建更多攻略站'),'donation note under the supplied QR '+locale+width);");
+fs.writeFileSync(path.join(__dirname,'test-coffee-0180.cjs'),s);
+console.log('Prepared current QR / bilingual donation regression');

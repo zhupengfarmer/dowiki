@@ -1,0 +1,1024 @@
+人形	Humanoid
+构装体	Construct
+地图 关卡 副本	map stage dungeon
+装等与词缀查询	Item level & affixes
+材料获取与用途	Material sources & uses
+词缀 装备 数值装等 强化 范围	affixes equipment item level enhancement ranges
+掉落 概率 地图 材料 来源	drops chance maps materials sources
+武器 钥匙 药水 血月 问题	weapons keys potions Bloodmoon questions
+减速 冰冷 触发 来源 符文 纹章 增益 健康 受伤	slow chill trigger source runes sigils buffs healthy injured
+商城总览	Shop overview
+每一次深入，	Every descent,
+都有迹可循。	a clearer path.
+从第一把武器，到血月的最后一战。	From your first weapon to the final Bloodmoon battle.
+你的装备、构筑与冒险指南，都在这里。	Your guide to equipment, builds and adventure.
+开始你的冒险	Start your adventure
+查阅游戏百科	Explore the Wiki
+血月冒险指南	Bloodmoon field guide
+70 级 · 第三难度	Level 70 · Third difficulty
+回血首领、远程怪组、	Regenerating bosses, ranged packs,
+第三难度攻关要点。	and your route through the third difficulty.
+打开血月手册 →	Open the Bloodmoon guide →
+先安排材料，再动手	Plan your materials first
+找到防护缺口	Find gaps in your defenses
+看看离满级还有多远	Track your progress to level 70
+最近更新 ·	Latest update ·
+共	Total:
+个结果	results
+职业筛选包含通用内容 · 点击词条查看效果适配	Class filters include universal items · Open an entry for compatibility
+没有找到对应词条	No matching entries
+← 上一页	← Previous
+下一页 →	Next →
+所需等级	Required level
+装备部位	Equipment slot
+品质	Rarity
+秒	sec
+资源消耗	Resource cost
+资源获得	Resource gained
+伤害类型	Damage type
+上限	Cap
+施放距离	Cast range
+米	m
+施放停留	Cast delay
+最大等级／层数	Maximum rank / stacks
+本盘普通点需求	Normal points required on this board
+星盘类别	Board type
+适用职业	Usable by
+有效技能等级	Effective skill level
+节点等级	Node rank
+可以出现的装备部位	Available equipment slots
+制作材料	Crafting materials
+培养要点	Progression tips
+解锁后在宠物界面设为出战。重复获取提升星级，最高 5 星。优先使用现有能服务当前构筑的宠物。	After unlocking a pet, set it as active in the pet menu. Duplicate copies raise its star rank, up to 5 stars. Use an available pet that supports your current build.
+独门本领：	Unique ability:
+查看效果说明	View effect details
+复制链接 ↗	Copy link ↗
+效果说明	Effect details
+词条信息	Entry information
+关联词条	Related entries
+继续探索	Keep exploring
+把词条用进构筑	Build around this effect
+了解效果后，查看职业攻略中的推荐搭配与阶段操作。	See the class guides for recommended combinations and step-by-step progression.
+查看开荒指南 →	Open leveling guides →
+点图标查看效果 · 数字为投入等级	Click an icon for details · Numbers show allocated ranks
+行 ·	row ·
+左	Left
+中	Middle
+右	Right
+第	#
+层 ·	layer ·
+10 级免费核心	Free core at level 10
+选择你的冒险方式	Choose your adventure
+六大职业，十八条升华路线。先认识职业，再搭配你的技能与星盘。	Six classes and eighteen Ascendancy paths. Explore each class, then choose your skills and star boards.
+了解职业 ↗	Explore class ↗
+技能与成长资料	Skills & progression
+开荒攻略 →	Leveling guide →
+职业机制	Class mechanic
+可用武器	Usable weapons
+升华路线	Ascendancy paths
+职业技能	Class skills
+关联状态	Related statuses
+世界与副本	World & dungeons
+十个区域、三种难度，及血月通关后的至尊与无尽地图。	Ten zones, three difficulties, plus Uber and Endless maps beyond Bloodmoon.
+难度 0	Difficulty 0
+适合 1–70 级成长，优先在高效率地图升级。	Level from 1–70. Prioritize maps you can clear efficiently.
+建议到达 70 后推进，逐步整理后期配装。	Recommended after level 70. Build up your endgame equipment as you progress.
+70 级攻关，关注回血首领与远程怪组。	Level 70 progression. Prepare for regenerating bosses and ranged enemy packs.
+7 个关卡 · 3 种难度	7 stages · 3 difficulties
+按难度与关卡查看怪物强度。生命与基础伤害按地图敌人等级列出。	Compare enemies by difficulty and stage. HP and base damage use the enemy levels of the selected map.
+敌人等级	Enemy level
+遭遇波次	Encounter waves
+精英基础几率	Base elite chance
+怪物与首领	Monsters & bosses
+小怪	Regular enemy
+随机怪组 · 不一定每场出现	Random pack · May not appear every run
+固定怪组	Fixed pack
+基础伤害	Base damage
+点击敌人查看技能与出现地图	Open an enemy to view its skills and locations
+同一关卡的不同敌人等级对应不同数值；实际承伤还会受到暴击、技能、防御和抗性的影响。	Stats vary with enemy level within a stage. Actual damage taken also depends on critical hits, skills, defenses and resistances.
+每一步，都有明确方向	A clear plan for every level
+从 0 级开始，准备你的技能、装备与成长资源。	Start at level 0 and plan your skills, equipment and resources.
+冒险系统手册	Game systems handbook
+阅读手册 ↗	Read guide ↗
+健康伤害	Damage to Healthy enemies
+目标生命 > 80%	Target HP > 80%
+受伤伤害	Damage to Injured enemies
+目标生命 < 30%	Target HP < 30%
+远距伤害	Damage to distant enemies
+距离 > 6 米	Distance > 6 m
+精英／首领伤害	Elite / boss damage
+精英、稀有、首领目标	Elite, Rare and Boss targets
+对易伤目标伤害	Damage to Vulnerable enemies
+目标已有易伤	Target is Vulnerable
+对流血目标伤害	Damage to Bleeding enemies
+目标已有流血	Target is Bleeding
+对中毒目标伤害	Damage to Poisoned enemies
+目标已有中毒	Target is Poisoned
+对燃烧目标伤害	Damage to Burning enemies
+目标已有燃烧	Target is Burning
+对静电目标伤害	Damage to Static enemies
+目标已有静电	Target has Static
+对硬控目标伤害	Damage to crowd-controlled enemies
+眩晕、冻结、踉跄	Stunned, Frozen, Staggered
+对减速目标伤害	Damage to Slowed enemies
+冰冷、迟钝、定身、枷锁	Chilled, Dazed, rooted, Shackled
+其他已满足条件增伤	Other active conditional bonuses
+仅填适用于本段的额外条件	Only include extra conditions that apply to this hit
+伤害基数	Base damage
+本段技能系数 %	Skill coefficient %
+通用增伤 %	Generic damage bonus %
+对应属性增伤 %	Matching damage-type bonus %
+全伤害增幅组 %	All-damage multiplier group %
+技能类别组增伤 %	Skill-category bonus group %
+暴击率 %	Critical chance %
+额外暴击伤害 %	Additional critical damage %
+目标对应防御值	Target's applicable defense
+玩家等级	Player level
+试配一条直接命中	Calculate a direct hit
+逐项填写词条，按目标状态自动计入条件增伤	Enter your bonuses. Conditional damage is included automatically from the target's state.
+本次命中的目标	Target of this hit
+目标当前生命 %	Current target HP %
+与目标距离（米）	Distance to target (m)
+精英／稀有／首领	Elite / Rare / Boss
+已有易伤	Already Vulnerable
+状态另乘 ×1.30	Separate status multiplier ×1.30
+硬控：眩晕／冻结／踉跄	CC: Stunned / Frozen / Staggered
+减速／定身／枷锁	Slowed / rooted / Shackled
+条件增伤词条 · 分开输入 %	Conditional damage bonuses · Enter each separately %
+当前生效条件增伤	Active conditional bonus
+同组相加后统一乘算。健康与受伤由目标血量判断，不能同时生效；恰好 80%、30% 或 6 米均不满足对应条件。定身也能满足减速增伤。	Bonuses in this group add together before multiplication. Healthy and Injured depend on target HP and cannot both apply. Exactly 80%, 30% or 6 m does not meet the corresponding condition. Roots also satisfy Slowed damage bonuses.
+平均单段直接伤害	Expected damage per direct hit
+普通命中 / 暴击命中	Normal hit / Critical hit
+目标防御减伤	Target defense reduction
+适用于本段直接命中，不适用于普通荆棘反伤或巨像独立触发。按平均浮动 ×1 估算，防御减伤按万分比取整；实际伤害还会分步取整，极低伤害按至少 1 点结算。单段多目标需逐个结算，防御填本段对应的目标护甲或魔抗。	Applies to this direct hit, not ordinary Thorns retaliation or independent Colossus procs. Uses the average damage roll ×1 and rounds defense reduction to basis points. Actual damage also rounds at intermediate steps, with a minimum of 1. Calculate each target separately; enter the target's Armor or Magic Resistance for this damage type.
+生效 +	Active +
+未满足	Inactive
+在当前数值上再增加 20%：对应属性增伤约提升	Adding another 20% at the current values: matching damage-type bonus increases this hit by about
+%；技能类别组增伤约提升	%; skill-category bonus increases it by about
+%。仅对本段命中有效。	%. Applies only to this hit.
+COMBAT CODEX / 战斗手册	COMBAT CODEX
+从公式到配装	From damage formulas to builds
+含药水与主副星盘	Including potions and star boards
+伤害从哪里来	Damage sources
+词条收益计算	Comparing damage bonuses
+防御与生存	Defense & survival
+药水与回复	Potions & recovery
+阅读目录 /	Contents /
+章	chapters
+骑士开荒指南 →	Knight leveling guide →
+武僧开荒指南 →	Monk leveling guide →
+继续构筑你的 BD	Keep improving your build
+本页目录	On this page
+接着阅读	Read next
+基本技	Strike
+强技 · 5 级	Power · Level 5
+绝技① · 10 级	Art 1 · Level 10
+绝技② · 20 级	Art 2 · Level 20
+持续培养已装备技能石	Keep leveling your equipped skill gems
+或	or
+级	level
+元素使开荒指南	Elementalist leveling guide
+元素师 · 元素使	Elementalist
+每个技能只有 1 个辅助槽；图中的“或”表示替代选项。按操作清单在对应等级切换，保留旧技能石。	Each skill has 1 support socket. “Or” indicates alternatives. Follow the checklist to switch at the listed level, and keep your old skill gems.
+主星盘 ＋ 三个副星盘	Main board + three sub boards
+主盘普通点 15	15 normal points on the main board
+总普通点 30	30 total normal points
+总普通点 50	50 total normal points
+展开本阶段完整星盘点位	Show the full board allocation for this phase
+同部位适配后再绑定。同名特效不叠加；优先保留当前有效词条与高底伤。	Bind only to a compatible item in the correct slot. Identical named effects do not stack. Prioritize useful affixes and high base damage.
+辅助 · 宠物 · 护符 · 强化 · 药水 · 生活	Supports · Pets · Charms · Enhancement · Potions · Life tree
+刺客开荒指南	Assassin leveling guide
+连击 · 终结 · 隐匿	Combo points · Finishers · Stealth
+法师开荒指南	Mage leveling guide
+游侠开荒指南	Ranger leveling guide
+武僧开荒指南	Monk leveling guide
+骑士开荒指南	Knight leveling guide
+W I K I ／ 地下城冒险手册	W I K I ／ ADVENTURER’S CODEX
+0 → 70 · 血月备战	0 → 70 · Bloodmoon preparation
+0 → 70 → 血月	0 → 70 → Bloodmoon
+为冒险者整理，陪你走得更远。	Made by adventurers, for your next descent.
+非官方玩家资料站 · 游戏图像与名称归原作者所有	Unofficial fan Wiki · Game images and names belong to their creators
+简体中文 · 网站	English · Site
+· 游戏	· Game
+回到顶部	Back to top
+资料载入失败	Could not load data
+请检查网络后刷新页面重试。	Check your connection and refresh the page.
+这条道路还未探索	Page not found
+请通过导航或搜索打开词条。	Use the navigation or search to find an entry.
+搜索结果 ·	Search results ·
+输入名称开始查找	Enter a name to search
+↑↓ 选择　Enter 打开　Esc 关闭	↑↓ Select · Enter Open · Esc Close
+商城商品	Shop product
+系统手册	Systems guide
+世界地图	World map
+暂时没有找到	No results yet
+试试“升龙”“战旗”“纹章”或“泰坦”。	Try “Rising Fist”, “Banner”, “Sigil” or “Titan”.
+已加入收藏	Page saved
+已取消收藏	Page removed
+词条链接已复制	Entry link copied
+可复制浏览器地址栏分享此词条	Copy the browser address to share this entry
+专属改动与适配辅助	Dedicated modifiers & compatible supports
+按标签或栏位生效	Applies by tag or skill slot
+触发施放	Triggered casts
+基础与衍生技能	Base & derived skills
+状态效果	Status effects
+无节点上限；	No node cap;
+法力 · 燃烧 · 召唤	Mana · Burning · Summons
+承伤不足时的备用点序	Alternative allocation if you cannot survive
+展开本阶段防护盘完整点序	Show the full defensive board allocation
+先检查药水、生命、回复与对应抗性。仍不能稳定清完整图时，再按此点序重排；生存够用继续主线盘。备用盘会替换原盘效果，不与主线叠加。	Check potions, HP, recovery and relevant resistances first. If you still cannot clear the whole map reliably, use this allocation. Keep the main setup when survival is sufficient. This alternative replaces the original boards; their effects do not stack.
+主盘 → 副盘	Main board → Sub boards
+特殊节点顺序	Special-node order
+完整普通点顺序	Full normal-node order
+弓箭 · 标记 · 猎场	Bow · Marks · Hunting grounds
+本阶段未投入	Not allocated in this phase
+过渡装：好武器以 +3、防具 +1 为整备上限，能推进就保留材料。	For temporary equipment, budget up to +3 on a good weapon and +1 on armor. Save materials if you can already progress.
+40～50 级对路底材可整备一轮；只修无效词条，避免过度强化马上要替换的装备。	At levels 40–50, improve a suitable base item. Replace ineffective affixes and avoid heavy investment in equipment you will soon replace.
+65 级后卡关：好武器可追加到 +6，防具按需 +3。留出 70 级换装和绑定资源。	If stuck after level 65, consider +6 on a good weapon and +3 on armor as needed. Reserve resources for level-70 replacements and Sigil binding.
+血月卡关：武器 +9、防具 +6 为预算上限，先把当前瓶颈处理好。	If stuck in Bloodmoon, budget up to +9 on weapons and +6 on armor. Address the current bottleneck first.
+开荒	Leveling
+快速 70	Fast leveling to 70
+第三难度 · 血月	Third difficulty · Bloodmoon
+配装与资源	Equipment & resources
+本阶段，按这个顺序做	Follow this order in this phase
+培养至 GL	Level to GL
+· 有效等级	· Effective level
+20 级开放	Unlocks at level 20
+适配辅助有就用	Use compatible supports as available
+图中为阶段结束时的技能配置。按上方操作顺序在对应等级替换；新石需培养，旧石保留。	The diagram shows the setup at the end of the phase. Follow the actions above to swap at the appropriate level. Level new gems first and keep the old ones.
+10 级免费核心；后续节点按 20 / 30 / 40 / 55 / 70 级顺序追加。	Free core at level 10. Add subsequent nodes at levels 20 / 30 / 40 / 55 / 70.
+主星盘 ＋ 副星盘	Main board + Sub boards
+已启用	Active
+构筑核心	Build core
+回血首领：工匠 → 钟表大师／决斗大师／逐风者。10 区远程怪切回上方泰坦方案。	For regenerating bosses: Artificer → Clockmaster / Duelmaster / Windrunner. Switch back to the Titan setup above for ranged enemies in Zone 10.
+回血首领卡点：工匠 → 钟表大师／决斗大师／逐风者；常规地图用上方泰坦方案。	If a regenerating boss blocks progress: Artificer → Clockmaster / Duelmaster / Windrunner. Use the Titan setup above for regular maps.
+先满足主技能的有效伤害；护甲、魔抗、抗性与回复只补到能通关。条件增伤必须符合目标状态。	Prioritize damage that applies to your main skill. Add Armor, Magic Resistance, resistances and recovery only as needed to clear. Conditional bonuses require the matching target state.
+升级选拳套；升龙只支持拳套。血月投石支持拳套／钉锤，换武器后确认四个栏位仍可用。	Level with fist weapons; Rising Fist requires them. The Bloodmoon rock-throwing setup supports fist weapons or maces. After changing weapons, check that all four skills remain usable.
+劈砍、侍从与绝技要与武器匹配，优先高底伤、力量和对路伤害词条。	Your weapon must support Hew, Spectral Squire and your Arts. Prioritize high base damage, Strength and applicable damage bonuses.
+防具与饰品	Armor & accessories
+先填空位，保留有效伤害与循环。被击杀时优先补对应防御与药水，能过图后继续投入伤害。	Fill empty slots and retain useful damage and resource sustain. If you die, fix the relevant defenses and potions; return to damage investment once you can clear.
+纹章选择	Choosing Sigils
+这些是优先留意的效果，不要求一次凑齐。先确认适用部位与职业；同名特效不叠加。	Look out for these effects; you do not need the complete set at once. Check slot and class compatibility first. Identical named effects do not stack.
+先保推进	Keep progressing first
+药水 → 关键生活收益 → 技能循环 → 有效武器	Potions → Key Life-tree benefits → Resource sustain → Effective weapon
+再做整备	Then improve equipment
+留给下阶段	Save for the next phase
+绑定、药剂、下一档药水与新底材；赠送宠物资源先用。	Reserve resources for binding, elixirs, the next potion tier and new item bases. Use free pet resources first.
+辅助 · 宠物 · 护符 · 强化	Supports · Pets · Charms · Enhancement
+先装主输出适配辅助。缺指定辅助照常推进，后续再换。	Support your main damage skill first. Keep progressing without the exact recommended support and replace it later.
+现有可用宠物先出战，重复获取升星。无需等高星稀有宠。	Use an available pet immediately. Duplicates raise its star rank. Do not wait for a high-star Rare pet.
+10 / 40 / 55 / 70 级开槽，优先填满；按缺口补输出、回复或防护。	Slots unlock at levels 10 / 40 / 55 / 70. Fill them first, then use them to cover damage, recovery or defense needs.
+宝石优先按部位收益购买与镶嵌。	Buy and socket gems according to their benefit in each slot.
+5 / 15 / 25 / 35 / 45 / 55 / 65 级检查药水。	Check potion upgrades at levels 5 / 15 / 25 / 35 / 45 / 55 / 65.
+伤害药优先，死亡来自特定属性时切对应抗性药。	Prefer damage elixirs. Switch to the matching resistance elixir if a particular damage type is killing you.
+经验药用于高效率刷图，药剂同一时间只选一种。	Use XP elixirs for efficient farming. Only one elixir can be active at a time.
+生活与巅峰	Life tree & Zenith
+营火、经验节点优先，之后按金币与背包缺口投入。70 后补当前构筑有效巅峰属性。	Prioritize Campfire and XP nodes, then cover gold and inventory needs. After 70, invest in Zenith stats that benefit your build.
+查看生活树投入顺序 →	View the Life-tree allocation order →
+本阶段追加的生活节点	Life nodes added in this phase
+回到全部攻略 →	Back to all guides →
+本段防御结算后伤害 · 护盾吸收前	Damage after defenses · Before shield absorption
+护甲／魔抗减伤	Armor / Magic Resistance reduction
+综合减伤	Combined reduction
+① 护甲／魔抗后	1. After Armor / Magic Resistance
+② 对应抗性后	2. After applicable resistance
+③ 一般减伤后	3. After general damage reduction
+严格按①→②→③结算，每层向下取整，最后应用最低 1 点伤害规则。计算本段已命中的伤害；护盾、免疫和单次承伤上限等专属效果请另计。	Calculated strictly in order 1 → 2 → 3, rounding down at each step, then applying the minimum damage of 1. Assumes the hit has landed. Calculate shields, immunity and per-hit damage caps separately.
+把下一步的装备与成长安排好。	Plan your next equipment and progression upgrades.
+按魔抗／护甲 → 对应抗性 → 一般减伤结算。非物理伤害填魔抗与本段元素抗性；物理伤害填护甲与物理抗性。	Order: Magic Resistance / Armor → Matching resistance → General reduction. For non-physical damage, enter Magic Resistance and the relevant elemental resistance. For physical damage, enter Armor and Physical Resistance.
+进入防御结算前的本段伤害	Damage before defenses
+护甲／魔抗（含当前增益后的数值）	Armor / Magic Resistance (including active buffs)
+攻击者等级	Attacker level
+② 对应抗性（%）	2. Applicable resistance (%)
+③ 一般减伤（%）	3. General damage reduction (%)
+查看到目标等级还需多少经验。	See how much XP remains to your target level.
+当前等级	Current level
+目标等级	Target level
+本级已获经验	XP earned at this level
+按当前强化等级，规划后续材料。	Plan materials from your current enhancement level.
+当前强化	Current enhancement
+目标强化	Target enhancement
+到	To
+级还需经验	level: XP remaining
+优先普通难度高效率地图。经验收益与每图耗时一起决定实际升级速度。	Prefer efficient Normal maps. XP per run and time per map together determine actual leveling speed.
+预计消耗晨焰	Expected Dawnfire cost
+目标	Target
+单次晨焰	Dawnfire per attempt
+平均晨焰	Average Dawnfire
+这是重复尝试的平均材料预算，实际消耗会有波动。开荒先强化当前对路武器，防具按生存缺口追加。	This is an average budget over repeated attempts; actual costs vary. Enhance a suitable weapon first while leveling. Improve armor only to cover survival needs.
+常用词条和攻略，留在手边。	Keep useful entries and guides close at hand.
+还没有收藏	No saved pages yet
+在词条或攻略页点击 ☆ 收藏，即可在这里快速打开。	Click ☆ Save on an entry or guide to find it here.
+离线奖励	Offline rewards
+终极服装	Ultimate outfits
+查看权益 ↗	View benefits ↗
+商城资料分类	Shop categories
+充值到账	Stars credited
+美元 · USD	US dollar · USD
+欧元 · EUR	Euro · EUR
+英镑 · GBP	Pound sterling · GBP
+以上为 0.53.142 版本配置价格，金额单位为对应货币。人民币未配置固定标价；含税最终金额以游戏内 Steam 结算窗口为准。	Configured prices from game version 0.53.142, in each listed currency. No fixed CNY price is configured. The in-game Steam checkout shows the final tax-inclusive price.
+全部 6 个职业	All 6 classes
+含 3 个付费职业，账号内所有英雄栏位通用。	Includes 3 paid classes, shared across every hero slot on the account.
+套商城服装	shop outfits
+涵盖普通与终极服装；只改变外观。	Includes standard and Ultimate outfits. Cosmetic only.
+全部 3 位伙伴	All 3 companions
+金币 +5%、经验 +5%、离线奖励 +10%。	Gold +5%, XP +5%, offline rewards +10%.
+9 页额外仓库	9 extra stash tabs
+加上初始 1 页，共 10 页共享仓库。	With the initial 1 tab, this gives 10 shared stash tabs.
+10 护符袋 · 10 纹章袋	10 Charm bags · 10 Sigil bags
+各 500 格，独立于普通仓库页面。	500 slots each, separate from normal stash tabs.
+解锁从游戏发送可交易物品到 Steam 库存。	Unlocks sending tradable items from the game to Steam inventory.
+尚未收录这件商品	Product not found
+Steam 充值	Steam purchase
+终极外观	Ultimate appearance
+各币种售价	Prices by currency
+礼包包含	Bundle contents
+购买与使用	Purchase & use
+由账号下所有英雄共享；已达购买上限时无法继续扩容。	Shared by every hero on the account. Further expansion is unavailable after reaching the purchase limit.
+这是商品资料页。购买与到账通过游戏内商城完成，账号已有权益、商城开放状态及成交信息以游戏内为准。	This page describes the product. Purchase and delivery happen in the in-game shop. Check the game for existing account benefits, shop availability and purchase confirmation.
+继续查阅	Keep browsing
+星之商店	Star Shop
+按职业查看服装与星星售价	Browse outfits and Star prices by class
+充值、礼包、服装与账号权益，出发前一次看清。	Explore Star packs, bundles, outfits and account upgrades.
+所有职业 · 全部商城服装 · 所有伙伴	All classes · All shop outfits · All companions
+仓库扩容与 Steam 交易许可，一次解锁。	Stash expansion and the Steam trading license in one purchase.
+查看完整权益 →	View all benefits →
+查看充值档位 ↗	View Star packs ↗
+支持者礼包星星	Supporter bundle Stars
+充值档位	Star packs
+详细说明	Details
+购买前先了解	Before you buy
+账号通用	Account-wide
+职业、服装、伙伴与仓库扩容由账号下所有英雄共用。	Classes, outfits, companions and stash expansions are shared by all heroes on the account.
+伙伴拥有即生效	Companion bonuses apply when owned
+已拥有伙伴都会提供加成；跟随设置只改变外观。	All owned companions grant their bonuses. The following-companion setting only changes appearance.
+外观不加战力	Cosmetics do not add combat power
+普通和终极服装均不提供战斗属性。	Neither standard nor Ultimate outfits grant combat stats.
+商城开放状态	Shop availability
+商品配置不代表每个测试账号当前都能购买，进入游戏商城查看可用权益。	A configured product may not be purchasable by every playtest account. Check the in-game shop for available purchases.
+尚未收录这个商城分类	Shop category not found
+五档充值 · 三种配置币种	Five Star packs · Three configured currencies
+星星充值与火焰塔兹、金币不是同一种货币。此页没有将充值价格换算成人民币。	Purchased Stars are separate from Flame Taz and Gold. Prices on this page are not converted to CNY.
+每个账号一次，所有英雄通用；后续新增的职业、服装和伙伴也包含在权益中。	One purchase per account, shared by all heroes. Includes future classes, outfits and companions.
+查看礼包详情 ↗	View bundle details ↗
+一次解锁这些内容	Unlock these benefits together
+仓库权益是 9 个额外页，加上初始页共 10 页。购买礼包消耗 1,600 星星，不会再返还 1,600 星星。已有单品的抵扣或退款请查看游戏内确认页。	Grants 9 extra stash tabs, for 10 including the initial tab. The bundle costs 1,600 Stars and does not refund another 1,600 Stars. Check the in-game confirmation for credits or refunds on previously owned items.
+初始免费职业	Starting free classes
+免费可选	Free to select
+按职业查看服装	Outfits by class
+全部服装	All outfits
+普通服装 180 星星，终极服装 450 星星。服装只改变外观，同职业英雄共享；需先拥有对应职业。	Standard outfits cost 180 Stars; Ultimate outfits cost 450 Stars. Cosmetic only, shared by heroes of the same class. You must own that class first.
+服装	Outfits
+伙伴和战斗宠物是不同系统。每位伙伴 150 星星，拥有后永久为账号提供对应收益加成；跟随外观不限制加成生效。	Companions and combat pets are separate systems. Each companion costs 150 Stars and permanently grants its account-wide reward bonus when owned, regardless of the following appearance.
+游戏交易所与 Steam 的区别	In-game trading vs Steam
+游戏内交易所由玩家用金币或火焰塔兹报价，不等同于 Steam 社区市场。	Players list items for Gold or Flame Taz at the in-game exchange. This is separate from the Steam Community Market.
+50 星星许可证用于把可交易物品发送到 Steam 库存。把 Steam 库存里的物品取回游戏，无需此许可。	The 50-Star license lets you send tradable items to Steam inventory. Retrieving items from Steam inventory into the game does not require this license.
+更新记录	Update history
+按日期记录网站新增、攻略调整与资料变化。	Website additions, guide revisions and data updates by date.
+网站	Site
+游戏资料	Game data
+最近更新	Latest update
+。网站更新与游戏版本分别记录，方便追踪每次改动。	. Site updates and game versions are recorded separately so each change can be tracked.
+独立访客 IP	Unique visitor IPs
+访问次数	Page views
+正在连接	Connecting
+70 级后的持续成长	Progression beyond level 70
+每日原初纹章 · 阶段首领战	Daily Primal Sigil · Phased boss encounter
+1–2000 层 · 逐层地图与面板	Layers 1–2000 · Maps and stats by layer
+本层纹章基础掉率 · 每次对应击杀	Base Sigil drop chance on this layer · Per eligible kill
+敌人类别	Enemy category
+本地图基础精英波概率	Base elite-wave chance on this map
+%，生活树加成另计。精英一行表示遇到该形态后的掉率，不代表本层必出精英。未计角色收益修正；每只敌人分别判定。传奇纹章在无尽不掉落。	%. Life-tree bonuses are separate. The Elite row shows the chance if that variant appears; it does not guarantee an Elite on this layer. Excludes character reward modifiers. Each enemy rolls separately. Legendary Sigils do not drop in Endless.
+波次金币 · 基础收益	Wave Gold · Base rewards
+波次类别	Wave type
+金币奖励触发率	Gold reward chance
+触发后金币范围	Gold range on a successful roll
+普通波	Normal wave
+精英波	Elite wave
+小首领波	Mini-boss wave
+首领波	Boss wave
+按对应波次结算，非单只怪物的固定金币；已含血月与无尽金币倍率，未计角色金币加成。精英波是否出现另按地图概率与生活树加成判定。	Gold is awarded per wave, not as a fixed amount per enemy. Includes Bloodmoon and Endless multipliers; excludes character Gold bonuses. Elite-wave occurrence is determined separately by the map chance and Life-tree bonuses.
+角色满级后继续获得经验，以共享点数池分配 13 项成长属性。	Continue earning XP at the character level cap. Allocate a shared pool of points across 13 progression stats.
+角色 70 级	Character level 70
+每级点数	Points per level
+1 点	1 point
+等级上限	Level cap
+无固定上限	No fixed cap
+重置消耗	Reset cost
+如何使用	How to use
+13 项天顶属性	13 Zenith stats
+核心、进攻、防御、实用共用点数；节点投入上限与最终战斗属性上限分别计算。	Core, Offensive, Defensive and Utility stats share one point pool. Per-node allocation caps and final combat-stat caps are separate.
+分类	Category
+每点增加	Gain per point
+点数上限	Point cap
+点满收益／最终限制	Full allocation / Final limit
+属性如何生效	How stats apply
+天顶升级经验	Zenith XP requirements
+“所需经验”是从前一级升到目标级；累计从天顶 0 级计算，不含角色 1–70 级。目标 50–200 级每级所需经验相同。	Required XP is the amount from the previous level to the target level. The cumulative total starts at Zenith 0 and excludes character levels 1–70. Levels 50–200 require the same XP per level.
+目标天顶等级	Target Zenith level
+本级所需经验	XP for this level
+累计所需经验	Cumulative XP
+加点与换装	Allocation & equipment changes
+末波随从	Final-wave minions
+血月通关后的每日首领挑战。当前开放至尊虚空吞噬者。	Daily boss challenge after Bloodmoon. Uber Void Devourer is currently available.
+血月 10-7 通关	Clear Bloodmoon 10-7
+不消耗	No cost
+每日成功次数	Daily successful clears
+每账号 1 次	1 per account
+每日重置	Daily reset
+北京时间 14:00	14:00 China Standard Time (UTC+8)
+70% 与 35% 两次锁血，每次清除 3 只仆从后破壳。击败首领额外获得随机原初纹章。	HP locks at 70% and 35%. Defeat 3 minions each time to break the shell. Defeating the boss also grants a random Primal Sigil.
+查看首领完整属性与技能 →	View full boss stats & skills →
+入场、次数与奖励	Entry, limits & rewards
+首领与护壳仆从 · 初始面板	Boss & shell minions · Initial stats
+基础配置；在线活动调参以游戏实际显示为准。面板攻击不代入玩家抗性，也未叠加狂怒。	base configuration. Live-event adjustments may differ; check the game. Attack excludes player resistances and Rage stacks.
+分阶段应对	Phase strategy
+技能与异常	Skills & ailments
+伤害／效果	Damage / Effect
+射线命中附加 3 秒燃烧，每 0.5 秒造成 30% 火焰持续伤害。技能冷却还受距离、行动锁定与优先级影响。	The ray applies Burning for 3 seconds, dealing 30% Fire damage over time every 0.5 seconds. Actual skill timing also depends on distance, action locks and priority.
+狂怒、回复与通关要点	Rage, recovery & clear strategy
+70 张地图循环推进，固定层级词缀，逐层提升装备数值等级。	A cycle of 70 maps with fixed layer modifiers and increasing equipment item levels.
+最高层数	Maximum layer
+2,000 层	2,000 layers
+地图循环	Map cycle
+每 70 层	Every 70 layers
+逐层地图查询	Look up a layer
+上一层	Previous layer
+下一层	Next layer
+宝石整备	Gem planning
+查看各阶宝石与部位收益 →	View gem tiers and slot bonuses →
+先找材料，再看每怪概率、消耗配方和可刷地图。	Choose a material, then check per-enemy drop chances, recipes and farming maps.
+选择材料	Choose a material
+目标材料	Target material
+地图难度	Map difficulty
+全部难度	All difficulties
+符合等级的地图	Maps meeting the level requirement
+进入与奖励	Entry & rewards
+把 · 当前难度	keys · Current difficulty
+无需钥匙	No key required
+通关钥匙	Clear reward key
+每趟平均击杀	Average kills per run
+每趟预期平均经验	Expected XP per run
+约	About
+每趟平均基础金币	Average base Gold per run
+经验口径同上方关卡概览，已计难度与随机怪组、精英及稀有怪的出现概率；单趟实际收益会波动。金币按每波结算，未计个人金币发现、生活与账号加成；资源袋额外金币另计。	XP uses the same basis as the stage overview above, including difficulty and the probabilities of random packs, Elite waves and Rare enemies. Actual rewards vary by run. Gold is awarded per wave and excludes personal Gold Find, Life-tree and account bonuses. Extra Gold from resource bags is separate.
+开始这一趟时消耗钥匙；重刷会再次消耗。钥匙按难度分别持有。缺钥匙先刷本区小首领关。	A key is spent at the start of each run, including repeats. Keys are separate for each difficulty. Farm this zone's mini-boss stage if you need more.
+小首领波清完获得当前难度钥匙，用于首领关。	Clearing the mini-boss wave grants a key for boss stages at the current difficulty.
+先通关前置关卡，再按解锁进度推进。高难度敌人固定 70 级。	Clear prerequisite stages, then follow the unlock sequence. Higher-difficulty enemies are fixed at level 70.
+可获取的基础材料	Available base materials
+材料点击查看每只敌人的概率；地图随机怪组与精英波会改变单趟结果。以上均不代表固定保底产出。	Open a material for per-enemy chances. Random packs and Elite waves affect each run's outcome. These are not guaranteed rewards.
+没有这个区域	Zone not found
+换武器后技能不能用了？	Skills stopped working after a weapon change?
+逐个检查技能详情中的武器与角色等级要求。装备可用不代表四个技能栏都能施放。	Check each skill's weapon and character-level requirements. Being able to equip a weapon does not mean all four skills can use it.
+70 级装备为什么强度不同？	Why does level-70 equipment vary in power?
+穿戴等级和数值装等不同。黄昏、血月底材可继续提高数值装等；比较底伤、词条、档位和强化。	Required level and item level are different. Twilight and Bloodmoon bases can have higher item levels. Compare base damage, affixes, tiers and enhancement.
+材料去哪刷？	Where should I farm materials?
+先在材料获取页选择目标，再看敌人最低等级、每只击杀概率与地图。高等级地图只有在击杀够快时才更有效率。	Choose a material on the sources page, then check minimum enemy levels, per-kill chances and maps. A higher-level map is more efficient only if you can kill fast enough.
+没有钥匙怎么办？	What if I have no keys?
+钥匙按难度分别计算。刷当前区域的小首领关，清完最后一波获取钥匙；首领关每趟开始消耗。	Keys are separate by difficulty. Clear the final wave of the current zone's mini-boss stage to get a key. Boss stages consume a key at the start of each run.
+刚到 70 能直接通血月吗？	Can I clear Bloodmoon immediately at level 70?
+先完成黄昏并培养新技能石、纹章与装备。血月还要同时满足首领回复输出门槛和当前区域承伤要求。	Clear Twilight first and improve your skill gems, Sigils and equipment. Bloodmoon requires enough damage to overcome boss recovery and enough defense for the current zone.
+纹章按什么选？	How should I choose Sigils?
+先看是否改变当前技能或匹配实际标签，再检查部位、职业和最低等级；同名效果不重复堆叠。	Check whether the effect modifies your current skill or matches its actual tags. Then check slot, class and minimum level. Identical named effects do not stack.
+新技能面板高就立即换吗？	Should I immediately swap to a new skill with higher displayed damage?
+保留原有成熟技能石，先培养新石。GL、有效技能等级、辅助与装备效果共同决定实战收益。	Keep your leveled gems and train the new one first. Gem level, effective skill level, supports and equipment effects all affect actual performance.
+药水与药剂怎么用？	How should I use potions and elixirs?
+按 5／15／25／35／45／55／65 级检查药水升级。升级阶段优先经验药剂；攻关按输出或对应抗性选一种。	Check potion upgrades at levels 5 / 15 / 25 / 35 / 45 / 55 / 65. Prefer XP elixirs while leveling. For progression, choose one damage or relevant resistance elixir.
+收藏在哪里？	Where are saved pages?
+右上角“我的收藏”保存本浏览器书签。收藏代表方便回看，不能用来判断背包已拥有物品。	Saved pages in the top-right stores bookmarks in this browser. A saved entry is a bookmark, not an indication that you own the item.
+攻略适用哪个版本？	Which game version do the guides cover?
+页脚显示当前游戏资料版本与站点版本；打开站点更新查看各次改动。更新后先检查受影响的技能、词缀和阶段操作。	The footer shows the game-data and site versions. Open Site updates for changes. After updates, review affected skills, affixes and phase actions.
+按你遇到的问题，直接找到下一步。	Find the next step for the problem you are facing.
+打开对应资料 →	Open related page →
+余震、爆炸、追伤与多段触发	Aftershock, explosions, procs and chained triggers
+状态与触发	Statuses & triggers
+异常、增益、条件与施加来源	Ailments, buffs, conditions and application sources
+装备词缀	Equipment affixes
+按装等、职业与品质查询范围	Look up ranges by item level, class and rarity
+每怪概率、配方和地图反查	Per-enemy chances, recipes and map lookup
+含义、上限与已知成长来源	Definitions, caps and known progression sources
+换武器、钥匙与血月准备	Weapon changes, keys and Bloodmoon preparation
+查看独立效果 →	Open effect entry →
+触发条件	Trigger conditions
+有效加成	Applicable modifiers
+不适用加成	Modifiers that do not apply
+暴击：	Critical hits:
+结算时机：	Calculation timing:
+频率：	Frequency:
+伤害组成与实际加成	Damage components & scaling
+继承的装备特效：	Inherited equipment effect:
+查看适用词条 ·	View applicable modifiers ·
+关联状态、技能与节点 ·	Related statuses, skills and nodes ·
+施加／获得来源	Application / Gain sources
+强化与改变	Enhancements & changes
+消耗与移除	Consumption & removal
+利用与条件收益	Usage & conditional benefits
+星盘／天赋	Star boards / Talents
+状态联动	Status interactions
+怪物技能	Monster skills
+装备属性	Equipment stats
+效果来源	Effect sources
+项 ＋	entries +
+状态判定与机制	Status conditions & mechanics
+作用对象	Applies to
+按来源	By source
+效果类型	Effect type
+基础持续	Base duration
+资源或来源决定	Determined by resource or source
+基础层数上限	Base stack cap
+查看全部状态与触发来源 →	View all statuses and trigger sources →
+生效条件	Activation conditions
+这些状态可以满足	Statuses that satisfy this condition
+从哪里施加	Application sources
+展开来源 ＋	Expand sources +
+阅读健康、受伤与状态增伤 →	Read about Healthy, Injured and status damage bonuses →
+这项效果如何关联状态	How this effect interacts with statuses
+可触发词条	Enables these affixes
+怪物施加给你的异常；不作为你的对敌增伤条件。	An ailment applied to you by enemies. It does not satisfy your damage conditions against enemies.
+施加来源	Application sources
+按机制	Depends on mechanic
+层	stacks
+查看独立词条 →	Open status entry →
+看懂状态本身，再查哪些技能、天赋、主副星盘、装备纹章与宠物能够施加或利用它。	Understand each status, then find the skills, talents, boards, equipment, Sigils and pets that apply or benefit from it.
+先查条件，再选词条	Check conditions before choosing affixes
+减速从哪里来？健康伤害何时生效？	What applies Slow? When does Healthy damage apply?
+同名效果先分清作用对象；施加、强化、消耗、利用分别列出。只有属性伤害类型，不代表附带对应异常。	Check the target of identically named effects. Application, enhancement, consumption and usage are listed separately. Dealing an elemental damage type does not automatically apply its associated ailment.
+健康／受伤／控制增伤说明 →	Healthy / Injured / Crowd-control damage bonuses →
+搜索状态或来源	Search statuses or sources
+例如：减速、冰冷、升龙、纹章	Try: Slowed, Chilled, Rising Fist, Sigil
+全部状态	All statuses
+关联方式	Interaction
+全部关联	All interactions
+来源类别	Source category
+全部来源	All sources
+控制与首领韧性	Crowd control & boss resilience
+同类控制连续施加会缩短持续时间。减速与踉跄走软控计数；眩晕、冻结及定身走硬控计数。最后一次成功施加控制后	Repeated control of the same class has reduced duration. Slows and Staggered use the soft-control counter; Stunned, Frozen and roots use the hard-control counter. Counters reset after
+秒重置计数。持续时间还受来源等级和状态强化影响。	seconds since the last successful control application. Source level and status modifiers also affect duration.
+硬控持续比例	Hard-control duration
+软控持续比例	Soft-control duration
+精英／特殊精英	Elite / Special Elite
+首领／小首领	Boss / Mini-boss
+达到末档后保持末档；硬控降至 0% 时无法再次成功施加。控制施加失败时，也不能凭这次施放获得对应条件增伤。	The final tier continues to apply once reached. At 0% hard-control duration, further applications fail. A failed control application does not activate the corresponding conditional damage bonus.
+减速状态	Slow status
+冰冷、恍惚、束缚、锁链可触发“对减速”；怪物施加给你的减速类异常另行标明。	Chilled, Dazed, Snared and Shackled satisfy damage to Slowed enemies. Slows applied to you by monsters are marked separately.
+硬控制状态	Hard crowd-control status
+对敌人的硬控制可触发游戏词条“对眩晕”；增伤类别与韧性计数分别判定。	Hard control on enemies can satisfy the game's damage to Stunned affix. Damage-condition categories and resilience counters are evaluated separately.
+束缚、锁链属于定身，可触发“对减速”。	Snared and Shackled are roots and satisfy damage to Slowed enemies.
+种状态 · 展开下方来源查看触发条件与原版图标	statuses · Expand a source below for conditions and game icons
+当前条件没有匹配结果，请调整职业、来源或关键词。	No matches. Adjust the class, source or search term.
+自然形态	Natural variant
+稀有 · 迅捷	Rare · Swift
+稀有 · 残暴	Rare · Brutal
+稀有 · 铁皮	Rare · Ironhide
+稀有 · 汲取	Rare · Leeching
+稀有 · 狂怒	Rare · Enraged
+稀有 · 护佑	Rare · Warded
+腐化最终波 · 标记怪	Corrupted final wave · Marked enemy
+常规波	Regular wave
+技能参数与效果	Skill parameters & effects
+普通攻击 · 蓄力触发	Basic attack · Charge trigger
+技能 · 冷却触发	Skill · Cooldown trigger
+非投射物	Not a projectile
+死亡时触发	On-death trigger
+基础射程	Base range
+普攻由怪物攻速控制；不按这里的冷却循环	Basic attacks use monster Attack Speed, not the cooldown cycle shown here
+（普攻停留受攻速影响）	(Basic-attack delay scales with Attack Speed)
+引导持续	Channel duration
+引导伤害间隔	Channel tick interval
+秒（按0.1秒战斗步长推进）	sec (advances in 0.1-second combat steps)
+这里只列怪物技能自身参数；怪物面板攻击见对应怪物页。	Only the skill's parameters are shown here. See the monster entry for its Attack stat.
+移动速度降低	Movement Speed reduced by
+攻击速度降低	Attack Speed reduced by
+期间无法行动	Cannot act during this effect
+受到伤害提高30%	Damage taken increased by 30%
+每秒回复	Restores each second:
+% 最大生命	% Max HP
+每层攻击提高	Attack increased per stack by
+每层暴击率增加	Critical chance increased per stack by
+个百分点	percentage points
+攻击蓄力速率额外增加	Additional attack-charge rate:
+次／秒	per sec
+免疫伤害	Immune to damage
+施放时给自身	On cast, grants self
+；持续	; lasts
+秒，最多	sec, up to
+层；	stacks;
+直接伤害：	Direct damage:
+% 面板攻击	% of Attack
+固定伤害	flat damage
+可暴击	Can critically strike
+不暴击	Cannot critically strike
+；检查闪避。	; checks Dodge.
+自身获得	Self gains
+向角色施加	Applies to the character
+% 施加概率；持续	% application chance; lasts
+层。	stacks.
+关联直接伤害须先命中。	The associated direct-damage hit must land first.
+每层每	Per stack, every
+秒造成	sec deals
+% 施放者攻击的	% of the caster's Attack as
+持续伤害。	damage over time.
+叠层保留首层强度，并刷新持续时间。	New stacks retain the first stack's potency and refresh duration.
+更弱的新效果不会覆盖现有效果。	A weaker new effect does not overwrite the existing effect.
+回复	Restore
+一名存活的其他友方	one other living ally
+自身	self
+% 最大生命。	% Max HP.
+地面伤害：首次延迟	Ground damage: first tick after
+秒，共	sec, total
+次，间隔	ticks, interval
+秒；每次	sec; each tick deals
+% 施放时面板攻击的	% of Attack at cast time as
+伤害，不检查闪避，也不暴击。	damage. Does not check Dodge or critically strike.
+复活其他已死亡的非首领、非小首领友方，恢复满生命；复活后的重复击杀不再提供经验。	Revives other dead allies except Bosses and Mini-bosses, restoring full HP. Killing a revived enemy again grants no additional XP.
+突进接近角色，再执行本技能的其他效果。	Dashes toward the character, then applies the skill's other effects.
+保持当前地图的自然形态。	Uses this map's natural variant.
+仅常规波可成为精英波。精英伤害提高，但击杀经验不会自动乘3。	Only regular waves can become Elite waves. Elite damage increases, but kill XP is not automatically multiplied by 3.
+稀有强化：基础稀有生命与伤害提升，攻击速度和移动速度额外提高35%。	Rare modifier: increases base Rare HP and damage, with an additional 35% Attack Speed and Movement Speed.
+稀有强化：在稀有基础伤害上再提高30%。	Rare modifier: increases base Rare damage by another 30%.
+稀有强化：在稀有基础生命上再提高50%；名字不代表增加护甲。	Rare modifier: increases base Rare HP by another 50%. Its name does not mean it adds Armor.
+每次造成实际生命伤害时回复自身5%最大生命，每只最多触发12次。	Each time it deals actual HP damage, restores 5% of its Max HP. Can trigger up to 12 times per enemy.
+生命严格低于40%时，攻击再乘1.5；这里仍展示初始攻击。	At strictly below 40% HP, Attack is multiplied by another 1.5. Initial Attack is shown here.
+生命严格高于50%时，受到的伤害减少40%；这里展示初始生命。	At strictly above 50% HP, damage taken is reduced by 40%. Initial HP is shown here.
+无首领地图最终波强制为精英波；标记其中最强的一只，额外生命加倍已计入面板。	The final wave of a map without a boss is forced to be Elite. Its strongest enemy is marked; the additional doubled HP is included in the panel.
+按本波结算	Awarded per wave
+% 概率 ·	% chance ·
+首领波随从	Boss-wave minion
+单段技能按自身系数取值	Individual hits use their skill coefficient
+不计角色与难度的结算倍率	Excludes character and difficulty reward multipliers
+金币 · 清完整波	Gold · Clear the full wave
+非单只怪物的固定金币	Not a fixed Gold reward per enemy
+← 上一层	← Previous layer
+层数	Layer
+下一层 →	Next layer →
+正在载入本层怪物面板…	Loading enemy stats for this layer…
+进入与推进	Entry & progression
+本层词缀	Layer modifiers
+1／50／150／700／1400 层起，分别带 1／2／3／4／5 条词缀。每层固定，重新进入不会重抽，作用于本层全部敌人。	Starting at layers 1 / 50 / 150 / 700 / 1400, layers have 1 / 2 / 3 / 4 / 5 modifiers respectively. They are fixed per layer, do not reroll on entry, and affect all enemies on that layer.
+词缀	Affix
+实际效果	Actual effect
+强度与装备成长	Difficulty & equipment progression
+经验、金币与掉落	XP, Gold & drops
+刷层建议	Farming advice
+波 ·	waves ·
+· 自然等级 70	· Natural level 70
+查看原地图怪组 ↗	View the original map's enemy packs ↗
+装备数值等级	Equipment item level
+基础生命倍率	Base HP multiplier
+倍	×
+基础攻击倍率	Base Attack multiplier
+层级词缀	Layer modifiers
+条	modifiers
+倍率为本层基础成长值；下方面板已包含地图归一化、怪物身份与本层词缀，不能再乘一次倍率。装等随循环地图变化，70→71 层等边界可能回落。	These multipliers show the layer's base scaling. The stats below already include map normalization, enemy category and layer modifiers; do not apply the multipliers again. Item level varies across the map cycle and may fall at boundaries such as layers 70 → 71.
+列出本层候选形态，重复形态合并；精英出现受基础概率与生活树影响。未计随机稀有晋升、战斗中狂暴、吸血与技能状态。面板经验已含无尽 150% 修正，实际获得经验还计血月倍率与角色经验修正。点击敌人查看技能、抗性等完整属性。	Lists possible enemy variants on this layer, merging duplicates. Elite occurrence depends on the base chance and Life tree. Excludes random Rare promotion, combat Rage, leeching and skill statuses. Displayed XP includes the Endless 150% adjustment; actual XP also uses Bloodmoon and character modifiers. Open an enemy for full skills, resistances and stats.
+面板载入失败，请刷新重试。	Could not load stats. Refresh and try again.
+天顶词条	Zenith entries
+升龙	Rising Fist
+旋风	Whirlwind
+属性来源	Stat sources
+大地	Earth
+终结	Finisher
+位移	Movement
+项	entries
+技能标签	Skill tags
+沿用基础技能的适用效果时，仍需检查变体改变后的伤害类型与标签。	When inheriting compatible effects from the base skill, check the variant's changed damage types and tags.
+有效等级 1–10	Effective levels 1–10
+展开逐级效果表	Show effects by level
+有效等级	Effective level
+表内为技能自身等级成长。技能石 GL、辅助、装备和触发效果还会影响最终表现。	This table shows the skill's own level scaling. Gem level (GL), supports, equipment and triggered effects also affect final performance.
+增伤判定与配装	Damage scaling & gearing
+学习条件	Learning requirements
+单次金币	Gold per purchase
+先学习	Learn first
+起始节点，无前置。	Starting node; no prerequisite.
+查此部位词缀	Affixes for this slot
+打开装等与词缀查询 →	Open item level & affix lookup →
+进入查询后选择「	In the lookup, select “
+」，按实际数值装等与品质比较。	”, then compare using the actual item level and rarity.
+满层爆发	Full-stack burst
+结束爆炸	End-of-effect explosion
+周期伤害	Periodic damage
+附加荆棘	Added Thorns
+反伤与反射	Retaliation & reflection
+属性脉冲	Stat-based pulse
+主动荆棘	Active Thorns
+异常引爆	Ailment detonation
+削减生命	HP reduction
+追加打击	Additional strike
+触发与后续	Triggers & follow-up effects
+独立结算	Independent calculation
+满足条件后继续	Continues when conditions are met
+触发来源与前提	Trigger sources & prerequisites
+展开其余来源 ·	Show remaining sources ·
+来源可施加前置状态或提供触发规则；仍需满足每一段的层数、距离、存活、几率与冷却条件。	A source may apply the prerequisite status or provide the trigger rule. Every step must still meet its stack, distance, survival, chance and cooldown requirements.
+个来源	sources
+适用的技能	Compatible skills
+展开适用技能 ·	Show compatible skills ·
+后续衍生效果	Follow-up effects
+展开其余衍生效果 ·	Show remaining follow-up effects ·
+这些效果需要逐层满足各自前提。施加状态不等于立即满层爆发，也不代表继承原技能的全部增伤。	Each step requires its own prerequisites. Applying a status does not immediately cause a full-stack burst or inherit every damage bonus of the original skill.
+二级、三级效果链	Secondary & tertiary effect chains
+查看触发步骤与每步条件	View trigger steps and their conditions
+再次回到此状态时，仍须重新满足触发条件；不是无限循环。	Returning to this status requires the trigger conditions to be met again. This is not an infinite loop.
+数值装等	Item level
+装备品质	Equipment rarity
+词缀所属职业	Affix class
+词条条件	Affix condition
+自然词条	Natural affix
+闪耀底材	Shining base
+远古满值	Elder maximum roll
+T0 卓越词条	T0 Greater Affix
+强化等级	Enhancement level
+筛选属性	Filter stats
+名称，例如暴击	Name, e.g. Critical
+这条属性的装备范围	Equipment ranges for this stat
+装备词缀查询	Equipment affix lookup
+数值装等以装备面板为准；同为 70 级装备也会不同。下表适用于随机底材的单条属性，固定属性神话物品另看自身词条；战斗上限另列。实际装备仍受词条数量和重复限制。	Use the item level shown on the equipment; level-70 items can still differ. The table applies to individual affixes on random bases. Fixed-stat Mythic items use their own entries. Combat caps are listed separately. Equipment still obeys affix-count and duplication limits.
+按部位、职业与装备条件，查可出现的词条和数值范围。	Look up available affixes and ranges by slot, class and equipment conditions.
+该品质不满足所选词条条件	This rarity does not meet the selected affix condition
+远古使用传奇及以上品质；自然卓越词条使用神话或原初品质。	Elder items require Legendary rarity or higher. Natural Greater Affixes require Mythic or Primal rarity.
+额外药水容量	Extra potion capacity
+随机主要词条	Random primary affix
+随机次要词条	Random secondary affix
+当前结果	Current results
+个档位	tiers
+位置	Slot
+档位	Tier
+最小值	Minimum
+最大值	Maximum
+战斗上限	Combat cap
+固定底材	Fixed base
+主要	Primary
+次要	Secondary
+底材	Base item
+当前条件下没有这条属性	This stat is unavailable under the current conditions
+更换部位或职业后再查。	Try another slot or class.
+有上限的百分比词条按最多 1,000 数值装等成长；其他可成长属性继续随装等变化。	Capped percentage affixes scale up to item level 1,000. Other scalable stats continue to change with item level.
+T0 展示卓越词条的数值；是否拥有该词条、可有几条以及打造消耗仍需符合游戏条件。闪耀自然词条可到 T1，普通自然词条最高 T2；远古随机词条取满值。次要词条抽空后的经验、金币、魔法发现和药水发现补位不单列概率。	T0 shows Greater Affix values. Availability, affix count and crafting costs must still meet in-game requirements. Shining natural affixes can reach T1; ordinary natural affixes reach T2 at best. Elder random affixes use maximum rolls. XP, Gold, Magic Find and Potion Find fallback affixes after the secondary pool is exhausted do not have separate probabilities listed.
+普通怪	Normal enemy
+精英怪	Elite enemy
+击杀类型	Kill category
+每只首次击杀	First kill of each enemy
+单次数量	Quantity per drop
+敌人最低等级	Minimum enemy level
+各材料独立判定；复活后再次击杀不重复产出。概率单位为每只敌人，不能当作每波或每关概率。	Each material rolls independently. Killing a revived enemy again gives no repeat drop. Chances are per enemy, not per wave or stage.
+可刷地图	Farming maps
+波数	Wave count
+从怪物获取	Enemy drops
+淘汰装备可分解为灰烬尘。先锁定当前装备与备用底材，再批量分解。	Salvage unwanted equipment into Ash Dust. Lock current gear and spare bases before bulk salvaging.
+分解稀有及以上装备可回收小塔兹；回收还受数值装等与已有强化影响。	Salvaging Rare or better equipment can return Small Taz. Returns also depend on item level and existing enhancement.
+分解已绑定纹章的装备返还 1 晨焰；另可从符合等级的怪物和资源袋获取。	Salvaging equipment with a bound Sigil returns 1 Dawnfire. It can also drop from level-appropriate enemies and resource bags.
+回收与其他来源	Salvage & other sources
+查看打造与分解 →	View crafting & salvage →
+这些配方需要它	Recipes using this material
+每次 ×	Per craft ×
+打造工坊：补词、重洗、淬炼等，按当前底材查看费用。	Crafting: add affixes, reroll, temper and more. Check costs for your current base item.
+打造、重洗与纹章绑定等整备操作。	Crafting, rerolling, Sigil binding and other upgrades.
+装备强化、纹章购买／合成以及部分打造操作。	Equipment enhancement, Sigil purchase / synthesis and some crafting actions.
+药水升级与药剂制作；优先保障当前等级药水。	Potion upgrades and elixir crafting. Prioritize the potion for your current level.
+中期药水升级与药剂制作。	Midgame potion upgrades and elixir crafting.
+后期药水升级与药剂制作。	Late-game potion upgrades and elixir crafting.
+资源用途	Resource uses
+强化材料规划 →	Plan enhancement materials →
+去哪刷	Where to farm
+展开可产出地图 ·	Show farming maps ·
+处	locations
+传奇装备池	Legendary item pool
+装备池与获取	Item pools & acquisition
+· 最低池等级	· Minimum pool level
+进入对应品质与职业的装备池后，再按部位和池内权重抽取。当前没有确认的专属首领定向掉落路线。	After selecting the matching rarity and class pool, the game rolls a slot and an item using pool weights. No dedicated boss-targeted drop route has been confirmed.
+纹章获取	Sigil acquisition
+传奇纹章从普通难度第二区起开放。	Legendary Sigils become available from Zone 2 on Normal.
+神话纹章从黄昏难度起开放。	Mythic Sigils become available in Twilight.
+原初纹章从血月难度起开放。	Primal Sigils become available in Bloodmoon.
+按难度开放纹章。	Sigils unlock by difficulty.
+指定纹章仍受适用职业、部位与最低等级限制。	Specific Sigils still have class, slot and minimum-level restrictions.
+纹章掉落、购买与合成 →	Sigil drops, purchases & synthesis →
+获取与装备	Acquisition & equipment
+通过对应稀有物品池与研究／揭示流程获取；先确认装备部位及效果取舍。尚无确认的指定首领必掉路线。	Obtained through the relevant rare-item pool and research / reveal processes. Check the slot and effect trade-offs first. No guaranteed drop from a specific boss has been confirmed.
+血月阶段的长期成长目标。先完成当前装备与技能循环，再投入原初装备或纹章培养。	A long-term Bloodmoon progression goal. Complete your current equipment and skill-resource loop before investing in Primal gear or Sigils.
+怪物等级	Monster level
+身份	Category
+面板攻击浮动	Attack roll range
+暴击额外伤害	Additional critical damage
+次／秒（基础蓄力）	per sec (base charge)
+普攻理论间隔	Theoretical basic-attack interval
+米／秒	m/sec
+碰撞半径	Collision radius
+攻击方式	Attack style
+远程	Ranged
+怪物属性标记	Monster flags
+精英伤是否生效	Elite-damage bonus applies
+生效	Yes
+不生效	No
+控制韧性类别	Control-resilience class
+精英／稀有	Elite / Rare
+物理命中的附加属性	Extra damage type on physical hits
+· 基础物理伤害的	· Of base Physical damage:
+最终波标记怪；已计入额外生命加倍	Marked final-wave enemy; additional doubled HP included
+已计入生命与攻击提高	HP and Attack increases included
+地图波数	Map waves
+波	waves
+自然精英波概率	Natural Elite-wave chance
+%（天赋等可再改变概率）	% (talents and other effects may change this)
+普通波稀有晋升概率	Rare-promotion chance in a normal wave
+%（整波至多一只）	% (at most one per wave)
+当前无尽词缀	Current Endless modifiers
+稀有 ·	Rare ·
+无尽经验	Endless XP
+面板经验已计入无尽的150%基础调整；不计难度与角色倍率	Displayed XP includes the Endless 150% base adjustment; excludes difficulty and character multipliers
+Uber 特殊首领战	Uber special boss encounter
+。只展示怪物自身面板，不代入角色输出、防御或经验加成。	. Shows only monster stats, without character damage, defense or XP bonuses.
+稀有怪面板经验已乘3；自身低一级的成长数值可能保留至晋升后。	Rare enemy XP is already multiplied by 3. Stats scaled at one lower level may be retained after promotion.
+腐化已计入面板。	Corruption is included in the panel.
+无尽词缀已计入面板；汲取、狂怒、护佑还会在战斗中按条件生效。此处未叠加随机稀有晋升。	Endless modifiers are included. Leeching, Enraged and Warded also activate conditionally in combat. Random Rare promotion is not included here.
+技能与可能追加的招式	Skills & possible additional attacks
+普攻	Basic attack
+死亡触发	On-death trigger
+射程	Range
+米 ·	m ·
+随怪物攻速蓄力	Charges with monster Attack Speed
+列表包含当前形态与阶段可用技能；突进、投掷等追加招式还取决于波内位置。技能冷却、施放停留、控制与寻路会改变实际攻击频率。	Lists skills available for the current variant and phase. Extra dash and throw attacks also depend on position within the wave. Cooldowns, cast delays, crowd control and pathfinding affect actual attack frequency.
+生命阶段与技能变化	HP phases & skill changes
+生命低于	HP below
+，且不低于	and at least
+生命不低于	HP at least
+进入新阶段会清空技能冷却；追加的突进和投掷技能保留。	Entering a new phase clears skill cooldowns. Added dash and throw skills are retained.
+自身增益与回复	Self buffs & recovery
+% 最大生命（当前面板为	% Max HP (current value:
+／秒）	/sec)
+查看状态说明	View status details
+缺少无尽资料	Endless data unavailable
+无尽资料加载失败	Could not load Endless data
+怪物面板 · 地图与强化	Monster stats · Map & modifiers
+普通／黄昏／血月地图	Normal / Twilight / Bloodmoon maps
+无尽之塔 · 1–2000层	Endless Tower · Layers 1–2000
+出现地图	Map location
+形态与等级	Variant & level
+腐化地图	Corrupted map
+命中与控制	Hit checks & crowd control
+普通技能逐段检查怪物闪避，必暴不能绕过；余震、普通荆棘反伤和已挂上的持续伤害不检查怪物闪避。	Normal skill hits check monster Dodge per hit; guaranteed critical hits do not bypass it. Aftershock, ordinary Thorns retaliation and already-applied damage over time do not check monster Dodge.
+查看闪避机制 →	View Dodge mechanics →
+硬控制持续比例	Hard-control duration
+柔性控制持续比例	Soft-control duration
+连续同类控制逐次衰减，硬控末档可为免疫；两套次数共用12秒重置计时。硬控／柔性韧性类别与增伤判定分开看。	Repeated control of the same class has diminishing duration; the final hard-control tier may be immunity. Both counters share a 12-second reset timer. Hard / soft resilience classes are separate from damage-bonus conditions.
+全部出现地图 · 自然形态	All locations · Natural variants
+生命、攻击、经验为相应地图的怪物自身数值。精英、稀有与腐化形态在上方切换。	HP, Attack and XP are the monster's own values for each map. Change Elite, Rare and Corrupted variants above.
+地图／波次	Map / Wave
+正在载入2000层无尽怪物资料…	Loading enemy data for 2000 Endless layers…
+Uber 虚空吞噬者	Uber Void Devourer
+特殊首领	Special boss
+护壳随从 · 第	Shell minions · Group
+组	group
+（由Lv.	(promoted from Lv.
+晋升）	)
+。请刷新后重试。	. Refresh and try again.
+完整通关一趟的基础经验期望，已计入难度倍率、随机怪组、怪物等级、精英波及稀有晋升概率。未计角色经验加成、等级差衰减与低级阶段加速；按常规非腐化地图计算，复活后的重复击杀不重复计经验。	Expected base XP for a full clear, including difficulty multipliers, random packs, enemy levels, Elite-wave chance and Rare-promotion chance. Excludes character XP bonuses, level-gap penalties and early-level acceleration. Assumes a regular, non-Corrupted map. Repeat kills of revived enemies grant no extra XP.
+已计难度	Includes difficulty's
+% 经验倍率	% XP multiplier
+单手剑	One-handed sword
+钉锤	Mace
+拳套	Knuckles
+鞋靴	Boots
+腿甲	Leg armor
+命中回血	Life on Hit
+击杀回血	Life on Kill
+对精英与首领伤害	Damage to Elites and Bosses
+击杀时资源	Resource on Kill
+每秒生命回复	Life Regeneration
+一般减伤	General Damage Reduction
+宠物与仆从伤害	Pet and Minion Damage
+闪避时生命	Life on Dodge
+精英与首领减伤	Damage Reduction from Elites and Bosses
+暴击时资源	Resource on Critical Hit
+碎片	Shards
+鹰身女妖法术弹	Harpy Spell Projectile
+猛禽撕裂攻击	Raptor Rending Attack
+冰龙近战攻击	Frost Dragon Melee Attack
+丧钟爆鸣	Knell Toll
+触发追伤	Triggered damage proc
+受伤反射	Damage-taken reflection
+荆棘反伤	Thorns retaliation
+范围反射	Area reflection
+范围削减当前生命	Area current-HP reduction
+触发生命伤害	HP-based damage proc
+触发护甲伤害	Armor-based damage proc
+触发荆棘伤害	Thorns damage proc
+触发持续异常引爆	Damage-over-time detonation
+格挡后的独立反击	Independent counterattack after a block
+拔矛追伤	Spear-pull damage proc
+命中后引爆中毒	Poison detonation after hit
+命中后的处决	Execution after hit
+命中后引爆燃烧	Burning detonation after hit
+命中后引爆充能	Static detonation after hit
+命中后引爆流血	Bleeding detonation after hit
+可触发反应的独立追伤	Reaction-capable independent proc
+低血量处决	Low-HP execution
+武器类型。	Weapon type.
+装备外观底材。	Equipment appearance base.
+常见掉落职业：骑士。	Commonly drops for: Knight.
+常见掉落职业：游侠。	Commonly drops for: Ranger.
+常见掉落职业：刺客。	Commonly drops for: Assassin.
+常见掉落职业：法师、元素使。	Commonly drops for: Mage, Elementalist.
+常见掉落职业：武僧。	Commonly drops for: Monk.
+装备检查不按职业锁定武器；	Equipping weapons is not class-locked;
+技能仍需满足各自的武器与等级要求。	Each skill must still meet its own weapon and level requirements.
+换武器后先确认四个技能栏可用，再比较底伤和有效词条。	After changing weapons, check that all four skills work, then compare base damage and applicable affixes.
+相同外观可以拥有不同的穿戴等级、数值装等、稀有度与随机词条；	Identical appearances can have different required levels, item levels, rarities and random affixes;
+选择时以实际属性为准。	Choose by actual stats.
+具体力量与装备词条结合决定最终效果。	The specific power and equipment affixes together determine the final effect.
+常规敌人，查看出现地图和对应技能。	Regular enemy. Check its map locations and skills.
+首领敌人，查看阶段与专属技能，再选择对应攻关配置。	Boss enemy. Check its phases and unique skills, then prepare a suitable build.
+分解淘汰装备获得，用于打造。	Obtained by salvaging unwanted equipment. Used in crafting.
+炼金与药剂所需草药。	Herb used in alchemy and elixir crafting.
+成长与制作资源。	Progression and crafting resource.
+防具	Armor
+饰品	Accessories
+阶	Tier
+击杀时 资源	Resource on Kill
+闪避时 生命	Life on Dodge
+暴击时 资源	Resource on Critical Hit
+疫霜起步，四元素提速	Blightfrost start, four-element clear speed
+放血者起步，终结循环提速	Bloodletter start, faster Finisher loops
+小鬼稳循环，巨像接清场	Imps for sustain, Colossus for clearing
+弩车起步 → 逐风齐射	Ballista start → Windrunner Volley
+七个升级阶段，配齐技能、升华、主副星盘与成长资源；70 后按装备与吸血伙伴条件转入棱彩血月配装。	Seven leveling phases covering skills, Ascendancy, boards and resources. After 70, transition to a Prismatist Bloodmoon setup when equipment and leech-pet requirements are met.
+七阶段升级操作，前期补齐承伤，后期用速刷盘提速；70 后整理黄昏装备，再按回复与首领输出准备血月。	Seven leveling phases: cover survival early, then use faster farming boards. After 70, build Twilight equipment and prepare recovery and boss damage for Bloodmoon.
+七阶段练级与 70 后攻关：先用低消耗范围强技推进，主副星盘、技能石和资源同步成长；黄昏积累后再准备血月。	Seven leveling phases and post-70 progression. Start with an efficient, low-cost area Power while growing boards, gems and resources. Build up in Twilight before Bloodmoon.
+弓箭游侠七阶段升级与 70 后攻关。先培养能稳定清完整图的技能组合；生存够用后把金币和材料投向武器与有效输出。	Seven-phase bow Ranger leveling and post-70 progression. Build a setup that clears full maps reliably. Once survival is sufficient, spend Gold and materials on your weapon and applicable damage.
+新手先做这六件事	Six things to do first
+先打通循环，再追求稀有装备。	Build a working rotation before chasing rare equipment.
+主星盘与副星盘	Main and sub boards
+主盘定方向，三个副盘补循环、移动与伤害。	The main board defines the build; three sub boards add sustain, movement and damage.
+纹章绑定与选择	Choosing and binding Sigils
+先看效果能否服务当前主技能，再看稀有度。	Check that an effect benefits your main skill before comparing rarity.
+第三难度 · 血月攻关	Third difficulty · Bloodmoon progression
+先练到 70、完成黄昏，再按整图承伤和首领输出准备攻关装备。	Reach 70 and clear Twilight, then prepare full-map survival and boss damage for progression.
+全站样式修复	Site-wide layout fixes
+恢复状态图鉴、怪物资料与衍生效果等页面布局，统一桌面阅读与详情交互样式。	Restored layouts for statuses, monsters and derived effects, with consistent desktop reading and detail interactions.
+天顶属性（巅峰成长）。	Zenith progression stat.
+每点 +1；	+1 per point;
+每点 +0.5%；	+0.5% per point;
+每点 +2；	+2 per point;
+每点 +0.1 个百分点；	+0.1 percentage points per point;
+每点 +2%；	+2% per point;
+每点 +0.4%；	+0.4% per point;
+每点 +0.2 个百分点；	+0.2 percentage points per point;
+每点 +1%；	+1% per point;
+每点 +5%；	+5% per point;
+最多投入 50 点。	Up to 50 points.
+最多投入 25 点。	Up to 25 points.
+骑士、武僧增加力量；	Knight and Monk gain Strength;
+游侠、刺客增加敏捷；	Ranger and Assassin gain Dexterity;
+法师、元素师增加智力。	Mage and Elementalist gain Intelligence.
+加入主属性基础值，继续受到主属性百分比修正。	Adds to the base primary attribute and is then modified by primary-attribute percentage bonuses.
+与装备、天赋等暴击率相加；	Adds to Critical Chance from equipment, talents and other sources;
+点数没有上限不等于最终属性没有上限。	An uncapped point allocation does not remove the final stat cap.
+与同类冷却缩减相加；	Adds to other Cooldown Reduction;
+最终冷却缩减上限为 85%。	Final Cooldown Reduction is capped at 85%.
+增加护甲面板数值，不是每点直接获得 1% 减伤。	Increases the Armor stat; each point does not directly grant 1% damage reduction.
+增加魔抗面板数值，不是每点直接获得 1% 魔法减伤。	Increases the Magic Resistance stat; each point does not directly grant 1% magic damage reduction.
+每点 +最大生命的 0.05% / 秒；	+0.05% of Max HP per second per point;
+每点 +最大生命的 0.01%；	+0.01% of Max HP per point;
+按最终最大生命计算，结果取整数。	Uses final Max HP, rounded to an integer.
+提高命中恢复属性；	Increases Life on Hit;
+具体伤害是否触发命中恢复仍由对应伤害路径决定，不表示所有持续伤害和二级伤害都会回血。	Whether damage triggers Life on Hit depends on its damage path. Not every damage-over-time or secondary effect restores HP.
+相对增加药水掉落概率，不增加药水治疗量；	Relatively increases potion drop chance, not potion healing;
+加 5% 不是直接增加 5 个百分点掉落率。	A 5% bonus does not directly add 5 percentage points of drop chance.
+英文预览版	English preview
+新增中英文切换、英文资料查询与工具界面，并开放骑士、武僧阶段操作的英文版。	Added language switching, English encyclopedia and tools, and English phase-by-phase actions for Knight and Monk.
+多语言	Multilingual
+英文预览	English preview
+新增	Added
+优化	Improved
+说明	Note
+新增 /en/ 英文页面；中英文切换保留当前条目、攻略阶段和页面锚点。	Added English pages under /en/. Language switching preserves the entry, guide phase and page anchor.
+为资料库名称、技能与装备模板说明使用官方英文，资料与图片继续按页加载。	Uses official English for encyclopedia names and skill / equipment description templates. Data and images continue to load by page.
+翻译骑士、武僧的七个升级阶段及 70 级后路线；保留技能、辅助和主副星盘图示。	Translated Knight and Monk actions across seven leveling phases and post-70 progression, retaining skill, support and board diagrams.
+增加英文搜索、筛选、计算器、商城和统计文案，调整桌面长文本布局。	Added English search, filters, calculators, shop and statistics text, with desktop layout adjustments for longer labels.
+英文首版为预览版；未校对的扩展说明与其他职业攻略正文保留中文并标记，可随时打开同页中文原文。	This first English edition is a preview. Unreviewed advanced notes and other class-guide prose remain in Chinese and are marked. The matching Chinese page is always available.
+" lang="zh-CN" hreflang="zh-CN" title="简体中文">中文	" lang="zh-CN" hreflang="zh-CN" title="Simplified Chinese">中文
+中文	中文
+">第 	">Level 
+目标中心距离 > 6 米	Target center distance > 6 meters
+亿	×100,000,000
+万	×10,000
+减速增伤	Damage to Slowed
+眩晕增伤	Damage to Stunned
+对眩晕伤害硬控制判定	Damage to Stunned: hard crowd control check
+流血增伤	Damage to Bleeding
+中毒增伤	Damage to Poisoned
+燃烧增伤	Damage to Burning
+充能增伤	Damage to Static
+易伤增伤	Vulnerable Damage
+按游戏词条“	Filter using the actual condition for the affix “
+”的实际判定筛选。	”.
+中英文 Wiki	Chinese and English Wiki
+新增完整英文页面，涵盖资料库、六职业攻略、战斗机制、状态来源及各项工具。	Added complete English pages covering the database, all six class guides, combat mechanics, status sources and tools.
+英文	English
+新增 /en/ 英文页面；中英文切换保留当前条目、攻略阶段和页面锚点。	Added English pages under /en/. Switching languages preserves the current entry, guide stage and page anchor.
+为资料库名称、技能与装备模板说明使用官方英文，资料与图片继续按页加载。	Database names and skill and equipment template descriptions use official English. Data and images continue to load per page.
+翻译六个职业的分阶段开荒攻略与 70 级后路线，保留技能、辅助、装备和主副星盘图示。	Translated staged leveling and post-70 guides for all six classes, retaining skill, Support, equipment, and main and secondary Star Board illustrations.
+增加英文搜索、筛选、计算器、商城和统计文案，调整桌面长文本布局。	Added English search, filters, calculators, shop and statistics text, with desktop layout adjustments for longer text.
+中英文资料保持相同数值，补充英文状态搜索、同页语言切换与英文错误页面。	Chinese and English data retain identical values. Added English status search, same-page language switching and English error pages.

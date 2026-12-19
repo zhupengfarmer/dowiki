@@ -1,0 +1,1 @@
+const fs=require('fs'),p='work/portal/test-art-planner.cjs';let s=fs.readFileSync(p,'utf8').replace("await b.evaluate('const e=document.querySelector('","await b.evaluate('(()=>{const e=document.querySelector('").replace("e.dispatchEvent(new Event(\"change\",{bubbles:true}));');","e.dispatchEvent(new Event(\"change\",{bubbles:true}));})()');");fs.writeFileSync(p,s);

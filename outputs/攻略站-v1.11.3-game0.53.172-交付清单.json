@@ -1,0 +1,55 @@
+{
+  "siteVersion": "1.11.3",
+  "tests": {
+    "calculatorVectors": 96,
+    "statistics": 26,
+    "combatBrowser": 309,
+    "baseline": 7695,
+    "damageContent": 36902,
+    "derivedEffectBrowser": 724,
+    "regressionBrowser": 442,
+    "runtime": 2012,
+    "packagedService": 38
+  },
+  "assets": 1337,
+  "statsDatabaseIncluded": false,
+  "gameVersion": "0.53.172",
+  "date": "2026-12-12",
+  "packages": [
+    {
+      "file": "攻略站-v1.11.3-game0.53.172-发布包.zip",
+      "bytes": 42368075,
+      "sha256": "c7a618d1b67b58dc5954e6d970202f1afaf9123e517d8f7b1aacb4202d0443bf",
+      "files": 4870,
+      "kind": "发布包"
+    },
+    {
+      "file": "攻略站-v1.11.3-game0.53.172-服务部署包.zip",
+      "bytes": 42442045,
+      "sha256": "ceb45ec15800900124376ad050fe7ac90551dd4abbe9f169691142e4dbf1b698",
+      "files": 4873,
+      "kind": "服务部署包"
+    }
+  ],
+  "publicOnly": true,
+  "coverage": {
+    "siteVersion": "1.11.3",
+    "gameVersion": "0.53.172",
+    "effects": 212,
+    "edges": 1399,
+    "sourcePages": 332,
+    "byKind": {
+      "full": 2,
+      "burst": 4,
+      "proc": 121,
+      "reflect": 5,
+      "recast": 35,
+      "execute": 11,
+      "cast": 18,
+      "wither": 1,
+      "stat": 4,
+      "thornsPulse": 3,
+      "dotBurst": 8
+    }
+  }
+}

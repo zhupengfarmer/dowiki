@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+let s=fs.readFileSync(path.join(__dirname,'planner-data-0178.cjs'),'utf8');
+s=s.replace("game-update-20261215b","game-update-20261217").replace("pairs=JSON.parse(fs.readFileSync(path.join(log,'bilingual-content-0178.json')))","pairs={}").replaceAll('export-cube-0176.gd','export-cube-0179.gd').replaceAll("d.build='0.53.178'","d.build='0.53.179'");
+s=s.replace(/ const cls=P\.defs\.CLASSES\.doomcaller;d\.classes\.push\([^\r\n]+\r?\n/,'');
+s=s.replace("sups:a.sups||[]","sups:[...new Set([...(a.sups||[]),...P.skill_data.ULT_SUPS.filter(sid=>P.skill_data.SUPPORTS[sid].for===(a.src||id))])]");
+s=s.replace('icon:a.icon,...decor(\'support\',id)','icon:a.icon,ult:!!a.ult,...decor(\'support\',id)');
+s=s.replace("rar:a.rar,cls:a.cls||'',school:a.school","rar:a.rar,ult:!!a.ult,cls:a.cls||'',school:a.school");
+s=s.replace("rar:a.rar,fam:a.fam,icon:","rar:a.rar,ult:!!a.ult,fam:a.fam,icon:");
+s=s.replace(" fs.writeFileSync(file,JSON.stringify(d));", " d.stats.dq_bp={name:locale==='en'?'Drop Quantity':'掉落数量',cls:d.classes.map(c=>c.id)};\n d.source={baseline:'official planner data',nativeOverlay:'0.53.179',installedPck:require('../logs/game-update-20261217/source-provenance.json').installedPackageSha256};\n for(const ch of d.charms){if(ch.id==='u_void_king')ch.desc+=' '+(locale==='en'?'Actual in 0.53.179: both rules merge into one repeat at 50% strength, giving two total direct hits.':'0.53.179 实际：两条追加规则合并，只追加一次 50% 强度的直接命中，合计两次。');if(P.bless_data.BLESSINGS[ch.id].fx?.some(f=>f[0]==='amod'&&f[2]==='sumdur'&&f[3]===990000))ch.desc+=' '+(locale==='en'?'Actual duration modifier: +9900% (100 times the native duration), rather than an infinite timer.':'实际持续时间修正为 +9900%（原生时长的 100 倍），计时并非无限。');}\n fs.writeFileSync(file,JSON.stringify(d));");
+s=s.replace(" fs.writeFileSync(file,JSON.stringify(d));", " for(const row of [d.kon.find(x=>x.id==='long_hunt'),d.sigils.find(x=>x.id==='pk_long_hunt')].filter(Boolean)){const native=P.kon_data.ITEMS.long_hunt;row.desc=text(native.desc,native.tok,1,locale)+' '+(locale==='en'?'Actual effect: +8% all-damage amplification per stack, up to6stacks (+48%).':'实际效果：每层全伤害增幅 +8%，最多 6 层，合计 +48%；中文游戏显示的 6% 与实际值不符。');}\n fs.writeFileSync(file,JSON.stringify(d));");
+fs.writeFileSync(path.join(__dirname,'planner-data-0179.cjs'),s);
+console.log('Prepared planner data 179 updater');

@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm');
+const root=path.resolve(__dirname,'../..'),site=path.join(root,'outputs/攻略站'),version='1.18.2';
+const manualFile=path.join(__dirname,'i18n/manual.json'),manual=JSON.parse(fs.readFileSync(manualFile));
+function T(a,b){manual[a]=b;return a;}
+const update={id:'wiki-'+version,date:'2026-12-14',siteVersion:version,gameVersion:'0.53.175',title:T('配装描述移至页面顶部','Build description moved to the top'),summary:T('配装描述现在显示在返回配装广场下方，便于先阅读构筑思路再查看配置。','Build descriptions now appear below the gallery link, so you can read the build notes before reviewing its setup.'),tags:['优化','配装'],changes:[{type:'优化',text:T('配装编辑页和分享查看页统一将描述置顶，保留编辑、自动保存及只读权限。','Build descriptions appear at the top of both the editor and shared build pages, with editing, autosave and read-only permissions preserved.'),route:'planner'}]};
+const updateFile=path.join(__dirname,'updates.json'),updates=JSON.parse(fs.readFileSync(updateFile));if(updates.some(x=>x.id===update.id))throw Error('Release already applied');updates.unshift(update);fs.writeFileSync(updateFile,JSON.stringify(updates,null,2)+'\n');
+const p=path.join(site,'data.js'),scope={window:{}};let js=fs.readFileSync(p,'utf8');vm.runInNewContext(js,scope);scope.window.WIKI_DATA.updates=updates;scope.window.WIKI_DATA.expansion.siteVersion=version;if(!/^window\.WIKI_DATA=\{[^\n]*\};$/m.test(js))throw Error('Manifest');fs.writeFileSync(p,js.replace(/^window\.WIKI_DATA=\{[^\n]*\};$/m,()=> 'window.WIKI_DATA='+JSON.stringify(scope.window.WIKI_DATA)+';'));
+fs.writeFileSync(manualFile,JSON.stringify(manual,null,2)+'\n');const pkg=path.join(root,'outputs/攻略站统计服务/package.json'),P=JSON.parse(fs.readFileSync(pkg));P.version=version;fs.writeFileSync(pkg,JSON.stringify(P,null,2)+'\n');
+let prepare=fs.readFileSync(path.join(__dirname,'prepare-release-art.cjs'),'utf8').replaceAll('planner-variant-20261214','planner-description-top-20261214').replaceAll('1.18.1',version).replaceAll('9246','9247').replaceAll('test-page-loading-art.cjs','test-page-loading-description-top.cjs');fs.writeFileSync(path.join(__dirname,'prepare-release-description-top.cjs'),prepare);
+console.log('Prepared website '+version);

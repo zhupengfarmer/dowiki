@@ -1,0 +1,25 @@
+[Unit]
+Description=Dungekon Wiki and queue observer
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=dungekon
+Group=dungekon
+SupplementaryGroups=dungekon-queue
+WorkingDirectory=/opt/dungekon-wiki
+EnvironmentFile=/etc/dungekon-wiki/wiki.env
+ExecStart=/usr/bin/node /opt/dungekon-wiki/server.cjs
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=45
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/dungekon-wiki
+
+[Install]
+WantedBy=multi-user.target

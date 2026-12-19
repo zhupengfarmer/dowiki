@@ -1,0 +1,2 @@
+const fs=require('node:fs'),vm=require('node:vm');
+(async()=>{let s=await fetch('https://dungekon.com/planner/?lang=zh-CN').then(r=>r.text());fs.writeFileSync('work/downloads/planner/index.html',s);console.log(s.match(/<(?:script|link)[^>]+(?:src|href)=[^>]+>/g));const b={window:{WIKI_CHUNKS:{}}};vm.runInNewContext(fs.readFileSync('outputs/攻略站/data.js','utf8'),b);const d=b.window.WIKI_DATA;console.log('keys',Object.keys(d));console.log('categories',Object.entries(Object.groupBy(Object.values(d.entries),e=>e.cat)).map(([k,v])=>[k,v.length,v[0]]));})();

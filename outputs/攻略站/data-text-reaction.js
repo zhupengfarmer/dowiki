@@ -1,0 +1,1 @@
+window.WIKI_CHUNKS=window.WIKI_CHUNKS||{};window.WIKI_CHUNKS["text-reaction"]={"entries":{"reaction:thermal":{"desc":"目标已有燃烧，再受到冰霜伤害命中：消耗一层燃烧，造成 130% 武器伤害的冰霜伤害，随后施加易伤。"},"reaction:shatter":{"desc":"目标已有冰冷，再受到闪电伤害命中：消耗一层冰冷，造成 90% 武器伤害的闪电伤害，范围 2 米。"},"reaction:overload":{"desc":"目标已有充能，再受到火焰伤害命中：消耗一层充能，造成 110% 武器伤害的火焰伤害，范围 2.5 米，随后施加踉跄。"}}};

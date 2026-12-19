@@ -1,0 +1,7 @@
+'use strict';
+const fs=require('fs'),path=require('path'),{spawnSync}=require('child_process');
+const root=path.resolve(__dirname,'../..'),runtime=path.join(root,'work/tests/endgame-wiki-20261212'),logs=path.join(root,'work/logs/endgame-wiki-20261212'),godot=path.join(root,'work/deps/godot-4.6.2/Godot_v4.6.2-stable_win64_console.exe');
+const env={...process.env,TEMP:path.join(root,'work/tmp'),TMP:path.join(root,'work/tmp'),TMPDIR:path.join(root,'work/tmp'),APPDATA:path.join(runtime,'user'),LOCALAPPDATA:path.join(runtime,'user')};
+for(const [name,args]of [['import',['--editor','--import','--quit']],['runtime',['--script','test.gd']]]){const r=spawnSync(godot,['--headless','--path',runtime,...args,'--log-file',path.join(logs,name+'.log')],{env,windowsHide:true,encoding:'utf8',timeout:180000,maxBuffer:16*1024*1024});const output=(r.stdout||'')+'\n'+(r.stderr||'');fs.writeFileSync(path.join(logs,name+'-output.log'),output);if(/SCRIPT ERROR|Parse Error|Compile Error|^ERROR:/m.test(output)||r.error||r.status!==0)throw Error(name+' failed; see '+logs);}
+for(const name of ['runtime-data','runtime-validation']){const data=JSON.parse(fs.readFileSync(path.join(runtime,name+'.json'),'utf8'));fs.writeFileSync(path.join(logs,name+'.json'),JSON.stringify(data,null,2));}
+const v=JSON.parse(fs.readFileSync(path.join(logs,'runtime-validation.json')));console.log(JSON.stringify({total:v.total,passed:v.passed,failures:v.checks.filter(x=>!x.pass)},null,2));if(v.total<1||v.total!==v.passed)process.exitCode=1;

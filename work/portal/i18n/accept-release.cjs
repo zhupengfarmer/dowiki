@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'../../..'),logs=path.join(root,'work/logs/i18n-20261213');
+const read=p=>JSON.parse(fs.readFileSync(path.join(root,p)));
+const pages=read('work/logs/i18n-final-20261213/all-pages.json');
+assert.equal(pages.pages,7054);assert.equal(pages.rendered,7054);assert.equal(pages.layoutChecks,21162);assert.equal(pages.issuePages,0);assert.equal(pages.missingLinks.length,0);assert.equal(pages.locales.en,3527);assert.equal(pages.locales['zh-CN'],3527);
+const integrity=read('work/logs/i18n-20261213/integrity.json'),complete=read('work/logs/i18n-20261213/completeness.json'),numbers=read('work/logs/i18n-20261213/prose-numbers.json');
+assert.equal(integrity.issueCount,0);assert.equal(complete.issueCount,0);assert.equal(numbers.distinctMismatches,0);
+const en=read('work/logs/i18n-20261213/interaction-layouts.json'),zh=read('work/logs/style-audit-20261213/interaction-layouts.json'),browser=read('work/logs/i18n-20261213/browser-behavior.json'),service=read('work/logs/i18n-20261213/statistics.json'),desktop=read('work/logs/i18n-20261213/desktop-layouts.json');
+assert.equal(en.checks,127);assert.equal(zh.checks,127);assert.equal(en.failures.length,0);assert.equal(zh.failures.length,0);assert.equal(browser.passed,30);assert.equal(browser.total,30);assert.equal(service.passed,9);assert.equal(desktop.results.filter(r=>!r.ready||r.bodyWidth>r.width+2).length,0);
+const source=path.join(root,'outputs/攻略站'),staged=path.join(root,'work/build/wiki-v1.13.0/public'),files=fs.readdirSync(source,{recursive:true}).filter(f=>fs.statSync(path.join(source,f)).isFile());
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex');for(const file of files)assert.equal(sha(fs.readFileSync(path.join(source,file))),sha(fs.readFileSync(path.join(staged,file))),'Staged file differs: '+file);
+const pkg=read('outputs/攻略站-v1.13.0-交付清单.json');assert.equal(sha(fs.readFileSync(path.join(root,'outputs',pkg.file))),pkg.sha256);
+const report={version:'1.13.0',gameVersion:'0.53.172',date:'2026-12-13',accepted:true,pages:7054,chinesePages:3527,englishPages:3527,layoutChecks:21162,desktopWidths:pages.desktopWidths,chineseInteractions:zh.checks,englishInteractions:en.checks,browserBehavior:browser.passed,serviceChecks:service.passed,representativeDesktopChecks:desktop.checks,numericValues:integrity.numericAndBooleanValuesCompared,prosePairs:numbers.stringsCompared,assets:integrity.uniqueDataAssets,resourceLinks:integrity.resourceLinksChecked,packageFile:pkg.file,packageSha256:pkg.sha256,stagedFilesCompared:files.length};
+fs.writeFileSync(path.join(logs,'release-acceptance.json'),JSON.stringify(report,null,2));
+fs.copyFileSync(path.join(root,'work/logs/style-audit-20261213/interaction-layouts.json'),path.join(logs,'chinese-interaction-layouts.json'));
+fs.writeFileSync(path.join(root,'outputs/中英文Wiki-v1.13.0-验收报告.md'),'# 中英文 Wiki v1.13.0 验收\n\n日期：2026-12-13。游戏资料版本：0.53.172。\n\n- 中文 3,527 页，英文 3,527 页，全部完成逐页浏览器验收。\n- 1280、1600、1920 三种桌面宽度，共 21,162 次布局检查；页面问题 0，缺失链接 0。\n- 中英文交互各 127 项，语言切换和计算器对照 30 项，服务和本地化错误页 9 项，全部通过。\n- '+numbers.stringsCompared.toLocaleString('en-US')+' 组说明文字数值对照、'+integrity.numericAndBooleanValuesCompared.toLocaleString('en-US')+' 个数字与布尔值对照，未发现差异。\n- 英文未翻译片段 0，预览标记 0；原版图片及共享资源完整。\n- 六职业分阶段攻略、战斗机制、状态来源、怪物、天顶、至尊、无尽、商城及各项工具均已覆盖。\n- 计算和验收记录保存在维护目录，不进入公开网站。\n\n部署包：'+pkg.file+'\n\nSHA-256：'+pkg.sha256+'\n');
+console.log(JSON.stringify(report));

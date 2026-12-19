@@ -1,0 +1,7 @@
+/* Elementalist guide · desktop */
+.elementalist-hero{background-image:linear-gradient(90deg,#192329fa 0,#222638ed 38%,#302c4133 100%),var(--class-art);background-position:72% center}
+.elementalist-actions .tile-row{margin:10px 0 5px}.elementalist-actions li>div{min-width:0}
+.el-or{display:inline-block;font-size:14px;color:var(--muted);margin:6px}
+.el-recommendation{padding:20px 0;border-bottom:1px solid #b6975833}.el-recommendation:last-child{border-bottom:0;padding-bottom:0}.el-recommendation:first-child{padding-top:0}
+.el-recommendation p{font-size:18px;line-height:1.85;margin:12px 0 0}.el-recommendation h3{margin:0 0 14px;font-size:21px}
+.guide-card.elementalist .guide-card-art{background-position:60% 22%}.guide-card-grid:has(.elementalist){grid-template-columns:repeat(2,minmax(0,1fr))}.guide-card-grid:has(.elementalist) .elementalist{grid-column:1/-1;min-height:280px}.guide-card.elementalist .guide-card-content{width:68%}.guide-card.elementalist .guide-card-art{left:30%}

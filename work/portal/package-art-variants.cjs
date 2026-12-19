@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),{spawnSync}=require('child_process');
+const root=path.resolve(__dirname,'../..'),site=path.join(root,'outputs/攻略站'),stage=path.join(root,'work/build/wiki-v1.18.1'),archive=path.join(root,'outputs/攻略站-v1.18.1-game0.53.175-patch.tar.gz');
+for(const file of ['planner-validation.json','native-validation.json','loading/validation.json']){const r=JSON.parse(fs.readFileSync(path.join(root,'work/logs/planner-variant-20261214',file)));if(!r.pass)throw Error('Validation missing: '+file);}
+if(fs.existsSync(stage)||fs.existsSync(archive))throw Error('Release already exists');fs.mkdirSync(stage,{recursive:true});if(fs.realpathSync(stage)!==stage||!stage.toLowerCase().startsWith('e:\\codex\\'))throw Error('Unsafe build path');
+let files=0;function copy(src,rel){const out=path.join(stage,rel);fs.mkdirSync(path.dirname(out),{recursive:true});fs.copyFileSync(src,out);files++;}
+for(const rel of fs.readdirSync(site,{recursive:true})){const input=path.join(site,rel);if(!fs.statSync(input).isFile()||!/(?:\.(?:html|js|css|json|xml)(?:\.(?:gz|br))?)$/.test(rel))continue;copy(input,path.join('public',rel));}
+for(const name of ['server.cjs','package.json','planner-service.cjs','planner-gallery-service.cjs'])copy(path.join(root,'outputs/攻略站统计服务',name),name);
+const engine=path.join(root,'work/deps/planner-engine');for(const name of ['project.godot','worker.gd','worker.gd.uid','provenance.json','check.json','check-large.json','check-fan-pet.json','check-update-0175.json','check-art-variants.json','.godot/global_script_class_cache.cfg'])copy(path.join(engine,name),path.join('planner-engine',name));
+for(const dir of ['core','game'])for(const rel of fs.readdirSync(path.join(engine,dir),{recursive:true})){const src=path.join(engine,dir,rel);if(fs.statSync(src).isFile()&&rel.endsWith('.gd'))copy(src,path.join('planner-engine',dir,rel));}
+const packed=spawnSync('tar',['-czf',archive,'-C',stage,'.'],{windowsHide:true,encoding:'utf8',timeout:120000});if(packed.error||packed.status)throw Error(packed.stderr||packed.error);
+const sha256=crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex'),manifest={siteVersion:'1.18.1',gameVersion:'0.53.175',engineVersion:'1.18.0',baseRelease:'1.18.0',file:path.basename(archive),sha256,bytes:fs.statSync(archive).size,files};fs.writeFileSync(path.join(root,'outputs/攻略站-v1.18.1-交付清单.json'),JSON.stringify(manifest,null,2));
+let script=fs.readFileSync(path.join(__dirname,'deploy-art-variants.template.sh'),'utf8').replace('__PATCH_SHA256__',sha256);fs.writeFileSync(path.join(__dirname,'deploy-art-variants.sh'),script);
+let ssh=fs.readFileSync(path.join(__dirname,'queue-repair-ssh.cjs'),'utf8');if(!ssh.includes("'/opt/dungekon-wiki/wiki-v1.18.1-upload.tar.gz'")){ssh=ssh.replace("'/opt/dungekon-wiki/wiki-v1.17.5-upload.tar.gz'","'/opt/dungekon-wiki/wiki-v1.17.5-upload.tar.gz','/opt/dungekon-wiki/wiki-v1.18.1-upload.tar.gz'");fs.writeFileSync(path.join(__dirname,'queue-repair-ssh.cjs'),ssh);}
+console.log(manifest);

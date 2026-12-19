@@ -1,0 +1,1 @@
+window.WIKI_CHUNKS["article-zenith"]={"article":{"id":"zenith","title":"Zenith progression manual","icon":"dock_paragon","group":"Endgame","lead":"Post-70 Zenith levels, 13 stats, point caps and XP requirements.","route":"guide/systems/zenith","image":"../assets/0412beee8e52fa7f.png","sections":[]}};

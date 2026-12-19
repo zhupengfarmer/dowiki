@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "siteVersion": "1.23.0",
+  "gameVersion": "0.53.180",
+  "trackedCandidates": 12706,
+  "htmlPages": 7770,
+  "htmlReferences": 70681,
+  "javascriptFiles": 1356,
+  "credentialFindings": 0,
+  "issues": []
+}

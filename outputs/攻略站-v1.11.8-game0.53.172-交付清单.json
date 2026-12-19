@@ -1,0 +1,61 @@
+{
+  "publicOnly": true,
+  "packages": [
+    {
+      "kind": "发布包",
+      "files": 4872,
+      "sha256": "74f28c7c0f50c94eeea39002960093bc4c0874113b9da94401f729c7d9c6f0bd",
+      "bytes": 43213396,
+      "file": "攻略站-v1.11.8-game0.53.172-发布包.zip"
+    },
+    {
+      "kind": "服务部署包",
+      "files": 4879,
+      "sha256": "d4f47736e02d31a9ca024cf3a55d48acef72249996f1407cc590a69a22e49a76",
+      "bytes": 43295070,
+      "file": "攻略站-v1.11.8-game0.53.172-服务部署包.zip"
+    }
+  ],
+  "siteVersion": "1.11.8",
+  "gameVersion": "0.53.172",
+  "tests": {
+    "statistics": 26,
+    "browser": 36,
+    "service": 51
+  },
+  "deployed": false,
+  "assets": 1337,
+  "authentication": "Steam auto-login and two real queue samples verified at 30-second intervals",
+  "liveGameQueueTested": true,
+  "date": "2026-12-12",
+  "statsDatabaseIncluded": false,
+  "steamAccountLoginTested": true,
+  "liveAccountTested": true,
+  "collectorVersion": "1.0.0",
+  "validation": {
+    "service": 51,
+    "browser": 36,
+    "dashboard": 24,
+    "dashboardBrowser": 25,
+    "statistics": 26,
+    "packagedWebsite": 376,
+    "isolation": 128,
+    "accountProvider": 22,
+    "guardAlgorithm": 6,
+    "packagedCollector": 18,
+    "liveQueue": 15
+  },
+  "totalChecks": 727,
+  "liveQueueSamples": [
+    {
+      "observedAt": "2026-12-12T08:33:28.371Z",
+      "position": 1125,
+      "etaSeconds": 10228
+    },
+    {
+      "observedAt": "2026-12-12T08:34:08.018Z",
+      "position": 1115,
+      "etaSeconds": 9558
+    }
+  ]
+}

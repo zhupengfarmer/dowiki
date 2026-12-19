@@ -1,0 +1,1 @@
+const fs=require('fs'),path=require('path');let s=fs.readFileSync(path.join(__dirname,'test-live-0176.cjs'),'utf8').replace("origin='https://dungekon.baizhigame.cn'","origin='http://127.0.0.1:9265'").replace("'public-validation.json'","'production-browser-validation.json'");fs.writeFileSync(path.join(__dirname,'test-production-0176.cjs'),s);

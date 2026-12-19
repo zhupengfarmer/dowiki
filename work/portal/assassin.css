@@ -1,0 +1,9 @@
+/* Assassin guide · desktop */
+.assassin-hero{background-image:linear-gradient(90deg,#181923fa 0,#241c34ed 43%,#35284133 100%),var(--class-art);background-position:72% center}
+.assassin-actions .tile-row{margin:10px 0 5px}.assassin-actions li>div{min-width:0}
+.guide-card-grid:has(.assassin){grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide-card-grid:has(.assassin) .elementalist,.guide-card-grid:has(.assassin) .assassin{grid-column:auto;min-height:330px}
+.guide-card-grid:has(.assassin) .elementalist .guide-card-content,.guide-card.assassin .guide-card-content{width:78%}
+.guide-card-grid:has(.assassin) .elementalist .guide-card-art,.guide-card.assassin .guide-card-art{left:36%;background-position:60% 22%}
+.guide-card.assassin{border-color:#a58bff66;background:linear-gradient(135deg,#242232,#151a22)}
+.guide-card.assassin .eyebrow{color:#bba2ff}

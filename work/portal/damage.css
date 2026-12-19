@@ -1,0 +1,10 @@
+/* Damage scaling · desktop */
+.damage-component,.damage-modifier{border:1px solid #384865;border-radius:12px;margin:16px 0;background:linear-gradient(120deg,#182337,#141c2b)}
+.damage-component>summary,.damage-modifier>summary{padding:16px 20px;cursor:pointer;font-size:18px;color:#e8efff}
+.damage-component>summary>b{display:block;margin:8px 0 0 18px;font-size:14px;color:#80d9e3;font-weight:500}
+.damage-component-body,.damage-modifier>p,.damage-modifier>details{padding:0 20px 16px;font-size:17px;line-height:1.85}
+.damage-base{color:#f7d891}.damage-trigger{border-left:3px solid #d7a75b;padding:10px 15px;background:#c4974520}
+.damage-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}.damage-columns>div{background:#0d152280;border-radius:10px;padding:0 16px}
+.damage-columns h3{font-size:17px;color:#8bd9bf}.damage-columns>div+div h3{color:#d7b5bc}
+.damage-links{display:flex;gap:10px;flex-wrap:wrap;padding:12px 0}.damage-links .pill{max-width:100%}
+/* End damage scaling */

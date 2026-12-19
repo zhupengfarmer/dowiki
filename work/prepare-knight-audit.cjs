@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs');
+let s=fs.readFileSync('work/audit-monk-full.cjs','utf8').replaceAll('武僧','骑士').replaceAll('monk','knight').replace("date:'2026-12-10'","date:'2026-12-11'").replace("const sourceAudit=JSON.parse(fs.readFileSync('outputs/骑士开荒-机制核对.json','utf8'));","const sourceAudit={sourceSHA256:JSON.parse(fs.readFileSync('work/knight-core-hashes.json','utf8'))};");
+s=s.replace('/^骑士全系统-(?:fist|rising|hurl)-\\d+(?:-verified)?\\.json$/','/^骑士全系统-(?:knell|commander|pyre|gyre|ironwall|skewer|siege)-\\d+(?:-[a-z]+)?\\.json$/');
+s=s.replace("+(file.includes('verified')?'-verified':'')+'.log'","+'-'+(file.match(/-\\d+-([a-z]+)\\.json$/)?.[1]||'')+'.log'");
+s=s.replace("['10-全系统自然开荒记录.md','11-完整成长系统与卡关整备.md']","['10-全系统与资源.md','11-复现与验证.md']");
+s=s.replace("['work/knight-full-controller.gd','work/knight-full.gd','work/run-knight-full.ps1','work/knight-plans.json','work/knight-stage-systems.cjs','work/knight-resource-report.cjs']","['work/knight-full.gd','work/run-knight.ps1','work/knight-plans.json','work/knight-routes.json','work/knight-matrix.gd','work/build-knight-visual.cjs']");
+const at=s.indexOf("const all=fs.readdirSync");
+s=s.slice(0,at)+"check('源码与原字节码探针一致',()=>{const a=JSON.parse(fs.readFileSync('work/logs/knight-core-probe-source.json')),b=JSON.parse(fs.readFileSync('work/logs/knight-core-probe-shipped.json'));assert.deepStrictEqual(a,b);return{sourceHash:hash('work/logs/knight-core-probe-source.json'),shippedHash:hash('work/logs/knight-core-probe-shipped.json'),result:'identical'};});\n"+s.slice(at);
+fs.writeFileSync('work/audit-knight-full.cjs',s);
+let g=fs.readFileSync('work/monk-full-resume-check.gd','utf8').replaceAll('武僧','骑士').replace('hurl-2707-verified','ironwall-1103');
+fs.writeFileSync('work/knight-full-resume-check.gd',g);
+fs.writeFileSync('work/tests/knight-runtime/resume-check.gd',g);

@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto'),{spawnSync}=require('child_process');
+const root=fs.realpathSync(path.resolve(__dirname,'../..')),task='defense-order-20261212',fixture=path.join(root,'work/tests',task,'runtime'),logs=path.join(root,'work/logs',task),tmp=path.join(root,'work/tmp');
+for(const dir of [fixture,logs,path.join(fixture,'core'),path.join(fixture,'game')]){fs.mkdirSync(dir,{recursive:true});if(!fs.realpathSync(dir).toLowerCase().startsWith('e:\\codex\\'))throw Error('Destination outside E:');}
+const proof=require('../logs/game-update-20261212/source-provenance.json'),idx=require('../../outputs/pck-index.json'),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),pack=fs.readFileSync(idx.input);
+if(sha(pack)!==proof.installedPackageSha256)throw Error('Game changed');
+for(const e of proof.verified){const rel=e.path.replace(/\.gdc$/,'.gd'),source=fs.readFileSync(path.join(root,'outputs/recovered',rel)),entry=idx.entries.find(x=>x.path===e.path);if(sha(source)!==e.recovered||sha(pack.subarray(entry.offset,entry.offset+entry.size))!==e.bytecode)throw Error('Source mismatch '+rel);fs.writeFileSync(path.join(fixture,rel),source);}
+fs.copyFileSync(path.join(root,'outputs/recovered/game/i18n.gd'),path.join(fixture,'game/i18n.gd'));
+fs.copyFileSync(path.join(__dirname,'defense-order-test.gd'),path.join(fixture,'test.gd'));
+fs.writeFileSync(path.join(fixture,'project.godot'),'config_version=5\n[application]\nconfig/name="Defense order audit"\nconfig/use_custom_user_dir=true\nconfig/custom_user_dir_name="DefenseOrder20261212"\n[debug]\ngdscript/warnings/treat_warnings_as_errors=false\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n');
+fs.writeFileSync(path.join(logs,'source-provenance.json'),JSON.stringify(proof,null,2));
+const env={...process.env,TEMP:tmp,TMP:tmp,TMPDIR:tmp,APPDATA:path.join(fixture,'user'),LOCALAPPDATA:path.join(fixture,'user')};
+for(const [name,args] of [['import',['--editor','--import','--quit']],['runtime',['--script','test.gd']]]){const r=spawnSync(path.join(root,'work/deps/godot-4.6.2/Godot_v4.6.2-stable_win64_console.exe'),['--headless','--path',fixture,...args,'--log-file',path.join(logs,name+'.log')],{env,windowsHide:true,encoding:'utf8',timeout:120000,maxBuffer:16*1024*1024});const output=r.stdout+'\n'+r.stderr;fs.writeFileSync(path.join(logs,name+'-output.log'),output);if(r.error||r.status!==0||/SCRIPT ERROR|Parse Error|Compile Error|^ERROR:/m.test(output))throw Error(name+' failed '+output.slice(-5000));}
+const source=fs.readFileSync(path.join(root,'outputs/攻略站/site.js'),'utf8'),start=source.indexOf('function calculateDefenseDamage('),end=source.indexOf('function defenseResultHtml(',start),box={};vm.runInNewContext(source.slice(start,end),box);
+const actual=JSON.parse(fs.readFileSync(path.join(fixture,'actual.json'),'utf8')),checks=[];
+for(const [type,rawDamage,defense,attackerLevel,resistanceBp,generalDrBp,damage,reductionBp] of actual.rows){const got=box.calculateDefenseDamage({rawDamage,defense,attackerLevel,resistanceBp,generalDrBp});checks.push({pass:got.damage===damage&&got.reductionBp===reductionBp,...(got.damage!==damage||got.reductionBp!==reductionBp?{input:[type,rawDamage,defense,attackerLevel,resistanceBp,generalDrBp],expected:damage,got}: {})});}
+const result={siteVersion:'1.12.1',gameVersion:actual.version,total:checks.length,passed:checks.filter(x=>x.pass).length,failures:checks.filter(x=>!x.pass)};
+fs.copyFileSync(path.join(fixture,'actual.json'),path.join(logs,'game-actual-vectors.json'));fs.writeFileSync(path.join(logs,'runtime-validation.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));if(result.passed!==result.total)process.exitCode=1;

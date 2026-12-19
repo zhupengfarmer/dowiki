@@ -1,0 +1,61 @@
+'use strict';
+const fs=require('fs'),path=require('path'),{parseFile}=require('./gd-literals.cjs');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'outputs'),d=JSON.parse(fs.readFileSync(path.join(out,'副本与BD数据.json'),'utf8'));
+const t=JSON.parse(fs.readFileSync(path.join(root,'work/attributes/parsed-tables.json'),'utf8')),lang=JSON.parse(fs.readFileSync(path.join(root,'work/extracted/lang/zh-CN.json'),'utf8')).src;
+const tr=s=>lang[s]||s,n=v=>Number(v).toLocaleString('en-US'),f=v=>Number(v.toFixed(5));
+const parsed=Object.fromEntries(['defs','desk_data','skill_data','kit_data','star_data','wiki_data','sigil_data'].map(id=>[id,parseFile(path.join(out,'recovered/core/'+id+'.gd'))]));
+function link(file,obj,label){const line=parsed[file].positions.get(obj);return '['+label+'](./recovered/core/'+file+'.gd'+(line?'#L'+line:'')+')';}
+function ref(file,line,label){return '['+label+'](./recovered/core/'+file+'.gd#L'+line+')';}
+const type={physical:'物理',fire:'火焰',cold:'寒冷',lightning:'闪电',poison:'毒素',arcane:'奥术'},slot={weapon:'武器',helm:'头部',chest:'胸甲',pants:'裤子',boots:'鞋',necklace:'项链',ring:'戒指',gloves:'手套',shoulders:'肩膀'},wt={staff:'法杖',bow:'弓',dagger:'匕首',sword:'剑',knuckle:'拳套'};
+function effect(a){return a.fx.map(x=>{switch(x[0]){case'dmg':return x[1]/10+'%攻击基值'+type[x[2]]+'直接伤害'+(x[4]?'＋固定'+x[4]:'')+'；'+(x[3]?'可暴击':'不暴击')+'、可闪避';case'heal':return'治疗'+x[1]/100+'%'+(x[2]==='ally'?'随机活同伴':'自身')+'最大生命';case'st':return'施加'+(d.statuses[x[1]]?.nameZh||x[1])+'，概率'+x[2]/100+'%';case'zone':return'延迟'+x[1]/1000+' s，'+x[2]+'跳地面，每'+x[3]/1000+' s造成'+x[4]/10+'%攻击基值'+type[x[5]]+'伤害（不闪避）';case'revive':return'满血复活所有已死普通同伴，排除Boss/小Boss';case'dash':return'突进接近玩家';default:return JSON.stringify(x);}}).join('；');}
+const lines=[],add=s=>lines.push(s);
+add('# 0.53.142 中装 BD、怪物与推进分析\n');
+add('分析日期：2026-12-10。基于用户提供客户端恢复脚本；PCK SHA256：'+d.pckSHA256+'。未运行游戏、未读取服务器排行。\n');
+add('## 推荐优先级\n');
+add('统一按70级、主要词条对路、普通传奇纹章成型，不依赖神话／Primal／大量T0；技能石等级、巅峰、宠物和强化预算应对齐。这里给的是机制推导的优先试配顺序，不是实测秒数榜或最高层榜。相邻组没有证据支持固定名次。\n');
+add('| 场景 | 优先试配 | 后续候选 | 判断依据 |\n|---|---|---|---|\n| 低压小怪速刷 | 逐风游侠、棱彩师元素使 | 暴风法师、撼地武僧 | 先手距离、覆盖与移动；不需满叠层就能击杀 |\n| 密集厚怪／高血波次 | 棱彩师元素使、撼地武僧 | 暴风法师、逐风游侠 | 逐目标全范围强技；地裂吃多目标震颤还能补气 |\n| 中装高压／冲层 | 暗刃刺客、铁甲卫骑士 | 石卫武僧；补足防御的元素使／法师／游侠 | 防御预算、回复／护盾、救命窗口与实际循环 |\n| 纯单Boss | 12箭逐风、剔骨暗刃值得优先比较 | 棱彩汇流、雷暴、叠层地裂 | 随机箭集中、连击与震颤供应；不能把单发系数当DPS |\n');
+add('只练一个刷资源，先看棱彩师；地图压力小、追跑图先手则先看逐风者。追中装稳定高层，先比较暗刃和铁甲卫。其他职业可通过装备补满85%DR，刺客并非无条件最高层；骑士长引导时无法重施保命，也不能默认不死。\n');
+add('技能、武器和星盘允许跨职业组合，职业原生减伤和伤害系数会保留。下列是六套围绕本职业机制、便于成型的模板，并未穷尽全部混搭。刺客持弓／远程法术等组合值得另测，不能未经循环验证就宣布冠军。\n');
+add('## 怪物出生数值\n');
+add('噩梦与炼狱的怪物全部70级；普通按关卡等级区间。怪物原始hp/dmg字段不是出生血量和伤害。\n');
+add('~~~text\n基础值 = 高难且hd字段>0 ? hd字段 : 原字段\n等级值 = trunc(trunc(基础值 × 对应GROWTH[等级] / 1000) × ease / 100)\n高难ramp = points[区域-1] + trunc((points[区域]-points[区域-1]) × (深度-1) / 7)\n高难HP进度 = round(a × (b/a)^(((区域-1)×7+深度-1)/69))\nHP倍率% = trunc(rampHP × HP进度 / 100)；攻击倍率% = rampDmg\n出生值 = trunc(等级值 × 难度倍率% / 100)\n高难普通怪：再乘地图归一化norm%；精英：HP×3，攻击×1.5\n末波Boss/小Boss：普通HP×0.60、攻击×0.80；高难HP×0.40、攻击×0.50\n~~~\n');
+add('各步整数截断。70级HP_GROWTH=399867、DMG_GROWTH=62777，均除1000。归一化按当前地图普通怪种类去重，排除原定义lead>0者，以最后7关平均HP和攻速加权攻击为参照，不按波次权重平均。同一普通怪在不同地图可有不同出生值。出生护甲和魔抗均为0，未套用未使用的enemy_armor函数。腐化、无尽词缀、临时增益另算。\n');
+add('证据：'+ref('defs',873,'难度与进度')+'、'+ref('defs',926,'归一化')+'、'+ref('defs',1495,'等级')+'、'+ref('defs',1538,'成长')+'、'+ref('sim',7368,'怪物出生')+'。\n');
+add('## 炼狱10-7实例\n');
+const final=d.stages.at(-1),unique=[...new Map(final.mobs.map(m=>[m.kind+':'+m.id,m])).values()];
+add('| 位置 | 怪物 | 单只生命 | 攻击基值 |\n|---|---|---:|---:|');for(const m of unique)add('| '+(m.kind==='final'?'末波':'普通波')+' | '+m.name+' | '+n(m.values[0].hp)+' | '+n(m.values[0].dmg)+' |');
+add('\n普通波在组合间抽取，表中怪物不是同时全部出现；末波为吞噬者1只＋潜伏者4只。攻击基值要乘技能倍率，判定暴击、±10%波动，再经过玩家防御。该地图物理直接命中另附30%奥术伤害。\n');
+const boss=final.mobs.find(m=>m.id==='void_devourer'),bd=boss.values[0].dmg;
+add('吞噬者翼击160%物理：平均约'+n(Math.trunc(bd*1.6))+'物理，另约'+n(Math.trunc(Math.trunc(bd*1.6)*.3))+'奥术附伤；分别走护甲／魔抗、对应抗性、DR。灼热射线每段34%火约'+n(Math.trunc(bd*.34))+'，飞天射线每段24%火约'+n(Math.trunc(bd*.24))+'。射线不暴击但直接段仍能闪避；附带燃烧和地面区域不能靠闪避解决。\n');
+add('## 改变BD结论的怪物机制\n');
+add('| 怪物／机制 | 实际效果 | 配装含义 |\n|---|---|---|\n| 要塞女妖 | 12s CD，随机活同伴回15%该同伴最大生命 | 后排覆盖重要，低净DPS会被回复抵消 |\n| 熔岩巨像 | 20s CD，满血复活已死普通同伴 | 避免只清前排而长期放着Boss |\n| 瘟疫巢母／镀金树人 | 20s CD，自疗10%最大生命 | 纯防御拖时间也会卡关 |\n| 骨甲虫 | 死亡2.5m内挂毒，最多100层 | 近战清怪后仍有持续伤；毒抗、魔抗、DR、非击杀回复重要 |\n| 真菌巨像 | 毒刺＋6s毒，每2s每层50%来源攻击 | 已挂毒跳不能靠闪避 |\n| 雷霆泰坦 | 每8s尝试增伤，单层30s，最多5层，每层+20%伤害 | 拖长战斗不能仍按出生攻击算 |\n| 堡垒守卫 | 狂乱每层+15pp暴击，最多5层 | 暴伤抵抗降低尖峰；敌普通暴击仍封顶70% |\n| 陨落使者 | 地刺250%物理＋3s易伤，承伤×1.3 | 常驻防御与生命应对爆发 |\n| 寒冰猎犬 | 200%闪电＋2s晕；寒冷降攻速25%、移速35% | 控制空档影响生存、资源与输出 |\n| 虚空蝙蝠 | 20%闪避 | 未命中损失也影响命中触发，不能只看单发 |\n| 虚空使者 | 110%火直伤＋每秒50%火地面共5跳 | 地面不判闪避，也不走普通hurt回调 |\n| 虚空吞噬者 | 70%／35%阶段变化，飞天免疫6.6s | 输出窗口比木桩DPS重要 |\n');
+add('控制递减：普通100/70/45/25/0%，精英75/45/20/0%，Boss与小Boss50/25/0%，12s恢复；软控另表。不能假设永久晕冻Boss。'+ref('defs',673,'递减表')+'。射程30=3m。技能fx第四项布尔值代表是否能暴击，不代表是否能闪避。'+ref('sim',9754,'技能执行')+'、'+ref('sim',9813,'命中')+'、'+ref('sim',10063,'地面区域')+'。\n');
+add('## 无尽和Uber\n');
+add('无尽上限2000层，地形每70层循环。70级、基础难度倍率取炼狱10-7，普通怪归一化仍用循环地形。1层HP×1.20、攻击×1.15；至300层每层HP×1.025、攻击×1.012；300层后分别×1.0022、×1.002。最终HP上限6×10^14。\n');
+add('| 层数 | 额外HP倍率 | 额外攻击倍率 |\n|---:|---:|---:|');for(const s of d.endless.samples)add('| '+s.floor+' | '+s.hpPct/100+'× | '+s.dmgPct/100+'× |');
+add('\n词缀数量在1/50/150/700/1400层为1/2/3/4/5。迅捷攻移速×1.35；凶暴攻击×1.3；铁皮HP×1.5；吸血实际伤害后回5%最大生命最多12次；狂怒低于40%血攻击×1.5；结界高于50%血受伤少40%。精确层数必须跑完整战斗，不能按这些倍率直接猜。'+ref('endless_data',1,'无尽公式')+'。\n');
+add('Uber吞噬者以炼狱10-7 Boss再乘HP×2.75、攻击×1.27：'+n(Math.trunc(boss.values[0].hp*2.75))+'生命、'+n(Math.trunc(bd*1.27))+'攻击基值。70%／35%锁血免疫，各唤3潜伏者；小怪HP×3、攻击×1.3。壳20s不破，之后每10s增怒；240s起另有每10s增怒，每层攻击+25%。玩家治疗−30%。'+ref('uber_data',25,'配置')+'、'+ref('sim',10569,'出生与阶段')+'。\n');
+add('决斗者星盘要求只剩1个活敌。普通10-7末波自带4小怪，Uber还有阶段小怪，不能将单敌加伤和DR算整场常驻。\n');
+add('## 自己的伤害与生存\n');
+add('本地应用目录只有设置、锁、试玩密钥，没有save.json；未取得角色装备快照，没有读取或导出密钥。本报告是候选构筑，不是你现有角色的实测DPS／有效血量。查看器可用自己的参数做单项试算。\n');
+add('B=(武器伤害＋平伤)×(100＋主属性)/100×职业伤害系数。70级骑士2.30、游侠1.28、法师1.34、刺客2.28、武僧1.38、元素使1.45；配置cdmg指职业系数，不是暴伤。'+ref('sim',1583,'基础命中')+'。\n');
+add('后续乘区：类型／通用增伤→暴击→条件池→技能类别与amod伤害池→技能自身消耗层数等池→more／重施强度→目标承伤状态→怪物防御。同池加算，不能把每条“更多”独立连乘。+150%暴伤意味着暴击2.5倍；普通暴击70%上限，必暴可绕过；DOT也能独立暴击。'+ref('sim',8283,'直接伤害')+'、'+ref('sim',8625,'DOT')+'。\n');
+add('有效技能等级=1＋trunc((技能石等级−1)×9/19)＋ablvl。20级石头、无额外等级时有效等级10，不是20。下表隔离几个增伤层演示，B已含主属性和职业系数。'+ref('sim',2693,'技能等级映射')+'。\n');
+const ex=d.examples.effectiveLevel10;
+add('| 有效等级10的单项 | 系数×B | 成立条件 |\n|---|---:|---|\n| 地裂＋构造护手＋吞噬辅助 | '+f(ex.fissureSix)+' | 目标确有6震颤：(1.7+.065×9)×1.5×(1+6×.75) |\n| 剔骨＋开膛缠手 | '+f(ex.evisFive)+' | 确消费5连击：(1.25+.044×9)×(1+5×.60) |\n| 汇流＋棱彩＋60%重施＋核心20% | '+f(ex.confluxPrism)+' | 4×(.8+.026×9)×2×1.6×1.2，先有棱彩 |\n| 12箭＋逐风三次40%额外箭 | '+f(ex.hailSingle)+' | 唯一目标、每箭皆为原锁定目标：12×(.620+.021×9)+12×3×.4 |\n');
+add('表内未统一计入完整升华、装备、辅助双击、反应、毒、条件、暴击和目标承伤，不能横比DPS。地裂吃层会删除震颤，不能再把其24%物理承伤算在这一击。棱彩100%强技与其他强技amod同池，已有加成时相对收益小于独立×2；多个recast取最高，不相加。'+ref('sim',4261,'重施取最高')+'、'+ref('sim',8344,'吃层顺序')+'。\n');
+add('自动顺序：特技→强技→基本，两个特技后槽先。资源与最低层数满足即放，不等满5连击／6震颤；非基本技能全局间隔750ms×(1−CDR)，100ms调度；引导中不放其他技能。面板DPS也有默认3连击、范围按1.5目标等估算，不能当通关实测。'+ref('sim',1726,'面板估计')+'、'+ref('sim',7648,'自动施法')+'。\n');
+add('70级攻击者的近似承伤=原伤×3500/(评级+3500)×(1−类型抗性)×(1−DR)，物理用护甲，其余用魔抗。DR上限85%、闪避45%、CDR85%、减耗85%。闪避只对可闪避段算期望，不等于每击都少受伤。'+ref('defs',1670,'评级公式')+'、'+ref('sim',9908,'承伤')+'。\n');
+add('| 职业 | 70级原生DR | 仅DR承伤比例 |\n|---|---:|---:|');for(const b of d.builds)add('| '+b.name+' | '+d.classBalance.guard_end[b.cls]/100+'% | '+(100-d.classBalance.guard_end[b.cls]/100)+'% |');
+add('\n刺客原生70%容易接近上限；骑士决心、升华也能很高。普通装备secondary池有DR，其他职业能补。85%后转生命、双防、抗性和输出。低血石皮不保护从满血直接致死的首击。\n');
+add('## 六职业配装模板\n');
+add('每套70普通点：30主盘＋15副盘＋15副盘＋10副盘。主30选2特殊，副15选1特殊，副10没有特殊；特殊不占普通点。栏位0/15/30/50点解锁。下面给盘和关键特殊，小点跟随套装方向；不把旧职业天赋字段当自动生效。升华核心免费，另5点，末行只选1。\n');
+for(const b of d.builds){add('### '+b.name+'：'+b.title+'\n');add('**定位：** '+b.role+'\n\n**武器：** '+wt[b.weapon]+'。每技能1辅助，武器相容已校验。\n');add('| 槽位 | 技能 | 辅助 | 基础资源／CD |\n|---|---|---|---|');b.skills.forEach((s,i)=>add('| '+['基本','强技','特技1','特技2'][i]+' | '+link('skill_data',parsed.skill_data.constants.SKILLS[s.id],s.name)+' | '+s.supportName+' | '+s.data.cost+' / '+s.data.cd/1000+'s |'));add('\n**升华：** '+b.ascName+'，免费核心＋'+b.nodes.map(x=>link('kit_data',parsed.kit_data.constants.TALENTS[x.id],x.name+'（'+x.id.split('_').at(-1)+'）')).join('、')+'。括号为节点尾号，先满足上一行前置。\n');add('**星盘：** '+b.boards.map(p=>p.name+p.points+'点'+(p.specials.length?'［'+p.specials.map(s=>s.name).join('＋')+'］':'［仅小点］')).join('；')+'。\n');add('| 优先传奇特效 | 部位 | 文案效果（实际修正看下文） |\n|---|---|---|');for(const g of b.gear)add('| '+link('wiki_data',parsed.wiki_data.constants.UNIQUES[g.id],g.nameZh)+'（'+g.id+'） | '+slot[g.slot]+' | '+tr(g.desc).replaceAll('|','／')+' |');add('\n这些是普通传奇纹章成型目标，空位用词条对路的装备补预算，不要求神话／Primal。\n');add('**循环：** '+b.loop+'\n\n**词条：** '+b.stats+'\n\n**短板：** '+b.risk+'\n\n**换装：** '+b.swap+'\n\n**实现注意：** '+b.special+'\n');}
+add('## 共同选装顺序\n');
+add('1. 先拿改机制的普通传奇，如12箭胸甲、地裂拳套、旋风裤；空位看词条，不强凑主题。\n2. 保证武器基伤和主属性，再解资源。减一次成本／补回能常比压CD后空蓝有效。\n3. 防御要覆盖盾破、帷幕消失、低魔力、单Boss时；分别检查尖峰和持续伤。\n4. 期望暴击收益由暴击率×额外暴伤决定，必暴窗口偏暴伤。\n5. 清图看移动、范围、连锁、击杀增益；Boss换集中输出与无击杀条件的防御。\n');
+add('主宰不动如山30ppDR但失闪避、移速−25%；骨笼25ppDR但治疗−50%。石皮需低血。老千手套、猎头的负伤害在通用池；死神单Boss会掉。泰坦巨像每3s近4m伤害，远程站位时可能碰不到怪。elite_bp在当前伤害实现未发现消费路径，不优先堆；boss_bp及e:big有路径。普通怪死亡已有3m最近目标DOT传播，不将全部传播归于毒升华。\n');
+add('## 全58怪物原始索引\n');add('以下HP／攻击为未过成长的定义，不是副本出生值；实际值查查看器或CSV。普攻受攻速、距离、优先级和动作锁影响，不能一律用技能cd作攻击间隔。\n');add('| 怪物 | HP／高难覆盖 | 攻击／高难覆盖 | 暴击／额外暴伤／闪避 | 本体技能与阶段 |\n|---|---:|---:|---|---|');for(const[id,m]of Object.entries(d.mobs)){const aids=[...new Set([...m.abil,...m.phases.flatMap(p=>p[1])])];add('| '+link('desk_data',parsed.desk_data.constants.MOBS[id],m.nameZh)+'（'+id+'） | '+m.hp+' / '+m.hd_hp+' | '+m.dmg+' / '+m.hd_dmg+' | '+m.crit_bp/100+'% / +'+m.critdmg_bp/100+'% / '+m.dodge_bp/100+'% | '+aids.join('、')+(m.phases.length?'；分阶段':'')+' |');}
+add('\n## 全47技能索引\n');add('| 技能 | 距离／CD／动作锁 | 效果 |\n|---|---|---|');for(const[id,a]of Object.entries(d.abilities))add('| '+link('desk_data',parsed.desk_data.constants.EABIL[id],a.nameZh)+'（'+id+'） | '+a.range/10+'m / '+a.cd/1000+'s / '+a.stand/1000+'s'+(a.chan?'；引导'+a.chan[0]/1000+'s，每'+a.chan[1]/1000+'s一段':'')+(a.death?'；死亡触发':'')+' | '+effect(a)+(a.self?'；自身'+(d.statuses[a.self]?.nameZh||a.self):'')+' |');
+add('\n## 文件与边界\n');add('- [副本与BD查看器](./副本与BD查看器.html)：离线桌面，三难度×70地图、无尽、精英、Uber与伤害／承伤试算。\n- [数值CSV](./副本怪物数值.csv)、[完整JSON](./副本与BD数据.json)、[结构校验](./副本与BD校验.json)。\n- [职业被动机制](./职业被动机制.md)、[属性分析](./属性逐项分析.md)。\n');add('静态分析确定公式和合法性，尚不能确定移动站位、随机目标、每场资源分布及服务器另行调整。没有公开排行实测来源，以上组别不能当官方排名。\n');
+add('## 武僧补充：石拳升龙拳\n');add('此前模板偏重撼地者地裂，不能据此判断升龙拳弱。石拳升龙拳应补入持续近战输出候选；满势头每拳范围爆发可联动每3／4／5次基本技强化，但范围proc不完整继承主拳增伤。详见[升龙拳独立分析与配装](./武僧升龙拳补充分析.md)。此补充优先于将六套模板视为穷尽职业BD的理解。\n');
+const report=lines.join('\n');fs.writeFileSync(path.join(out,'中装BD与副本分析.md'),report+'\n');const refs=report.split('](./recovered/').slice(1).map(s=>s.split(')')[0]);for(const r of refs){const[p,l]=r.split('#L'),file=path.join(out,'recovered',p);if(!fs.existsSync(file))throw Error('Missing source '+r);if(l&&Number(l)>fs.readFileSync(file,'utf8').split('\n').length)throw Error('Invalid line '+r);}if(report.includes('\ufffd'))throw Error('Encoding corruption');console.log(JSON.stringify({reportBytes:Buffer.byteLength(report),sourceLinks:refs.length,builds:d.builds.length}));

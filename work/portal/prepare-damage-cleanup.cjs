@@ -1,0 +1,5 @@
+'use strict';
+const fs=require('fs'),path=require('path');let s=fs.readFileSync(path.join(__dirname,'cleanup-status-audit.ps1'),'utf8').replaceAll('status-audit-20261212','damage-scaling-20261212');
+const start=s.indexOf('$relativeTargets=@('),end=s.indexOf('\n$plan=@()',start);
+const targets=['work/cache/damage-scaling-20261212-browser','work/tests/damage-scaling-20261212/.godot','work/tests/damage-scaling-20261212/user','work/tests/damage-scaling-20261212/core','work/tests/damage-scaling-20261212/game','work/tests/damage-scaling-20261212/test.gd.uid','work/tests/damage-scaling-20261212/state-actions.json','work/tests/damage-scaling-20261212/damage-actions.json','work/tests/damage-scaling-20261212/selectors.json','work/tests/damage-scaling-20261212/tables.json','work/tests/damage-scaling-20261212/actual.json','work/tmp/damage-scaling-baseline-data.js'];
+if(start<0||end<0)throw Error('Cleanup anchors missing');s=s.slice(0,start)+'$relativeTargets=@(\n'+targets.map(t=>" '"+t+"'").join(',\n')+'\n)'+s.slice(end);fs.writeFileSync(path.join(__dirname,'cleanup-damage.ps1'),s);console.log('Prepared exact task-owned cleanup targets');

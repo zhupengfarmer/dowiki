@@ -1,0 +1,15 @@
+{
+  "authorized": true,
+  "subject": {
+    "CN": "do.baizhigame.cn"
+  },
+  "issuer": {
+    "C": "US",
+    "O": "Let's Encrypt",
+    "CN": "YR2"
+  },
+  "subjectaltname": "DNS:do.baizhigame.cn",
+  "validFrom": "Dec 19 06:04:19 2026 GMT",
+  "validTo": "Mar 19 06:04:18 2027 GMT",
+  "protocol": "TLSv1.3"
+}

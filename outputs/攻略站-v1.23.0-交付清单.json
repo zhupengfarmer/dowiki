@@ -1,0 +1,11 @@
+{
+  "siteVersion": "1.23.0",
+  "gameVersion": "0.53.180",
+  "engineVersion": "1.23.0",
+  "baseRelease": "1.22.1",
+  "file": "攻略站-v1.23.0-game0.53.180-patch-r2.tar.gz",
+  "sha256": "0e042a5abf396c1a8a08ab83263cffc10f75f14e43c64ec345029409b3198c17",
+  "bytes": 23926201,
+  "files": 9387,
+  "linuxPreflightVectors": 22
+}

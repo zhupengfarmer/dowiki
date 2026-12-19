@@ -1,0 +1,20 @@
+/* Shared desktop layout rules run after feature-specific stylesheet fragments. */
+[hidden]{display:none!important}
+.expansion-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 30px}
+.expansion-link{display:flex;align-items:center;gap:15px;min-width:0;min-height:94px;padding:15px 17px;border:1px solid #586b50;border-radius:4px;background:radial-gradient(ellipse at top left,#9a985122,transparent 66%),linear-gradient(125deg,#26362c,#1a2727);box-shadow:inset 0 1px 0 #d8cf9d0a;transition:transform .18s,border-color .18s,background .18s}
+.expansion-link:hover{transform:translateY(-2px);border-color:#b89d63;background:radial-gradient(ellipse at top left,#b3a4522b,transparent 66%),linear-gradient(125deg,#303e30,#1d2d2a)}
+.expansion-link>img{flex:0 0 50px;width:50px;height:50px;object-fit:contain;filter:drop-shadow(0 3px 6px #0008)}
+.expansion-link>span{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.expansion-link b{font-size:18px;line-height:1.45;font-weight:600;color:#e2d7b8}
+.expansion-link small{font-size:15px;line-height:1.5;color:#aebba7;overflow-wrap:anywhere}
+.expansion-link>em{flex:0 0 auto;color:#c5aa6b;font-size:17px}
+.status-intro>div,.status-filter-bar>label{min-width:0}
+.status-spotlight a{min-height:100px;padding:12px}
+.status-atlas-card>header>img{flex:0 0 64px}
+.status-source-pill span{min-width:0;overflow-wrap:anywhere}
+.encounter-list{display:grid;gap:16px}
+.defense-stages{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+.guide-card-grid.large:has(.guide-card)>.guide-card{grid-column:auto;min-height:330px}
+.guide-card-grid.large:has(.guide-card)>.guide-card .guide-card-content{width:78%}
+.guide-card-grid.large:has(.guide-card)>.guide-card .guide-card-art{left:36%;background-position:60% 22%}
+@media(min-width:1100px) and (max-width:1350px){.expansion-links{gap:9px}.expansion-link{gap:11px;padding:13px;min-height:88px}.expansion-link>img{flex-basis:44px;width:44px;height:44px}.expansion-link b{font-size:17px}.expansion-link small{font-size:14px}.status-intro{grid-template-columns:minmax(0,1fr) 240px;gap:24px}.status-filter-bar{gap:10px;padding:16px}.status-atlas-card{padding:20px}.status-source-row{grid-template-columns:minmax(110px,.8fr) minmax(0,1.5fr);gap:12px}}

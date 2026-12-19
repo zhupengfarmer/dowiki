@@ -1,0 +1,34 @@
+{
+  "tests": {
+    "service": 51,
+    "browser": 32,
+    "statistics": 26,
+    "packaged": 372
+  },
+  "siteVersion": "1.11.6",
+  "authentication": "private game-session file; automatic Steam login not implemented",
+  "publicOnly": true,
+  "date": "2026-12-12",
+  "packages": [
+    {
+      "kind": "发布包",
+      "bytes": 43206864,
+      "file": "攻略站-v1.11.6-game0.53.172-发布包.zip",
+      "files": 4871,
+      "sha256": "52dd35cf70c865ed84badacc549fce5d1d757c92a3129c6e8cdfc1d7df34af40"
+    },
+    {
+      "kind": "服务部署包",
+      "bytes": 43289220,
+      "file": "攻略站-v1.11.6-game0.53.172-服务部署包.zip",
+      "files": 4879,
+      "sha256": "89739dec5cbe90f1ee78c8b175019172a88e9a118cf402eff062375e9d73c7ff"
+    }
+  ],
+  "statsDatabaseIncluded": false,
+  "liveAccountTested": false,
+  "assets": 1337,
+  "deployed": false,
+  "gameVersion": "0.53.172",
+  "validationTotal": 481
+}

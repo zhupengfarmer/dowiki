@@ -1,0 +1,20 @@
+'use strict';
+const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto');const root=path.resolve(__dirname,'../..'),site=path.join(root,'outputs/攻略站');
+const box={window:{}};vm.runInNewContext(fs.readFileSync(path.join(site,'data.js'),'utf8'),box);const d=box.window.WIKI_DATA;
+const updates=require('./updates.json');if(!updates.some(u=>u.siteVersion==='1.11.0'))updates.unshift({id:'wiki-1.11.0',date:'2026-12-12',siteVersion:'1.11.0',gameVersion:'0.53.172',title:'0.53.172 商城与交易维护 · 站点统计',summary:'交易许可降至 30 星星，更新交易结算说明，新增独立 IP 与访问次数统计。',tags:['游戏更新','商城交易','站点统计'],changes:[{type:'同步',text:'游戏资料与六职业攻略版本更新至 0.53.172；当前升级与血月构筑继续适用。',route:'guide/systems/version-0172'},{type:'更新',text:'Steam 交易许可售价从 50 降至 30 星星，商城商品页同步调整。',route:'shop/product/market'},{type:'更新',text:'重复交易不再单独触发 72 小时资金暂扣；旧的重复交易暂扣款随结算检查释放。',route:'guide/systems/version-0172'},{type:'新增',text:'更新页新增站点统计，分别展示累计独立访客 IP 与页面访问次数。',route:'updates'}]});
+fs.writeFileSync(path.join(__dirname,'updates.json'),JSON.stringify(updates,null,2)+'\n');
+d.version='0.53.172';d.updated='2026-12-12';d.updates=updates;d.expansion.siteVersion='1.11.0';
+const article={id:'version-0172',route:'guide/systems/version-0172',title:'0.53.172 商城、交易与开荒',icon:'dock_loot',group:'入门',lead:'Steam 交易许可降价，重复交易的资金结算放宽；六职业沿用现有开荒路线。',sections:[['开荒路线','骑士、武僧、元素使、刺客、法师和游侠继续使用现有七阶段升级与 70 后血月路线。本次未调整技能、被动、天赋、升华、主副星盘、装备属性上限、怪物生命伤害、掉落和经验规则，无需因这次更新重新洗点或替换成熟主技能。'],['Steam 交易许可降价','星之商店内的 Steam 交易许可现为 30 星星，账号购买一次。1 级即可将可交易物品发往 Steam 库存；从 Steam 库存取回游戏仍不需要许可。已购许可仍属账号权益，未公布本次降价的差价补偿规则。'],['重复交易与到账','同两名玩家反复交易不再单独导致 72 小时资金暂扣，正常结算等待约 1 分钟。此前仅因重复交易而暂扣的款项，会在结算检查时释放；请重新查看交易余额。'],['仍可能暂扣的交易','异常高价或大额交易仍可能等待 72 小时。反复交易放宽不代表所有交易都会立即到账，出售后先查看余额与结算通知。'],['其他商城内容','充值档位、职业、服装、伙伴、仓库与口袋售价保持原有配置。支持者礼包仍包含 Steam 交易许可，具体付款金额以 Steam 确认页为准。']]};
+const ai=d.articles.findIndex(a=>a.id===article.id);if(ai<0)d.articles.push(article);else d.articles[ai]=article;
+for(const g of Object.values(d.guides))g.gameVersion=d.version;
+const asset=key=>{const file='assets/'+crypto.createHash('sha256').update('0.53.171:'+key).digest('hex').slice(0,16)+'.png';if(!fs.existsSync(path.join(site,file)))throw Error('Missing unchanged artwork '+key);return file;};
+d.shop=require('./shop.cjs').createShop(asset);d.shop.checked=d.updated;
+const market=d.shop.products.find(p=>p.key==='market');market.notes.push('许可现价 30 星星；普通交易结算约 1 分钟，异常高价或大额交易仍可能暂扣 72 小时。');
+fs.writeFileSync(path.join(site,'data.js'),'window.WIKI_DATA='+JSON.stringify(d)+';\n');
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let template=fs.readFileSync(path.join(site,'guide/systems/version-0171/index.html'),'utf8').replaceAll('version-0171','version-0172');template=template.replace(/<title>[^<]*<\/title>/,'<title>'+article.title+' · DUNGEKON WIKI</title>').replace(/<h1>[\s\S]*?<\/h1>/,'<h1>'+article.title+'</h1>').replace(/<meta name="description" content="[^"]*">/,'<meta name="description" content="'+esc(article.lead)+'">').replace(/<article>[\s\S]*?<\/article>/,'<article>'+article.sections.map(([t,s])=>'<h2>'+esc(t)+'</h2><p>'+esc(s)+'</p>').join('')+'</article>');
+fs.mkdirSync(path.join(site,article.route),{recursive:true});fs.writeFileSync(path.join(site,article.route,'index.html'),template);
+const routeFile=path.join(__dirname,'routes.json'),routes=JSON.parse(fs.readFileSync(routeFile));routes[article.route]={title:article.title,desc:article.lead};fs.writeFileSync(routeFile,JSON.stringify(routes,null,2));
+// Refresh static current product fallback without altering historical release notes.
+const marketFile=path.join(site,market.route,'index.html');let h=fs.readFileSync(marketFile,'utf8').replaceAll('50 星星','30 星星');fs.writeFileSync(marketFile,h);
+console.log(JSON.stringify({version:d.version,siteVersion:updates[0].siteVersion,market:market.price,guides:Object.keys(d.guides).length}));

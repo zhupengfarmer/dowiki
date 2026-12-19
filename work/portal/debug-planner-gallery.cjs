@@ -1,0 +1,2 @@
+const {connect}=require('./cdp-audit-client.cjs');
+(async()=>{const b=await connect();try{await b.call('Page.navigate',{url:'http://127.0.0.1:4173/planner/'});await new Promise(r=>setTimeout(r,1500));await b.evaluate('document.querySelector("[data-gallery-new]")?.click()');await new Promise(r=>setTimeout(r,1200));console.log(await b.evaluate('({text:document.querySelector("#buildPlanner")?.innerText.slice(0,1300),state:window.BuildPlanner?.getState(),hash:location.hash})'));console.log(b.events);}finally{await b.close();}})();

@@ -1,0 +1,10 @@
+'use strict';
+const path=require('node:path'),{setup}=require('./env.cjs'),root=setup();
+process.env.WIKI_ROOT||=path.join(root,'outputs/攻略站');
+process.env.STATS_DATA_DIR||=path.join(root,'work/private/wiki-data');
+process.env.PLANNER_ENGINE||=path.join(root,'work/deps/planner-engine');
+process.env.PLANNER_RUNTIME||=path.join(root,'work/private/planner-runtime');
+const {createWikiServer}=require('../outputs/攻略站统计服务/server.cjs');
+const server=createWikiServer();
+server.listen(Number(process.env.PORT||3000),process.env.HOST||'127.0.0.1',()=>console.log('Wiki: http://'+server.address().address+':'+server.address().port));
+for(const signal of ['SIGINT','SIGTERM'])process.once(signal,()=>server.close());

@@ -1,0 +1,1 @@
+window.WIKI_CHUNKS=window.WIKI_CHUNKS||{};window.WIKI_CHUNKS["article-uber"]={"article":{"id":"uber","title":"至尊地图","icon":"sigil_primal","group":"终局","lead":"至尊虚空吞噬者、每日原初纹章、两轮护壳与狂怒机制。","route":"world/uber","image":"assets/2d728f41eba3f651.png","sections":[]}};

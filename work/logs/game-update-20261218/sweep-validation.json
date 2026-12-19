@@ -1,0 +1,16 @@
+{
+  "pass": true,
+  "pages": 7768,
+  "reports": [
+    {
+      "locale": "zh-CN",
+      "pages": 3884,
+      "pass": true
+    },
+    {
+      "locale": "en/",
+      "pages": 3884,
+      "pass": true
+    }
+  ]
+}

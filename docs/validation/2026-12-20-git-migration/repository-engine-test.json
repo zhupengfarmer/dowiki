@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "vectors": [
+    {
+      "name": "basic",
+      "passed": true
+    },
+    {
+      "name": "cube60",
+      "passed": true
+    },
+    {
+      "name": "support",
+      "passed": true
+    },
+    {
+      "name": "u_titan",
+      "passed": true
+    },
+    {
+      "name": "u_quantity",
+      "passed": true
+    },
+    {
+      "name": "u_summons",
+      "passed": true
+    },
+    {
+      "name": "u_a_veil",
+      "passed": true
+    },
+    {
+      "name": "u_mk_titan",
+      "passed": true
+    },
+    {
+      "name": "u_el_avatar",
+      "passed": true
+    },
+    {
+      "name": "u_void_king",
+      "passed": true
+    },
+    {
+      "name": "u_strike",
+      "passed": true
+    },
+    {
+      "name": "u_power",
+      "passed": true
+    },
+    {
+      "name": "duplicates",
+      "passed": true
+    },
+    {
+      "name": "cube60-doomcaller",
+      "passed": true
+    },
+    {
+      "name": "cube60-mage",
+      "passed": true
+    },
+    {
+      "name": "cube60-ranger",
+      "passed": true
+    },
+    {
+      "name": "cube60-monk",
+      "passed": true
+    },
+    {
+      "name": "cube60-assassin",
+      "passed": true
+    },
+    {
+      "name": "cube60-elementalist",
+      "passed": true
+    },
+    {
+      "name": "foreign-cold",
+      "passed": true
+    },
+    {
+      "name": "legacy-pet-old-code",
+      "passed": true
+    },
+    {
+      "name": "legacy-pet-migrated",
+      "passed": true
+    }
+  ]
+}

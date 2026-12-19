@@ -1,0 +1,17 @@
+/* Shared language controls; desktop layouts only. */
+.language-switch{display:inline-flex;align-items:center;gap:5px;padding:5px;border:1px solid #45524d;border-radius:9px;background:#111a18;white-space:nowrap}
+.language-switch a,.language-switch b{font-size:13px;line-height:20px;padding:1px 7px;border-radius:5px;text-decoration:none;font-weight:600}
+.language-switch b{color:#e8c887;background:#3c3525}.language-switch a{color:#b7c6c0}.language-switch a:hover{background:#293b33;color:#fff}
+html[lang=en] .nav-caption{display:none}html[lang=en] .nav-inner{justify-content:space-between;gap:0}html[lang=en] .nav-link{padding-inline:15px;font-size:15px}
+html[lang=en] .brand-type small{font-size:10px;letter-spacing:1px}html[lang=en] .header-inner{gap:22px}html[lang=en] .header-search{min-width:220px}html[lang=en] .header-meta{gap:10px;font-size:12px}html[lang=en] .header-saved{white-space:nowrap}
+html[lang=en] .side-title{font-size:17px}html[lang=en] .side-children a{font-size:14px;line-height:1.5;padding-block:7px}html[lang=en] .side-brand{font-size:14px}html[lang=en] .side-brand small{display:none}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{overflow-wrap:anywhere}html[lang=en] .hero h1{font-size:54px;line-height:1.15;max-width:650px;letter-spacing:-1px}html[lang=en] .hero-copy p{font-size:18px;max-width:640px;line-height:1.75}
+html[lang=en] .hero-edition{font-size:13px}html[lang=en] .hero-edition small{font-size:12px}html[lang=en] .home-stats>div{gap:8px}html[lang=en] .home-stats span{font-size:13px}
+html[lang=en] .guide-card h3{font-size:24px}html[lang=en] .guide-card p{min-height:52px;line-height:1.55}html[lang=en] .category-tile{min-width:0}html[lang=en] .category-tile b{font-size:17px;line-height:1.45}html[lang=en] .category-tile small{font-size:12px}
+html[lang=en] .entry-card h3{font-size:20px;line-height:1.45}html[lang=en] .entry-card p{line-height:1.7}html[lang=en] .card-bottom{flex-wrap:wrap;gap:8px}html[lang=en] .card-bottom>span{font-size:12px}
+html[lang=en] .site-footer{flex-wrap:wrap;gap:12px 24px}html[lang=en] .site-footer span,html[lang=en] .site-footer small{line-height:1.6}
+html[lang=en] .count-badge span{font-size:13px}html[lang=en] .catalog-toolbar{flex-wrap:wrap}html[lang=en] .catalog-toolbar select{max-width:230px}
+html[lang=en] .fact small{font-size:12px;line-height:1.5}html[lang=en] .fact b{font-size:16px;line-height:1.6}html[lang=en] .item-pill span:last-child{line-height:1.5}
+html[lang=en] .page-heading p{max-width:1000px}html[lang=en] .panel-heading{flex-wrap:wrap;gap:8px}html[lang=en] .panel-heading h2{font-size:23px}html[lang=en] .nav-dropdown{min-width:250px}
+html[lang=en] .nav-item:last-of-type .nav-dropdown{left:auto;right:0}
+@media(min-width:1100px) and (max-width:1450px){html[lang=en] .header-inner{gap:14px}html[lang=en] .header-search{max-width:340px}html[lang=en] .header-saved span{display:none}html[lang=en] .nav-link{padding-inline:10px}html[lang=en] .brand-type{font-size:23px}html[lang=en] .brand-mark{width:39px;height:39px}html[lang=en] .hero h1{font-size:46px}html[lang=en] .home-stats{gap:12px}html[lang=en] .home-stats>div{gap:6px}}

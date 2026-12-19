@@ -1,0 +1,1 @@
+const fs=require('fs'),path=require('path'),p=__dirname;let s=fs.readFileSync(path.join(p,'package-update-0176.cjs'),'utf8').replace("'work/build/wiki-v1.19.0'","'work/build/wiki-v1.19.0-final'").replace("'outputs/攻略站-v1.19.0-game0.53.176-patch.tar.gz'","'outputs/攻略站-v1.19.0-game0.53.176-final-patch.tar.gz'");fs.writeFileSync(path.join(p,'package-update-0176-final.cjs'),s);

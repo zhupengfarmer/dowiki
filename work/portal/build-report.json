@@ -1,0 +1,31 @@
+{
+  "entries": 2915,
+  "categories": {
+    "unique": 209,
+    "gear": 89,
+    "mythic": 180,
+    "primal": 45,
+    "sigil": 425,
+    "gem": 36,
+    "bless": 138,
+    "material": 41,
+    "minion": 57,
+    "skill": 274,
+    "support": 321,
+    "asc": 18,
+    "board": 24,
+    "node": 492,
+    "ascnode": 162,
+    "life": 71,
+    "paragon": 13,
+    "stat": 71,
+    "status": 144,
+    "enemy": 58,
+    "ability": 47
+  },
+  "routes": 3265,
+  "assets": 1337,
+  "reused": 0,
+  "export": 1337,
+  "missing": []
+}

@@ -1,0 +1,20 @@
+const fs=require('fs'),path=require('path'),file=path.resolve(__dirname,'../../outputs/攻略站/site.js');let s=fs.readFileSync(file,'utf8');s=s.replace("e.target.closest('[data-route]')","e.target.closest('a[data-route]')");
+if(!s.includes('const searchRecords='))s=s.replace("const all=Object.values(E),byCat=", "const all=Object.values(E);const searchRecords=all.concat(D.articles.map(a=>({id:'article:'+a.id,key:a.id,cat:'article',name:a.title,desc:a.lead,route:a.route,image:a.image})),Object.values(D.classes).map(c=>({id:'class:'+c.id,key:c.id,cat:'class',name:c.name,desc:c.intro,route:'classes/'+c.id,image:c.image})),Object.entries(D.guides).map(([id,g])=>({id:'guide:'+id,key:id,cat:'guide',name:g.name+'开荒攻略',desc:g.title+' '+g.summary,route:'guide/'+id,image:D.classes[id].image})),D.zones.map(z=>({id:'zone:'+z.key,key:z.key,cat:'zone',name:z.name,desc:'地图 关卡 副本',route:z.route,image:D.ui.dock_world})));const byCat=");
+s=s.replace("searchHits=q?all.filter", "searchHits=q?searchRecords.filter");
+s=s.replace("D.cats[e.cat].name+(e.class?", "(D.cats[e.cat]?.name||({article:'系统手册',class:'职业',guide:'开荒攻略',zone:'世界地图'}[e.cat]))+(e.class?");
+if(!s.includes("statTag('施放距离'"))s=s.replace("if(e.max)facts+=statTag", "if(e.cap!==undefined)facts+=statTag('上限',e.cap+'%');if(e.reach)facts+=statTag('施放距离',(e.reach/10)+' 米');if(e.stand)facts+=statTag('施放停留',(e.stand/1000)+' 秒');if(e.max)facts+=statTag");
+if(!s.includes("['巅峰成长','classes/paragon']"))s=s.replace("['生活树','classes/life']", "['生活树','classes/life'],['巅峰成长','classes/paragon']");
+s=s.replace("g==='classes'?6:8", "g==='classes'?8:8");
+s=s.replace("['skill','support','asc','board','life'].map", "['skill','support','asc','board','life','paragon'].map");
+s=s.replaceAll("stage.levels.join('–')", "[...new Set(stage.levels)].join('–')").replaceAll("s.levels.join('–')", "[...new Set(s.levels)].join('–')");
+s=s.replaceAll("vals.map(v=>short(v.hp)).join(' / ')", "[...new Set(vals.map(v=>short(v.hp)))].join(' – ')").replaceAll("vals.map(v=>n(v.dmg)).join(' / ')", "[...new Set(vals.map(v=>n(v.dmg)))].join(' – ')");
+s=s.replace("statTag('精英几率'", "statTag('精英基础几率'");
+if(!s.includes("function formatSource"))s=s.replace("function related(e)", "function formatSource(e){const a=[];if(e.cat==='unique')for(const m of Object.values(E).filter(x=>x.cat==='enemy'&&x.drop===e.key))a.push(m.id);if(e.cat==='support'&&e.related?.[0])a.push(e.related[0]);return a;}\nfunction related(e)");
+s=s.replace("let rel=[...(e.related||[])];", "let rel=[...(e.related||[]),...formatSource(e)];");
+if(!s.includes('data-reading-mode'))s=s.replace("<div class=\"guide-hero-save\">'+saveButton('guide:'+cls)+'", "<div class=\"guide-hero-save\"><button class=\"save-btn reading-button\" data-reading-mode>大图大字</button>'+saveButton('guide:'+cls)+'");
+if(!s.includes("closest('[data-reading-mode]')"))s=s.replace("let t=e.target.closest('[data-save]');", "if(e.target.closest('[data-reading-mode]')){document.body.classList.toggle('reading-mode');try{localStorage.setItem('dungekon-reading',document.body.classList.contains('reading-mode')?'1':'0')}catch{}return;}let t=e.target.closest('[data-save]');");
+if(!s.includes("localStorage.getItem('dungekon-reading')"))s=s.replace("window.wiki={go,route", "try{if(localStorage.getItem('dungekon-reading')==='1')document.body.classList.add('reading-mode')}catch{}\nwindow.wiki={go,route");
+if(!s.includes("base.protocol==='file:'"))s=s.replace("new URL(r?r.replace(/^\\//,'')+'/':'./',base).href", "new URL((r?r.replace(/^\\//,'')+'/':'./')+(base.protocol==='file:'?'index.html':''),base).href");
+if(!s.includes("location.href=url(route);return;"))s=s.replace("if(push)history.pushState", "if(push&&base.protocol==='file:'){location.href=url(route);return;}if(push)history.pushState");
+// Suggestions remain optional: inventory availability decides which can be equipped.
+fs.writeFileSync(file,s);

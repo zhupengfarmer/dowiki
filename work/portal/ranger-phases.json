@@ -1,0 +1,511 @@
+[
+  {
+    "range": "0–10",
+    "title": "碎裂箭起步，低耗弩车接强技",
+    "level": 10,
+    "plan": "hunt_fast",
+    "asc": "beastmaster",
+    "skills": [
+      "r_split",
+      "r_ballista",
+      "r_hawk",
+      null
+    ],
+    "verdict": "1–4 级用快射，5 级换碎裂箭并装弩车。10 级先选驯兽师、加入天空猎手；先把低消耗循环和武器底伤做起来，不等传奇效果。",
+    "actions": [
+      [
+        "1–4 级用快射，填齐空装备位；只使用弓，优先比较实际武器底伤和敏捷，不按稀有度盲换。",
+        [
+          "skill:r_quick",
+          "stat:wdmg",
+          "stat:dex"
+        ]
+      ],
+      [
+        "5 级开放强技栏：碎裂箭清怪，弩车补主目标与后方范围。弩车射一次就消失，不需要等待长期驻场。",
+        [
+          "skill:r_split",
+          "skill:r_ballista"
+        ]
+      ],
+      [
+        "5 级检查药水升级；10 级选驯兽师核心，绝技放天空猎手。打不过首领先回上一张稳定图，收取装备与材料后再试。",
+        [
+          "asc:beastmaster",
+          "ascnode:as_beastmaster_0",
+          "skill:r_hawk",
+          "material:bloodroot"
+        ]
+      ]
+    ],
+    "gear": [
+      "弓底伤 → 敏捷／通用伤害 → 少量回复与生命。先保证连续攻击期间能撑到喝药。",
+      "穿上可用防具，别为了少量输出留下空位；弩车是召唤强技，投射物专属词条不会提高它。"
+    ],
+    "forge": "过渡频繁，先不成套打造、不追高强化。金币留药水、营火和下一把高底伤弓；只修最明显的短板。",
+    "adjust": "单次掉血过大先补生命与防御；弩车很少释放时先检查强技栏和资源。没有成熟新石就继续现有循环，在稳定图培养备用。",
+    "sigils": [],
+    "sigilNote": "本阶段不依赖传奇。普通与魔法装备上的有效词条足够承担过渡。"
+  },
+  {
+    "range": "10–20",
+    "title": "18 级接火药桶，建立范围爆发",
+    "level": 20,
+    "plan": "sage",
+    "asc": "windrunner",
+    "skills": [
+      "r_split",
+      "r_keg",
+      "r_hawk",
+      "r_quarry"
+    ],
+    "verdict": "先延续驯兽师弩车，18 级有可用火药桶石后转逐风者。20 级形成碎裂箭、火药桶、天空猎手、猎物；新火药桶明显偏低时，暂留成熟弩车。",
+    "actions": [
+      [
+        "15 级后按图重排贤者主盘，先取无穷改善冷却、减耗和回蓝，再进入奥术师副盘。普通点和特殊点分别重投，不叠加旧盘效果。",
+        [
+          "board:sage",
+          "node:sp_sage_1",
+          "board:sage_arcanist"
+        ]
+      ],
+      [
+        "16 级取得猎物石并保留；第二绝技栏 20 级才开放。15 级先升药水，护符先填已有的第一个开放栏。",
+        [
+          "skill:r_quarry",
+          "bless:huntmark",
+          "material:bloodroot"
+        ]
+      ],
+      [
+        "18 级尝试火药桶，接得上资源循环再转逐风者。重新分配升华，20 级取顺风之箭；它强化碎裂箭等投射物，不直接强化火药桶。",
+        [
+          "skill:r_keg",
+          "asc:windrunner",
+          "ascnode:as_windrunner_2",
+          "skill:r_ballista"
+        ]
+      ],
+      [
+        "20 级把猎物放第二绝技栏，为当前目标标记并增伤；天空猎手留在第一栏，保留成熟弩车石作备用。",
+        [
+          "skill:r_hawk",
+          "skill:r_quarry",
+          "skill:r_ballista"
+        ]
+      ]
+    ],
+    "gear": [
+      "弓底伤和敏捷仍优先，混合输出选通用伤害。火药桶是火焰范围强技，纯物伤不能覆盖全套。",
+      "资源明显断档时，回蓝或减耗优先于继续加攻速；命回和生命补到能稳定打完当前图。"
+    ],
+    "forge": "只给能继续使用的弓少量加词条或强化；不要为 18 级换技提前消耗整套重洗材料。保住 15／25 级药水和生活成长的钱。",
+    "adjust": "火药桶有延迟，怪群未死时仍会反击；不能把爆炸前的承伤忽略。连续倒地先退图修装备，主石偏低就用弩车过渡。",
+    "sigils": [
+      "l_fletchers_fingerguards",
+      "l_hood_of_the_long_watch"
+    ],
+    "sigilNote": "箭匠指套服务碎裂箭，长夜巡兜帽服务天空猎手；未掉落就继续基础配置，不专门停级追它们。"
+  },
+  {
+    "range": "20–30",
+    "title": "树人接力，30 级荆棘雨成形",
+    "level": 30,
+    "plan": "sage",
+    "asc": "windrunner",
+    "skills": [
+      "r_split",
+      "r_keg",
+      "r_rain",
+      "r_bear"
+    ],
+    "verdict": "继续风行火药桶，24 级换树人守卫，30 级补荆棘雨。需要冷却与资源循环时按图改贤者主盘；保持成熟强技，把两项绝技作为范围清场核心。",
+    "actions": [
+      [
+        "继续贤者主盘与奥术师副盘，按新增点序投入；后续再接逐风者副盘，不把尚未投入的副盘效果提前计算。",
+        [
+          "board:sage",
+          "node:sp_sage_1",
+          "board:sage_arcanist",
+          "board:huntress_windrunner"
+        ]
+      ],
+      [
+        "24 级树人守卫换下天空猎手，承担持续范围打击与眩晕。树人石未培养时保留天空猎手，不同时换掉所有成熟石。",
+        [
+          "skill:r_bear",
+          "skill:r_hawk"
+        ]
+      ],
+      [
+        "30 级荆棘雨换下猎物，形成火药桶爆发、荆棘雨持续覆盖、树人补范围。升华取快速搭箭，基本技继续碎裂箭。",
+        [
+          "skill:r_rain",
+          "skill:r_quarry",
+          "skill:r_keg",
+          "ascnode:as_windrunner_4"
+        ]
+      ],
+      [
+        "25 级药水到位。优先现有宠物和空闲宝石孔；缺金币就出售淘汰装备，缺灰烬再分解，给下一把弓留预算。",
+        [
+          "material:bloodroot",
+          "material:gold",
+          "material:ash",
+          "minion:stone_golem"
+        ]
+      ]
+    ],
+    "gear": [
+      "底伤、敏捷、通用伤害优先；火伤服务火药桶，毒伤服务荆棘雨。两者混合时不要只堆一种元素。",
+      "贤者无穷处理减耗与冷却；生命、护甲和魔抗仍按整图承伤补，不能因换盘就丢回复。"
+    ],
+    "forge": "25–30 级检查一次装备：先替换明显落后的弓，再小修生命或回复缺口。资源不够就只打造武器，不把所有防具一次洗满。",
+    "adjust": "基本技很多而火药桶很少时先处理资源；持续掉血检查回复与药水，首领秒杀先修生命与对应防御。不要为普通首领强行跨越明显承伤差距。",
+    "sigils": [
+      "l_rainmakers_sash",
+      "l_fletchers_fingerguards"
+    ],
+    "sigilNote": "30 级开始保留唤雨者腰巾；绑定前看等级、部位和底材，低级件不反复覆盖效果。"
+  },
+  {
+    "range": "30–40",
+    "title": "32 级培养齐射，40 级辅助成形",
+    "level": 40,
+    "plan": "hunt_fast",
+    "asc": "windrunner",
+    "skills": [
+      "r_split",
+      "r_hail",
+      "r_rain",
+      "r_bear"
+    ],
+    "verdict": "32 级开始培养八重齐射，成熟后接替火药桶；40 级用碎裂箭、齐射、荆棘雨和树人。能稳定清图就用女猎手速刷盘，资源不足或新石偏低时继续上一阶段火药桶。",
+    "actions": [
+      [
+        "32 级取得八重齐射，在稳定图培养备用石；成熟后替换火药桶。八箭随机分配，首领单独在场时能集中承受多箭，怪群则分摊箭数。",
+        [
+          "skill:r_hail",
+          "skill:r_keg"
+        ]
+      ],
+      [
+        "能稳定清图后按图重排女猎手主盘，逐风者副盘取势头。资源循环不足先留贤者盘；换盘后连续死亡就退回稳定图修装备，不强行用输出盘冲首领。",
+        [
+          "board:huntress",
+          "board:huntress_windrunner",
+          "node:sp_huntress_windrunner_1",
+          "board:sage"
+        ]
+      ],
+      [
+        "40 级升华取第四阵风；齐射用双重打击，资源紧张时换节用。荆棘雨优先第二区域，树人按已有辅助选额外召唤或延长持续。",
+        [
+          "ascnode:as_windrunner_5",
+          "support:sp_r_hail_twin",
+          "support:sp_r_hail_thrift",
+          "support:sp_r_rain_second_field",
+          "support:sp_r_bear_pack"
+        ]
+      ],
+      [
+        "35 级药水、40 级第二护符栏先到位。齐射命中已标记目标才返还资源；有猎印、箭匠护符就按实际拥有配置，不预设稀有配套。",
+        [
+          "material:bloodroot",
+          "bless:huntmark",
+          "bless:fletcher",
+          "stat:manaregen"
+        ]
+      ]
+    ],
+    "gear": [
+      "底伤、敏捷与有效通用增伤优先；碎裂箭、齐射和树人主要是物理，荆棘雨为毒素。成熟齐射可兼顾强技、投射物、物伤与首领词条。",
+      "攻速上升后先检查强技释放频率；标记返还、回蓝和减耗一起处理资源。防具按生命、魔抗和对应抗性补到能稳定清图。"
+    ],
+    "forge": "35–40 级做一轮有目标的小打造：主武器先到能继续推进的水平，再修一个最弱防具。已有孔先用，不给全身过渡装付开孔费。",
+    "adjust": "新齐射石未成熟或资源接不上，就保留火药桶或成熟弩车。怪群阶段先死时先修回复与区域防护，首领能活却打不动再补有效输出；不要一次换掉全部成熟石。",
+    "sigils": [
+      "l_quiverback_jerkin",
+      "l_rainmakers_sash",
+      "l_battlescarred_harness"
+    ],
+    "sigilNote": "箭袋背短衣为齐射增加箭数，唤雨者腰巾服务荆棘雨；未获得时继续基础组合，先保证武器与技能石成长。"
+  },
+  {
+    "range": "40–50",
+    "title": "疾风箭铺场，齐射集中清怪",
+    "level": 50,
+    "plan": "hunt_fast",
+    "asc": "windrunner",
+    "skills": [
+      "r_gale",
+      "r_hail",
+      "r_rain",
+      "r_bear"
+    ],
+    "verdict": "42 级培养疾风箭，成熟后替换碎裂箭；延续逐风齐射与荆棘雨、树人。已有成熟火药桶且火系配装更好时可继续，48 级毒蛇之吻保留为毒素路线备选。",
+    "actions": [
+      [
+        "42 级取得疾风箭，它能贯穿并击退。保留成熟碎裂箭石，先在稳定图培养；实际清图更顺再正式替换。",
+        [
+          "skill:r_gale",
+          "skill:r_split"
+        ]
+      ],
+      [
+        "能稳定打完整图后重排女猎手主盘，逐风者副盘取势头、致命瞄准副盘按点序投入。承伤不够就继续上一阶段配置。",
+        [
+          "board:huntress",
+          "board:huntress_windrunner",
+          "node:sp_huntress_windrunner_1",
+          "board:huntress_deadeye"
+        ]
+      ],
+      [
+        "齐射与荆棘雨继续优先辅助和培养；45 级升药水。48 级新毒蛇石没有毒素来源与培养时，不替换成熟齐射；火药桶也留作范围备用。",
+        [
+          "skill:r_hail",
+          "skill:r_rain",
+          "skill:r_sting",
+          "skill:r_keg",
+          "material:bloodroot"
+        ]
+      ],
+      [
+        "检查饰品对应抗性与防具魔抗，接着再强化长期弓。已经能站住，新增材料先给输出，不把闪避或减伤堆到无效的超上限部分。",
+        [
+          "stat:wdmg",
+          "stat:mres",
+          "stat:res_lightning_bp",
+          "stat:dodge_bp"
+        ]
+      ]
+    ],
+    "gear": [
+      "底伤 → 敏捷／通用增伤 → 有效攻速、齐射与投射物增伤。物伤覆盖疾风箭、齐射和树人，荆棘雨另看毒伤与绝技。",
+      "命回和生命补到稳定清完整图；8 区高雷伤先补雷抗与魔抗。齐射需要资源循环，攻速越高越要检查回蓝、减耗与标记覆盖。"
+    ],
+    "forge": "45–50 级围绕能继续使用的弓集中一轮投入；高区缺防护只修实际薄弱项。稳定后才给长期底材加孔、绑纹章，不在多件临时装间反复搬宝石。",
+    "adjust": "输出盘死亡增加就先回稳定图或上一阶段可用配置。齐射资源断档可换节用、补循环；成熟火药桶继续备用，未培养的新毒蛇石不用于硬过首领。",
+    "sigils": [
+      "l_quiverback_jerkin",
+      "l_rainmakers_sash",
+      "l_hawkeye_loop"
+    ],
+    "sigilNote": "箭袋背短衣和箭匠护符都能增加齐射箭数，实际拿到后再计算；唤雨者继续服务荆棘雨。鹰眼之环仅为瞄准备选保留。"
+  },
+  {
+    "range": "50–60",
+    "title": "齐射续航，按区域补抗性",
+    "level": 60,
+    "plan": "hunt_fast",
+    "asc": "windrunner",
+    "skills": [
+      "r_gale",
+      "r_hail",
+      "r_rain",
+      "r_bear"
+    ],
+    "verdict": "继续成熟齐射、疾风箭、荆棘雨和树人。生存够用就保留速刷盘与输出绝技；承伤不足时再展开备用防护盘，诱饵只有让完整地图更稳才换入。",
+    "actions": [
+      [
+        "继续女猎手主盘和逐风者、致命瞄准副盘。先修药水、生命、回复与对应抗性；仍扛不住才按下方备用点序重排防护副盘。",
+        [
+          "board:huntress",
+          "board:huntress_windrunner",
+          "board:huntress_deadeye",
+          "board:titan_ironhide",
+          "board:titan_juggernaut"
+        ]
+      ],
+      [
+        "齐射与荆棘雨继续培养，默认保留树人范围输出和眩晕。需要减伤才试诱饵；输出下降也可能让战斗更危险，完整地图更稳才保留。",
+        [
+          "skill:r_hail",
+          "skill:r_rain",
+          "skill:r_bear",
+          "skill:r_decoy"
+        ]
+      ],
+      [
+        "55 级升华取箭之风暴，重新射击与高生命必暴击终点二选一；55 级检查药水、第三护符栏，不把两个终点同时点入。",
+        [
+          "ascnode:as_windrunner_7",
+          "ascnode:as_windrunner_8",
+          "material:bloodroot",
+          "bless:huntmark"
+        ]
+      ],
+      [
+        "9 区先看毒伤，10 区再检查奥术与火焰；补齐对应抗性后，提高主武器和成熟石，缺资源回最近稳定的小首领层。",
+        [
+          "stat:res_poison_bp",
+          "stat:res_arcane_bp",
+          "stat:res_fire_bp",
+          "stat:wdmg"
+        ]
+      ]
+    ],
+    "gear": [
+      "生存够用后优先弓底伤、敏捷、通用／物理与有效技能增伤。齐射的多段输出依赖实际资源与箭数，继续培养主石。",
+      "饰品抗性随区域补，防具保留生命、魔抗与稳定回复；击杀回血不代替单首领的命回或秒回。"
+    ],
+    "forge": "55–60 级只为确认能继续使用的底材集中加词条、强化和必要孔位。先留 65 级药水预算；武器优先，防具只修单次致死或持续耗药缺口。",
+    "adjust": "怪群能清但首领打不动，先查石等级、有效增伤和资源。首领之前就倒地则先修防护；毒抗配置不要直接照搬到 10 区。",
+    "sigils": [
+      "l_rainmakers_sash",
+      "l_coil_of_the_leviathan",
+      "l_crown_of_the_vigil"
+    ],
+    "sigilNote": "继续保留成熟主线效果。神话与原初拿到后再开转型，不为了低概率追装暂停升级。"
+  },
+  {
+    "range": "60–70",
+    "title": "稳定图补 70，防护盘接终点",
+    "level": 70,
+    "plan": "hunt_guard",
+    "asc": "windrunner",
+    "skills": [
+      "r_gale",
+      "r_hail",
+      "r_rain",
+      "r_bear"
+    ],
+    "verdict": "普通终点已过但不足 70 时，继续用上一阶段速刷盘刷稳定普通图。冲 10 区终点或承伤不足时，按本阶段点序接防护副盘，保留成熟齐射、荆棘雨和树人；70 后再准备黄昏。",
+    "actions": [
+      [
+        "优先打能稳定通过的普通关卡；普通终点提前完成就留在高收益稳定图补到 70。缺钥匙刷小首领，比较整轮经验和时间。",
+        [
+          "material:gold",
+          "material:bloodroot",
+          "life:ls4"
+        ]
+      ],
+      [
+        "65 级药水先到位。冲 10 区终点时按图接铁皮者、主宰副盘，保留齐射和树人；只刷已稳定的经验图则延续上一阶段速刷盘。诱饵要让整图更稳才换入。",
+        [
+          "material:bloodroot",
+          "board:titan_ironhide",
+          "board:titan_juggernaut",
+          "skill:r_hail",
+          "skill:r_bear",
+          "skill:r_decoy"
+        ]
+      ],
+      [
+        "70 级补升华远射，填第四护符栏。常规暴击率结算上限 70%，闪避 45%，冷却和减耗各 85%；强制暴击效果另看实际条件，不当作常驻满暴击。",
+        [
+          "ascnode:as_windrunner_3",
+          "stat:crit_bp",
+          "stat:dodge_bp",
+          "stat:cdr_bp",
+          "stat:mcr_bp"
+        ]
+      ],
+      [
+        "保留成熟齐射、火药桶、荆棘雨、树人和诱饵石。黄昏先检查武器、对应防御与回复，再考虑长期底材绑定与开孔，不耗尽预算随机追传奇。",
+        [
+          "skill:r_hail",
+          "skill:r_keg",
+          "skill:r_rain",
+          "skill:r_bear",
+          "skill:r_decoy",
+          "material:dawnflame"
+        ]
+      ]
+    ],
+    "gear": [
+      "长期弓优先高底伤、敏捷、通用／物理与齐射、投射物增伤。能稳定清图时，新资源继续投输出与主石。",
+      "普通后段仍检查魔抗、区域抗性和持续回复；防护盘只处理实际生存缺口，不代替落后的武器与技能石。"
+    ],
+    "forge": "65–70 级先补药水与主武器；确认进入黄昏仍能使用再集中打造、绑定和开孔。低级过渡件保留够用即可，不为追求全身整齐耗尽资源。",
+    "adjust": "清怪快但终点卡住时，先在稳定图把 70 练完并补装。能活但首领回复压不下去，继续提高有效伤害；不要为了过图换成全套未培养的新石。",
+    "sigils": [
+      "l_rainmakers_sash",
+      "l_battlescarred_harness",
+      "l_coil_of_the_leviathan"
+    ],
+    "sigilNote": "保留已获得的主线配套和必要防护；同部位选择最能解决当前卡点的效果，不要求凑齐图中全部。"
+  },
+  {
+    "range": "70 后",
+    "title": "防护盘接黄昏，齐射逐段攻关",
+    "level": 70,
+    "plan": "hunt_guard",
+    "asc": "windrunner",
+    "skills": [
+      "r_gale",
+      "r_hail",
+      "r_rain",
+      "r_bear"
+    ],
+    "verdict": "升级完成后，先积累黄昏装备与技能石。初入黄昏先用防护副盘、成熟齐射、荆棘雨与树人；站稳后再切回速刷盘。血月还要继续成长，刚到 70 的配置不能直接当成全通装备。",
+    "actions": [
+      [
+        "初入黄昏按本阶段完整点序接铁皮者、主宰副盘，保留齐射和树人。能够稳定清完整图后，再按上一阶段速刷点序回切；只多带诱饵不一定能解决承伤。",
+        [
+          "board:huntress",
+          "board:titan_ironhide",
+          "board:titan_juggernaut",
+          "skill:r_hail",
+          "skill:r_bear",
+          "skill:r_decoy"
+        ]
+      ],
+      [
+        "70 后停止经验药剂，按当前区域换抗性药。成熟主石、适配辅助、护符、宠物回复与武器强化一起成长；不把神话、原初或高星稀有宠当入门前提。",
+        [
+          "material:elixir-ward_physical",
+          "material:elixir-wrath",
+          "minion:void_bat",
+          "support:sp_r_hail_twin"
+        ]
+      ],
+      [
+        "血月 8 区看雷、9 区看毒、10 区看奥术与火焰；每次换区先保证能穿过怪群。诱饵空窗、药水冷却期和首领单次重击都要能撑住。",
+        [
+          "stat:res_lightning_bp",
+          "stat:res_poison_bp",
+          "stat:res_arcane_bp",
+          "stat:res_fire_bp"
+        ]
+      ],
+      [
+        "9-7 半血回复是输出门槛：能站住却压不下血条时，继续提升长期弓、齐射主石、首领与高覆盖增伤。缺输出不能靠无限加防护解决，先回黄昏稳定图积累。",
+        [
+          "enemy:hollow_king",
+          "stat:wdmg",
+          "stat:boss_bp",
+          "skill:r_hail",
+          "skill:r_rain"
+        ]
+      ],
+      [
+        "先把齐射的箭数、标记和资源循环做完整；有成熟配套再试瞄准追射、毒蛇引爆或火系火药桶。保留原主线石与旧装备，完整地图更稳、更快才正式投入转型。",
+        [
+          "skill:r_hail",
+          "bless:fletcher",
+          "skill:r_dead",
+          "sigil:m_marksmans_verdict",
+          "skill:r_sting",
+          "skill:r_keg"
+        ]
+      ]
+    ],
+    "gear": [
+      "弓底伤、敏捷、通用／物理与主力齐射增伤优先，回血首领再补有效首领伤害。荆棘雨的毒素伤害另看对应词条，不用纯物伤代表全部输出。",
+      "防护先撑住当前整图，再把新增资源投入输出。黄昏和血月的承伤门槛高于普通终点，不能直接沿用普通速刷盘硬冲。"
+    ],
+    "forge": "先积累再为长期底材集中加词条、绑定与开孔，强化主武器后再修防具短板。强化上限 +12，不把全身 +12、高星稀有宠和原初纹章设为刚到 70 的起点。",
+    "adjust": "血月路线需要继续成长，并非单换星盘即可全通。怪群阶段先死就修防护，首领回血就修输出；只有单个终点表现好也不能跳过中途整图承伤。",
+    "sigils": [
+      "l_quiverback_jerkin",
+      "l_rainmakers_sash",
+      "l_hawkeye_loop",
+      "m_briarsong",
+      "m_marksmans_verdict",
+      "m_stormquiver_mantle"
+    ],
+    "sigilNote": "传奇优先服务成熟主线；神话追射、荆棘之歌和风暴箭袋是获得后再评估的转型条件。先保留旧装与旧石，确认完整地图收益后再集中投入。"
+  }
+]

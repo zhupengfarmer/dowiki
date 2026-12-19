@@ -1,0 +1,5 @@
+const fs=require('fs'),vm=require('vm'),b={window:{}};vm.runInNewContext(fs.readFileSync('outputs/攻略站/data.js','utf8'),b);const D=b.window.WIKI_DATA,inventory=require('../logs/damage-scaling-20261212/inventory.json');
+for(const id of ['ascnode:as_venomstalker_4','unique:el_belt','status:titan'])console.log(id,JSON.stringify(D.entries[id].damageScaling.modifiers));
+console.log(JSON.stringify(D.entries['ascnode:as_venomstalker_4'].damageScaling));console.log(JSON.stringify(require('../attributes/parsed-tables.json').kit_data.TALENTS.as_venomstalker_4));
+const f=require('../logs/damage-scaling-20261212/runtime-validation.json').failures;for(const x of f){const source=inventory.rows.find(r=>x.label.startsWith('action damage '+r.id+'0.')||x.label.startsWith('action damage '+r.id+'1.'));if(source)console.log(x.label,JSON.stringify(source.definition.rules));}
+for(const row of inventory.rows)for(const r of row.definition.rules||[])if(r.do.some(a=>['extra','crit','recast'].includes(a[0]))&&r.on!=='pre')console.log('LATE',row.id,JSON.stringify(r));

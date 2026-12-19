@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'outputs');
+if(!/^E:\\codex\\/i.test(fs.realpathSync(out)))throw Error('Output outside E:\\codex');
+require('./model-dungeon-builds.cjs');require('./write-bd-report.cjs');
+const data=fs.readFileSync(path.join(out,'副本与BD数据.json'),'utf8').replaceAll('<','\\u003c');
+const template=fs.readFileSync(path.join(root,'work/bd-viewer-template.html'),'utf8').replaceAll('esc(g.desc)','esc(g.descZh||g.desc)');
+const html=template.replace('__BD_DATA__',data);
+fs.writeFileSync(path.join(out,'副本与BD查看器.html'),html);
+console.log(JSON.stringify({htmlBytes:Buffer.byteLength(html),physicalDestination:fs.realpathSync(out)}));

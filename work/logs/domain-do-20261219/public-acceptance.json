@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "url": "https://do.baizhigame.cn/",
+      "status": 200
+    },
+    {
+      "url": "https://do.baizhigame.cn/en/",
+      "status": 200
+    },
+    {
+      "url": "https://do.baizhigame.cn/planner/",
+      "status": 200
+    },
+    {
+      "url": "https://do.baizhigame.cn/guide/systems/combat/",
+      "status": 200
+    },
+    {
+      "url": "https://do.baizhigame.cn/api/site-stats",
+      "status": 200
+    },
+    {
+      "url": "https://do.baizhigame.cn/api/planner/builds",
+      "status": 200
+    },
+    {
+      "url": "https://do.baizhigame.cn/assets/creator-coffee-qr.png",
+      "status": 200
+    },
+    {
+      "url": "https://dungekon.baizhigame.cn/",
+      "status": 200
+    },
+    {
+      "url": "https://dungekon.baizhigame.cn/en/",
+      "status": 200
+    },
+    {
+      "url": "https://dungekon.baizhigame.cn/planner/",
+      "status": 200
+    },
+    {
+      "url": "https://dungekon.baizhigame.cn/guide/systems/combat/",
+      "status": 200
+    },
+    {
+      "url": "https://dungekon.baizhigame.cn/api/site-stats",
+      "status": 200
+    },
+    {
+      "url": "https://dungekon.baizhigame.cn/api/planner/builds",
+      "status": 200
+    },
+    {
+      "url": "https://dungekon.baizhigame.cn/assets/creator-coffee-qr.png",
+      "status": 200
+    }
+  ]
+}

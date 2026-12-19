@@ -1,0 +1,32 @@
+'use strict';
+const fs=require('fs'),path=require('path');
+process.chdir(path.resolve(__dirname,'..'));
+require('./summarize-monk-full.cjs');
+require('./monk-resource-report.cjs');
+const dir='outputs/武僧开荒攻略';
+const data=fs.readdirSync('outputs').filter(f=>/^武僧全系统-(?:fist|rising|hurl)-\d+(?:-verified)?\.json$/.test(f)).map(f=>JSON.parse(fs.readFileSync('outputs/'+f,'utf8')));
+const normals=data.filter(r=>r.first_clears.some(c=>(c.diff||0)===0&&c.zone===10&&c.depth===7));
+const dusks=data.filter(r=>r.first_clears.some(c=>c.diff===1&&c.zone===10&&c.depth===7));
+const blood=data.filter(r=>r.first_clears.some(c=>c.diff===2&&c.zone===10&&c.depth===7));
+const label={fist:'石拳',rising:'升龙',hurl:'投石'};
+const hours=x=>(x/3600).toFixed(2);
+const normalTimes=normals.map(r=>({route:r.route,seed:r.seed,c:r.first_clears.find(c=>(c.diff||0)===0&&c.zone===10&&c.depth===7)}));
+const verified='本轮已完成'+normals.length+'条从1级、0金币出发的自然普通通关路线；其中'+dusks.length+'条继续通关黄昏；'+(blood.length?blood.length+'条继续通关血月。':'血月完整通关仍未验证。');
+const intro='\n<!-- FULL-SYSTEM-STATUS -->\n\n**全系统补测更新：** '+verified+'纹章、辅助、宠物、护符、强化、打造、宝石、药剂、生活树和背包管理均纳入控制策略，按实际所得资源执行。详细自然记录和账本见[全系统自然开荒记录](10-全系统自然开荒记录.md)，操作见[完整成长系统手册](11-完整成长系统与卡关整备.md)。本页原有固定装备与旧简化自刷数据作为历史对照保留；它们的“未通关”或“未装备某系统”限定于旧批次。\n\n<!-- /FULL-SYSTEM-STATUS -->\n';
+const insert=(txt)=>{txt=txt.replace(/\n<!-- FULL-SYSTEM-STATUS -->[\s\S]*?<!-- \/FULL-SYSTEM-STATUS -->\n/g,'');const end=txt.indexOf('\n');return txt.slice(0,end+1)+intro+txt.slice(end+1);};
+for(const file of ['00-通用机制与资源手册.md','08-测试结果与验证.md',...[1,2,3,4,5,6,7].map(i=>'0'+i+'-'+(i-1)*10+'-'+i*10+'级.md')]){
+ let txt=fs.readFileSync(dir+'/'+file,'utf8');
+ txt=txt.replace('**自刷脚本没有完成1—70全通。**','**旧版简化自刷没有完成1—70全通。**');
+ txt=txt.replace('本攻略不能宣称“完整开荒几遍并全通”','旧简化批次不能据此宣称“完整开荒几遍并全通”');
+ txt=txt.replace('**没有完成自刷1—70或血月全通，也没有使用线上排行榜数据。**','**这批旧实验没有完成自刷1—70或血月全通，也没有使用线上排行榜数据。**');
+ txt=txt.replace('实验脚本会分解部分穿不上候选','旧版实验脚本会分解部分穿不上候选');
+ txt=txt.replace(/(?:旧版)+实验脚本/g,'旧版实验脚本');
+ txt=txt.replace('没有完成自刷70与血月全通，不承诺固定总小时。','旧固定装备批次未完成自然全程；本轮自然普通／黄昏／血月进度见页首与自然实录，不能将普通秒数套入血月。');
+ if(file.startsWith('07-'))txt=txt.replace('这一段我会优先远程投石，','下述固定装备对照更看好远程投石；新自然路线已证明石拳、升龙、投石均可普通通关。固定条件建议中，');
+ txt=txt.replace('本轮主对照没有装备辅助，未测出这些选择的最终名次','旧固定装备主对照没有装备辅助；新自然路线按实际掉落装槽，仍未穷举这些辅助的最终名次');
+ if(file.startsWith('08-'))txt=txt.replace('结论适用于本次恢复客户端核心的离线测试：','下列原始结论针对旧固定装备与简化路线的离线测试：');
+ fs.writeFileSync(dir+'/'+file,insert(txt));
+}
+const readme='# 武僧1—70开荒攻略（0.53.142）\n\n'+verified+'\n\n'+(normalTimes.length?'本轮普通终图结果：'+normalTimes.map(x=>label[x.route]+'／种子'+x.seed+'：'+hours(x.c.at)+'模拟小时、'+x.c.level+'级通关').join('；')+'。各路线死亡、装备、资源投入和承伤见完整记录；单种子先后顺序不能当全局最优BD排名。\n\n':'')+'先用石拳＋石灵，10级装花岗岩肤；16级可试升龙，26级可试投石。保守路线30级转泰坦／石卫，配石哨兵。按当前掉落的章、辅助、护符与宠物调整，不要求凑齐指定传奇才推进。\n\n先读[完整成长系统与卡关整备](11-完整成长系统与卡关整备.md)和[全系统自然开荒实录／资源账本](10-全系统自然开荒记录.md)，然后依阶段看：\n\n'+[1,2,3,4,5,6,7].map(i=>i+'. ['+(i-1)*10+'—'+i*10+'级](0'+i+'-'+(i-1)*10+'-'+i*10+'级.md)').join('\n')+'\n\n[通用机制手册](00-通用机制与资源手册.md) · [旧固定装备测试与失败记录](08-测试结果与验证.md) · [全部固定配置对照](09-完整对照表.md) · [本轮资源与动作验证](../武僧全系统验证结果.json)\n\n每阶段保留逐点天赋／星盘、升华、技能与武器、怪物和Boss血量／伤害、装备属性、操作与整备时机；补入自然路线真实阶段耗时、金币材料、纹章、辅助、宠物、护符与强化配置。\n\n证据由1,554场固定条件战斗、12条旧简化自刷、'+data.length+'条本轮自然路线以及合法性／资源核验构成。模拟小时包含核心战斗与回刷，没有另加人类阅读装备和点界面的操作时间；不是现实开荒时长保证。没有读取线上排行榜或用户真实存档。\n\nPCK SHA256：5a6928abe18fa4a66ca18baa17b6b4baea3eb8b352b8c04a8b1b22194c2cfaf1。离线恢复核心与线上服务器动态配置仍可能有差异。\n';
+fs.writeFileSync(dir+'/README.md',readme+'\n[卡关资源使用、自然70级与后续难度](12-卡关资源使用与后续难度.md)：逐次整备、强化失败、抽宠、抗性药、死亡现场和血月实际卡点。\n');
+console.log('Updated seven-part guide status: normal '+normals.length+', bloodmoon '+blood.length);

@@ -1,0 +1,205 @@
+{
+  "gameVersion": "0.53.180",
+  "steamBuild": "27499185",
+  "installedPackageSha256": "ec731d63ab5e2da2491b06ddfec470c05972f147d69d0c3ed3ceca1e9a052716",
+  "verifiedCoreScripts": 28,
+  "reaEvidence": "ev_89f8909340b55094dcf302e44f5cfc2240ff96cd5d3c13540c0c1186802629fd",
+  "verified": [
+    {
+      "path": "core/account.gdc",
+      "md5": "22709d0cc759b2466e792e7327b007a1",
+      "bytecode": "97206a4c481832ebd32e450f17079c43d418af326e712ab06b2f415fa399eb54",
+      "recovered": "ffc0a089fcb94cd31fbc8401322af3581021570d395a3cb788c212aa42ae6a3d",
+      "unchanged": true
+    },
+    {
+      "path": "core/bless_data.gdc",
+      "md5": "1587d1c6d5839576dcc1379e1bb12b3e",
+      "bytecode": "5ede0b18005319f68cce49d0070717b12c963bbe19e14d865aefb633ffbcfc3a",
+      "recovered": "25a11c7dfcc6e7b1bbaecbc56ba8fbb10a9679cb1f09210966bd5f83f95fa85e",
+      "unchanged": false
+    },
+    {
+      "path": "core/comp_data.gdc",
+      "md5": "0c3eea7925ddb4ced094dd2187ebe244",
+      "bytecode": "ce4baf6ff396547d9187c637df25104601d559806bd80d75aaf88588610f951e",
+      "recovered": "427607ce0f432c503391bb602ea7c0ce6e1c6e1d5ecd10daefd57ea4b0248898",
+      "unchanged": true
+    },
+    {
+      "path": "core/cube_data.gdc",
+      "md5": "8f5505cc135fb539548f4dd2a6a6e482",
+      "bytecode": "42eb735790539a6c1717f714567ce5269d1391d15c5644baa46104762abfd190",
+      "recovered": "f96245867c20f9b2892c40b54c60f2337e41f531c3b45f8b59b99e283e6dbd63",
+      "unchanged": true
+    },
+    {
+      "path": "core/defs.gdc",
+      "md5": "3ce1b842584395651798bf53db3b28a1",
+      "bytecode": "bc4e2b9aee387d689fa13c5beb5b633c107b8e6ae85571859a6d58f703a26ea8",
+      "recovered": "ef0313c02720d05c1b87e551dc994d0bacecd097ea363ca274fe0856cd75aa0b",
+      "unchanged": false
+    },
+    {
+      "path": "core/desk_data.gdc",
+      "md5": "7d4275bd4c1434cf4381711a625a6753",
+      "bytecode": "a1e8d83dd100a067513fb9ac285f088f8e26283d6f130b1f26bed6c06fa58650",
+      "recovered": "458f40b04d414e022c04cc6e923483c577d56bb438c173baafb4336ec7215e58",
+      "unchanged": true
+    },
+    {
+      "path": "core/divine_data.gdc",
+      "md5": "bc068cb85a286862ec45a744dab53a89",
+      "bytecode": "bca6f84530a2d3de02f78258ee765b0c1acd442095cc4689746de705046e5b43",
+      "recovered": "73a8c3000ea0f638af6032987e9e344ff6129ec3b801c5b75ead072f1209574d",
+      "unchanged": true
+    },
+    {
+      "path": "core/endless_data.gdc",
+      "md5": "7e9ec483048200bf76dd9445b453a682",
+      "bytecode": "2fa5d633385f2a1f1bada252e50d6f8ca7e351f38c9868bfca10c58f132a180b",
+      "recovered": "d3fb0640d2d2aaea6a81064e0064aa8cfed83e7011473770263b5864909337ef",
+      "unchanged": false
+    },
+    {
+      "path": "core/forge_data.gdc",
+      "md5": "8f691320f7f1dc71d088004a700d7380",
+      "bytecode": "426d5d64cb9071b79d1e550116cd835497912a302bb909cf10b3e0125a84a6fe",
+      "recovered": "32ee1099a0e909b0aaa8c179e6eacf82b51839faa52d70ab667791bf6bb59306",
+      "unchanged": false
+    },
+    {
+      "path": "core/gem_data.gdc",
+      "md5": "a9446063e1fdfca6a21ca8b36c2a6244",
+      "bytecode": "73d80287d3288d1c00a69b0cb7e1a6b575632df319cd4b46826927fa25ea3808",
+      "recovered": "93ac7bc9e2a29001abe5989c351cbeee869a422c885d9fc6f9a32f9b1ffb158e",
+      "unchanged": true
+    },
+    {
+      "path": "core/items.gdc",
+      "md5": "438b5f33e3eb3fcb41e7e320d078b014",
+      "bytecode": "1c1b9ed5e98c81b9a556d0aa580b68048f32658429bc2ca44a98a30dadfe6afb",
+      "recovered": "3295f6b4b93e9f24bbc4cb1396c12d51ed1fce3a93f3d28d0c5fcf9de4aae3d9",
+      "unchanged": false
+    },
+    {
+      "path": "core/kit_data.gdc",
+      "md5": "1bc656c872f1b51c992c6cee8479f8d1",
+      "bytecode": "f36db88e690fae34798c50882555cf9bbcc47bb828888138a75a86070dc1471f",
+      "recovered": "36bc79f29ea41e70a457a0557fa49999b219ad8b0706d89cbaff662ef9a31b8d",
+      "unchanged": false
+    },
+    {
+      "path": "core/kon_data.gdc",
+      "md5": "e793640e5d32239e2c051d3a37d9dbdd",
+      "bytecode": "cf4f48c1c68055ea1ad8ac5340f646c56b354ad4fdb06aa07268170ef3b05ccd",
+      "recovered": "850a26c128cc4e16c81b5ae6aa840a581aeb0512d5a91263448423ef7c896141",
+      "unchanged": false
+    },
+    {
+      "path": "core/life_data.gdc",
+      "md5": "b25b5e3477f95d6e9fd2799999446b2e",
+      "bytecode": "7c8995c7cb954d984e10f5624bf293196d29f91ef55bdb7d8d00598e7ab8d638",
+      "recovered": "f83bf52eb073a4b159757f310018bf2b8218898a0480cb53a3c6cc6e2e6b1acc",
+      "unchanged": true
+    },
+    {
+      "path": "core/loot_filter.gdc",
+      "md5": "1734bbd33988525354d08ac2e4a3d06d",
+      "bytecode": "3892a96148d9abb11a52f74d13087df758ce1c1970de005a670a5ead38d16629",
+      "recovered": "5c6d9ca8fe24f90c633f82a7b9f23fc1b64f1c18487bf639adb0de8d5174c0dc",
+      "unchanged": true
+    },
+    {
+      "path": "core/minion_data.gdc",
+      "md5": "704e5938e767ae9f0f64eaaeec5d7d26",
+      "bytecode": "9b1b16fee67dc24c772689311834657db0709c8e3157f45794b9e84a63c3b51d",
+      "recovered": "65d8746cce5e3c09ba82a4449368c73120685225cdbc7e3e35f8237b9faf673c",
+      "unchanged": false
+    },
+    {
+      "path": "core/name_filter.gdc",
+      "md5": "e7b8a197f35a2ee4dc2d70307d2499f7",
+      "bytecode": "401e1598f0a7f4616a9ac7603d33dd2f43feb41925984f410a322851ab91f811",
+      "recovered": "3cb072b59837e6d0cc733a33b336c5d34ded5e378b13e66c63a3514bc08cc33a",
+      "unchanged": true
+    },
+    {
+      "path": "core/profile.gdc",
+      "md5": "945adb936ae39e734ae64ec0268a3cc9",
+      "bytecode": "6ed4300a0c3491cb829a3ebc883ca9ebd8bbd699e066801e83ecd6deabf17095",
+      "recovered": "2baad7e7a6efddb4b68b83483837dff22fc995fdf2aa7edc401c5f2d68fcc5de",
+      "unchanged": true
+    },
+    {
+      "path": "core/rng.gdc",
+      "md5": "01830df08fa87a91fe4f639677797057",
+      "bytecode": "97db2c093e27ab27f7c7f590f15fecbe37b9b59424760281abc538637e5202bb",
+      "recovered": "2af6984a4c3eb0a684783c1f5518c55621c1f9d37121af720cf1e35ca1469d5f",
+      "unchanged": true
+    },
+    {
+      "path": "core/secret_rng.gdc",
+      "md5": "c00209cb1be3bcc6d4682a9d2b72e773",
+      "bytecode": "de17ff34995f934530fe56a3c61ba28af8899a531bcc4c0da6ae703f8b196f69",
+      "recovered": "429fb1fcab35103a1ff2c9efe830a26079cc7df6a900961de77a1ad41f62cc1e",
+      "unchanged": true
+    },
+    {
+      "path": "core/shop_data.gdc",
+      "md5": "d8dd9c323633a6d256c8e9245bc028ae",
+      "bytecode": "54b33bd52ab61234492365ac37dffccb03d7ffc2356e9062e93226c8cbf09692",
+      "recovered": "9211a0e9a0a0504c2a46b7a467dadbf9810073450345c8826ee2084060d0f126",
+      "unchanged": true
+    },
+    {
+      "path": "core/sigil_data.gdc",
+      "md5": "755b582ea6bd2adc8018de28064b74a7",
+      "bytecode": "2232a5c7e233700b900f9bbcca2893e5963250049d871256a89ed0ea1c051e16",
+      "recovered": "1add5e1ecdfdeb40fdff599877a951b749b6039bbb66f032dbc6345042e73743",
+      "unchanged": true
+    },
+    {
+      "path": "core/sim.gdc",
+      "md5": "23a893d92fae01ef83bf5006ccb45460",
+      "bytecode": "97d60c8a5c5163bd69e54153e6d7872b8a9b9a5b432fe8f8d3a6f4ee5d471831",
+      "recovered": "e67bd9b09a2e65613ed51d4a685181680993b4da69da27a26d8e49e5d8b77582",
+      "unchanged": false
+    },
+    {
+      "path": "core/skill_data.gdc",
+      "md5": "ce83753417eb95f349f398153f1f7b44",
+      "bytecode": "45301a5a19d204ce597de2dcfe60c7df761515816e22151a1195e6301fa946f5",
+      "recovered": "b35933a97bdf680ec6d4120a5206e73972c3118e2f515daa6701bea979b79619",
+      "unchanged": true
+    },
+    {
+      "path": "core/star_data.gdc",
+      "md5": "633da9c644310fea02d68bca0dff74cf",
+      "bytecode": "5bcc69776a36f64b51d60955573aa71a1f283d572c4c1037d6915e59decad130",
+      "recovered": "c3d34b0e7395c82af5339a7b5fafdc965d2b03d2683de4d09022b77672acfdd6",
+      "unchanged": true
+    },
+    {
+      "path": "core/trade_house.gdc",
+      "md5": "e886db1a82d582048c7785299583c44e",
+      "bytecode": "c61c478b8360c6a3232220d4b9e0658b6389a675d5bc63f75914f9f154b52ff8",
+      "recovered": "1f1d552656cbc5114f5d1a95cda014504faf95a3b73385bf00b7d14e485fcc47",
+      "unchanged": true
+    },
+    {
+      "path": "core/uber_data.gdc",
+      "md5": "26588e0dbc6c10fe34a3b5533c991b35",
+      "bytecode": "fd8475a100632d2d636b7b8ea052a8a09ea5ca34be63cb60eda06ce33ba31057",
+      "recovered": "36a16c193d6ce28096a13ce4e94763be9ca99eaad99609c74a7caa676efc37a9",
+      "unchanged": true
+    },
+    {
+      "path": "core/wiki_data.gdc",
+      "md5": "a4a407dd0e045ddd86c4c28a7a4159c9",
+      "bytecode": "56356d6817814ab2b364afcd1cb1aaed93d33a6a10b59f84bf9a55eedecf2b34",
+      "recovered": "e4869ab33c9a947598d4a7afc547e2bb9cad1eeb2e3810fbc6e8044254f0991f",
+      "unchanged": false
+    }
+  ]
+}

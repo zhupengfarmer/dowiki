@@ -1,0 +1,13 @@
+{
+  "siteVersion": "1.23.0",
+  "gameVersion": "0.53.180",
+  "engineVersion": "1.23.0",
+  "gitMigrationDate": "2026-12-20",
+  "repository": "https://github.com/zhupengfarmer/dowiki",
+  "domains": [
+    "https://do.baizhigame.cn",
+    "https://dungekon.baizhigame.cn"
+  ],
+  "history": "work/portal/updates.json",
+  "maintenanceIndex": "docs/HISTORY.md"
+}

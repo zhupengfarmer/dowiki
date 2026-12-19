@@ -1,0 +1,50 @@
+"use strict";
+const fs=require("fs"),path=require("path"),crypto=require("crypto"),assert=require("assert");
+const root=fs.realpathSync(path.resolve(__dirname,".."));process.chdir(root);
+assert(root.toLowerCase().startsWith("e:\\codex\\"));
+const reportPath="outputs/武僧攻略验证结果.json";
+const previous=fs.existsSync(reportPath)?JSON.parse(fs.readFileSync(reportPath,"utf8")):{};
+const result={date:"2026-12-10",version:"0.53.142",checks:[],failures:[],runtimeSHA256:{},inputSHA256:{}};
+const check=(name,fn)=>{try{const evidence=fn();result.checks.push({name,ok:true,evidence});}catch(e){result.checks.push({name,ok:false,error:e.message});result.failures.push(name+": "+e.message);}};
+const hash=f=>crypto.createHash("sha256").update(fs.readFileSync(f)).digest("hex");
+const read=f=>JSON.parse(fs.readFileSync(f,"utf8"));
+const A=read("outputs/武僧开荒-机制核对.json"),S=read("outputs/武僧测试汇总.json"),P=read("work/monk-plans.json");
+const modes=["checkpoint","extended","early_mace","refined70","campaign","guided","validate"];
+const D=Object.fromEntries(modes.map(m=>[m,read("outputs/武僧测试-"+m+".json")]));
+const med=a=>{a=a.slice().sort((a,b)=>a-b);return a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:null;};
+const n=x=>x==null?"—":Number(x).toLocaleString("en-US",{maximumFractionDigits:1});
+const key=r=>JSON.stringify([r.level,r.basic,r.strong,r.asc,r.main||"titan",r.specials||["mk_skin",r.level>=20?"mk_charge":""]]);
+check("26份战斗核心完整性",()=>{
+ const files=fs.readdirSync("outputs/recovered/core").filter(f=>f.endsWith(".gd"));assert.equal(files.length,26);
+ const runtime="work/tests/monk-runtime/core";const present=fs.existsSync(runtime);
+ for(const f of files){const h=hash("outputs/recovered/core/"+f);assert.equal(h,A.sourceSHA256[f],f+" audit hash");const rh=present?hash(runtime+"/"+f):previous.runtimeSHA256?.[f];assert.equal(h,rh,f+" runtime hash");result.runtimeSHA256[f]=rh;}
+ return {files:files.length,mode:present?"runtime compared directly":"recovered source compared to archived runtime hashes",archivedRuntimeVerification:present?null:previous.date};
+});
+check("固定条件场次和错误",()=>{const expect={checkpoint:1026,extended:240,early_mace:21,refined70:267};for(const [m,count]of Object.entries(expect)){assert.equal(D[m].checkpoints.length,count,m);assert.deepEqual(D[m].errors,[],m);for(const r of D[m].checkpoints){assert(["cleared","dead","timeout"].includes(r.status));assert(Number.isFinite(r.seconds)&&r.seconds>=0);assert(r.start_stats.max_hp>0);}}return{counts:expect,total:1554};});
+check("12次自刷记录和失败披露",()=>{assert.equal(D.campaign.campaigns.length,9);assert.equal(D.guided.campaigns.length,3);for(const m of ["campaign","guided"]){assert.deepEqual(D[m].errors,[]);for(const c of D[m].campaigns){assert.equal(c.status,"death_limit");assert.equal(c.final.deaths,120);assert(c.final.level<70);}}return{attempts:12,completedNormalCampaigns:0,guidedEndLevels:D.guided.campaigns.map(x=>x.final.level)};});
+check("420项逐级普通点和升华预算",()=>{const v=D.validate;assert.deepEqual(v.errors,[]);assert.equal(v.validation.length,420);for(const r of v.validation){assert.equal(r.points,r.lvl);assert.equal(r.asc_points,[20,30,40,55,70].filter(x=>x<=r.lvl).length);assert.equal(r.specials,r.lvl>=60?2:r.lvl>=15?1:0);}return{mainBoards:2,ascendancies:3,levels:70};});
+check("7000项技能门槛和武器兼容",()=>{const a=D.validate.skill_validation;assert.equal(a.length,7000);assert(a.every(r=>r.ok));const ids=[...new Set(a.map(r=>r.id))];assert.equal(ids.length,50);const bases=ids.filter(x=>x.split("_").length===2);assert.equal(bases.length,17);return{total:7000,baseSkillChecks:2380,baseSkills:17,allVariants:50};});
+check("210张图858条怪物复算",()=>{const a=D.validate.mob_validation;assert.equal(a.length,858);assert(a.every(r=>r.ok));assert.equal(new Set(a.map(x=>[x.diff,x.zone,x.depth].join("/"))).size,210);return{stages:210,mobRows:858};});
+const current=new Map();
+for(const m of ["checkpoint","extended","refined70"])for(const r of D[m].checkpoints){if(m!=="refined70"&&r.level===70)continue;const k=key(r);if(!current.has(k))current.set(k,[]);if(!current.get(k).some(x=>x.seed===r.seed))current.get(k).push({...r,mode:m});}
+check("最终汇总只用修订70且每配置三种子",()=>{assert.equal(S.refinedDone,true);assert.equal(S.rows.length,421);assert.equal(current.size,421);for(const r of S.rows){const a=current.get(key(r));assert(a);assert.equal(a.length,3);assert.deepEqual(a.map(x=>x.seed).sort(),[1103,2707,4109]);assert.equal(r.n,3);if(r.level===70)assert(a.every(x=>x.mode==="refined70"));const ok=a.filter(x=>x.status==="cleared");assert.equal(r.cleared,ok.length);assert.equal(r.seconds,med(ok.map(x=>x.seconds)));assert.equal(r.bossSeconds,med(ok.map(x=>x.boss_seconds)));assert.equal(r.minHPPct,med(a.map(x=>100*Math.max(0,x.min_hp)/x.start_stats.max_hp)));assert.equal(r.hp,med(a.map(x=>x.start_stats.max_hp)));assert.equal(r.potions,med(a.map(x=>x.potions)));}return{groups:421,seedRows:1263,latestLevel70Groups:S.rows.filter(r=>r.level===70).length};});
+const dir="outputs/武僧开荒攻略",md=fs.readdirSync(dir).filter(f=>f.endsWith(".md"));
+check("七部与通用报告齐全",()=>{const names=["README.md","00-通用机制与资源手册.md",...[0,1,2,3,4,5,6].map(k=>"0"+(k+1)+"-"+(k*10)+"-"+((k+1)*10)+"级.md"),"08-测试结果与验证.md","09-完整对照表.md"];for(const f of names)assert(md.includes(f),f);return{markdownFiles:md.length,phases:7};});
+check("140条逐点表与最终加点计划一致",()=>{let total=0;for(let k=0;k<7;k++){const f=dir+"/0"+(k+1)+"-"+(k*10)+"-"+((k+1)*10)+"级.md",txt=fs.readFileSync(f,"utf8");const rows=[...txt.matchAll(/^\| (\d+) \| [^|]+\| [^|]+\| (st_[^| ]+) \| (\d+) \|$/gm)];assert.equal(rows.length,20,f);for(const [i,main]of ["titan","huntress"].entries()){for(let j=0;j<10;j++){const r=rows[i*10+j],point=k*10+j+1;assert.equal(Number(r[1]),point);assert.equal(r[2],P.plans[main].order[point-1]);assert.equal(r[2],A.plans[main][point-1].id);assert.equal(Number(r[3]),A.plans[main][point-1].requiredInBoard);total++;}}}assert.equal(total,140);return{rows:total};});
+const skillName=id=>id?(A.skills[id]?.name||id):"空强技";
+const mainName=id=>id==="titan"?"泰坦":"女猎手";
+const ascName=id=>({stonefist:"石拳",earthshaker:"撼地者",stoneguard:"石卫"})[id];
+check("七部比较表数值与原始结果一致",()=>{let count=0;for(let k=0;k<7;k++){const txt=fs.readFileSync(dir+"/0"+(k+1)+"-"+(k*10)+"-"+((k+1)*10)+"级.md","utf8");const block=txt.split("## 同装备强度实测：")[1].split("### 本次角色")[0];const rows=block.split("\n").filter(l=>l.startsWith("| ")&&/\d／3/.test(l));assert(rows.length>=8);for(const line of rows){const c=line.split("|").slice(1,-1).map(x=>x.trim());const a=S.rows.filter(r=>r.level===(k+1)*10&&mainName(r.main)+"／"+ascName(r.asc)===c[0]&&skillName(r.basic)+"＋"+skillName(r.strong)===c[1]&&r.specials.filter(Boolean).map(skillName).join("／")===c[2]);assert.equal(a.length,1,line);const r=a[0];assert.deepEqual(c.slice(3),[r.cleared+"／"+r.n,n(r.seconds),n(r.bossSeconds),n(r.minHPPct)+"%",String(r.potions)]);count++;}}return{tableRows:count};});
+check("70级正文关键结论引用最新数据",()=>{const find=(main,asc,basic,strong,special)=>S.rows.find(r=>r.level===70&&r.main===main&&r.asc===asc&&r.basic===basic&&r.strong===strong&&r.specials[1]===special);assert.equal(find("huntress","stonefist","mk_hurl","mk_spirits","mk_titan").seconds,79.8);assert.equal(find("huntress","stonefist","mk_hurl","","mk_titan").cleared,2);assert.equal(find("titan","stoneguard","mk_hurl","mk_pillar","mk_charge").seconds,102.5);assert.equal(find("titan","stoneguard","mk_rising","mk_spirits","mk_charge").cleared,3);const txt=fs.readFileSync(dir+"/07-60-70级.md","utf8");for(const phrase of ["102.5秒","108.3秒","113.4秒","碎地改为2／3通过"])assert(txt.includes(phrase),phrase);for(const stale of ["99.7秒","102.9秒","95.8秒"])assert(!txt.includes(stale),stale);return{latest70:true};});
+// Create the link target before checking Markdown links, then replace with full result.
+fs.writeFileSync(reportPath,JSON.stringify(result,null,2));
+check("Markdown本地链接和未替换占位符",()=>{let links=0,chars=0;for(const name of md){const f=path.resolve(dir,name),txt=fs.readFileSync(f,"utf8");chars+=txt.length;assert(!/NaN|undefined|Infinity|\{(?:weaponDamage|damage2|duration|shield|chance|bonus|value|move|echo|burst|speed|delay)\}/.test(txt),name+" placeholder");const lines=txt.split(/\r?\n/);let fence=false;for(let i=0;i<lines.length;i++){if(/^~~~/.test(lines[i])||lines[i].startsWith(String.fromCharCode(96).repeat(3))){fence=!fence;continue;}if(!fence&&i>0&&/^#{1,6} /.test(lines[i]))assert(lines[i-1].trim()==="",name+" heading spacing at "+(i+1));}for(const m of txt.matchAll(/\[[^\]]+\]\(([^)]+)\)/g)){let ref=m[1].split("#")[0];if(!ref||/^(https?:|app:)/.test(ref))continue;ref=ref.replace(/^<|>$/g,"");const target=path.resolve(path.dirname(f),decodeURIComponent(ref));assert(fs.existsSync(target),name+" => "+ref);links++;}}return{links,characters:chars};});
+check("所有测试结果均有零错误日志",()=>{for(const m of modes){const file="work/logs/monk-"+m+"-stdout.txt";assert(fs.existsSync(file),file);const text=fs.readFileSync(file,"utf8");assert(text.includes("COMPLETE errors=0"),file);assert(!/(?:SCRIPT ERROR|Parse Error|ERROR:)/.test(text),file);}return{logs:modes.length};});
+(async()=>{
+ const pck="C:/Users/000/Downloads/Dungekon-Playtest-0.53.142/Dungekon Online Playtest/DungekonOnline.pck";
+ try{const h=crypto.createHash("sha256");for await(const chunk of fs.createReadStream(pck))h.update(chunk);const digest=h.digest("hex");assert.equal(digest,A.pckSHA256);result.checks.push({name:"原始PCK指纹",ok:true,evidence:{sha256:digest,unchanged:true}});}catch(e){result.failures.push("原始PCK指纹: "+e.message);result.checks.push({name:"原始PCK指纹",ok:false,error:e.message});}
+ for(const f of ["work/monk-tests.gd","work/monk-plans.json",...modes.map(m=>"outputs/武僧测试-"+m+".json"),"outputs/武僧测试汇总.json",...md.map(f=>dir+"/"+f)])result.inputSHA256[f]=hash(f);
+ result.ok=result.failures.length===0;result.summary={checks:result.checks.length,passed:result.checks.filter(x=>x.ok).length,failed:result.failures.length};
+ fs.writeFileSync(reportPath,JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result.summary));if(!result.ok){console.error(result.failures.join("\n"));process.exitCode=1;}
+})();
+

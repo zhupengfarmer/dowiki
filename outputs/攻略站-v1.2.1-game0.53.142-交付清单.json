@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-11",
+  "article": "guide/systems/combat/",
+  "chapters": 15,
+  "siteVersion": "1.2.1",
+  "files": [
+    {
+      "sha256": "93e5a82d9894777e62652372bc47a55d0bec0b4624ad078919e22f9024f1e74c",
+      "bytes": 39554141,
+      "file": "攻略站-v1.2.1-game0.53.142-发布包.zip"
+    },
+    {
+      "sha256": "28f7ca7ebf2535067475a4a31727766430e657e7b3eed8bab48f1b3de48c8090",
+      "bytes": 775825,
+      "file": "攻略站-v1.2.1-game0.53.142-更新记录预览.png"
+    },
+    {
+      "sha256": "cb81c2212a03579451f567722cb76de0497f2e7f2944d8c72c1793465c9871a4",
+      "bytes": 104,
+      "file": "攻略站-v1.2.1-game0.53.142-启动预览.cmd"
+    },
+    {
+      "sha256": "79e956669de53b813f1ab273de2917500f297615634c5ba30dfbc263b6b7dc5f",
+      "bytes": 899107,
+      "file": "攻略站-v1.2.1-game0.53.142-伤害机制预览.png"
+    },
+    {
+      "sha256": "33fa6100aa020f39a90dbff5ee1dcd41ad2e851f0c22163fad26431c3297667f",
+      "bytes": 624376,
+      "file": "攻略站-v1.2.1-game0.53.142-伤害计算器预览.png"
+    },
+    {
+      "sha256": "d75fcb631c32cdb485eb5a4d3a31e6dfc22161b14750f24a1a3e9f893c5769a4",
+      "bytes": 4246,
+      "file": "攻略站-v1.2.1-game0.53.142-使用与部署.md"
+    },
+    {
+      "sha256": "b30ff22eed9e3c5e2713e677826bb04fd2ebc7e2160151f780842e2f8b373a82",
+      "bytes": 558970,
+      "file": "攻略站-v1.2.1-game0.53.142-药水机制预览.png"
+    },
+    {
+      "sha256": "43d5e1832115dd5ba6801985b8fe0bc4c6abfeb429845a79a2b616b33217fb45",
+      "bytes": 650516,
+      "file": "攻略站-v1.2.1-game0.53.142-元素反应预览.png"
+    }
+  ],
+  "zipEntries": 4604,
+  "gameVersion": "0.53.142"
+}

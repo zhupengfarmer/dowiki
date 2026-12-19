@@ -1,0 +1,2 @@
+const inputs=['5／15／25／35／45／55／65 级检查药水升级。','生命保证药水冷却期间不被击杀，护甲与魔抗分别处理物理与元素承伤；','按该状态剩余基础伤害的 160% 引爆并移除。'];
+(async()=>{for(const text of inputs){const r=await fetch('http://127.0.0.1:8186/v1/chat/completions',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:[{role:'user',content:'将以下文本翻译成英语，注意只需要输出翻译后的结果，不要额外解释：\n\n'+text}],temperature:0,max_tokens:250})});const j=await r.json();console.log(JSON.stringify({text,result:j.choices[0].message.content}));}})();

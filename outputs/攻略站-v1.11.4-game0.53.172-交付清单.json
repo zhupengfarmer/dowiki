@@ -1,0 +1,46 @@
+{
+  "tests": {
+    "combatBrowser": 309,
+    "runtime": 16017,
+    "damageContent": 36902,
+    "regressionBrowser": 442,
+    "baseline": 62691,
+    "calculatorVectors": 96,
+    "monsterAtlasBrowser": 689,
+    "statistics": 26,
+    "packagedService": 153
+  },
+  "packages": [
+    {
+      "file": "攻略站-v1.11.4-game0.53.172-发布包.zip",
+      "bytes": 43129003,
+      "sha256": "85233836d321cbe84a28c1f9c4f91efa09250e0f8bdbbf86ca0345472a95cb1e",
+      "kind": "发布包",
+      "files": 4871
+    },
+    {
+      "file": "攻略站-v1.11.4-game0.53.172-服务部署包.zip",
+      "bytes": 43203038,
+      "sha256": "9b63c12e399f01f997f4ef76820cd3c73b3e4c111fa798230a5a86649fa9f500",
+      "kind": "服务部署包",
+      "files": 4874
+    }
+  ],
+  "publicOnly": true,
+  "siteVersion": "1.11.4",
+  "date": "2026-12-12",
+  "assets": 1337,
+  "statsDatabaseIncluded": false,
+  "gameVersion": "0.53.172",
+  "coverage": {
+    "siteVersion": "1.11.4",
+    "gameVersion": "0.53.172",
+    "monsters": 58,
+    "abilities": 47,
+    "appearances": 675,
+    "variants": 8921,
+    "endlessLayers": 2000,
+    "waveRewards": 840,
+    "endlessBytes": 4380461
+  }
+}

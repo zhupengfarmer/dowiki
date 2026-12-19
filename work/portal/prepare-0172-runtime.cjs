@@ -1,0 +1,3 @@
+'use strict';
+const fs=require('fs'),path=require('path');let code=fs.readFileSync(path.join(__dirname,'prepare-damage-runtime.cjs'),'utf8').replaceAll('damage-scaling-20261212','game-update-20261212').replace("require('../logs/status-audit-20261212/source-audit.json')","require('../logs/game-update-20261212/source-provenance.json')").replace("require('../logs/game-update-20261212/inventory.json')","require('../logs/damage-scaling-20261212/inventory.json')").replace("path.join(logs,'source-provenance.json')","path.join(logs,'runtime-source-provenance.json')").replace('ev_a5c705e19b2bb7b6bd95ae189ddbf1a4f5a527ac199b388d9f96876217545a76','ev_950cecdff379d8bcc96edaf93a78b58d7d01e847cdbcd7dfa8817b13e35f628a');
+new Function('require','__dirname',code)(require,__dirname);

@@ -1,0 +1,36 @@
+/* Desktop header support card, shared by the Chinese and English Wiki. */
+.site-header .header-inner{gap:24px;padding-right:72px}
+.site-header .header-search{min-width:180px}
+.coffee-support{position:relative;display:flex;align-items:center;margin-left:9px;padding-left:17px;border-left:1px solid var(--line);font-family:var(--sans);white-space:normal}
+.coffee-toggle{height:42px;display:flex;align-items:center;gap:12px;padding:0;border:0;border-radius:12px;background:transparent;color:#e5cb8e;cursor:pointer;font-family:var(--sans)}
+.coffee-toggle-label{font-size:15px;line-height:1.5;white-space:nowrap;color:#e4ce9a;transition:color .18s}
+.coffee-cup{width:42px;height:42px;display:grid;place-items:center;position:relative;border:1px solid #a98a4b66;border-radius:12px;background:linear-gradient(145deg,#dac58a20,#78603715);transition:background .18s,border-color .18s,transform .18s}
+.coffee-toggle:hover .coffee-cup,.coffee-toggle[aria-expanded=true] .coffee-cup{background:#d9b97128;border-color:#d2b16c;transform:translateY(-1px)}
+.coffee-toggle:hover .coffee-toggle-label{color:#f4dda8}
+.coffee-toggle:focus-visible{outline:2px solid #f2d38b;outline-offset:4px}
+.coffee-toggle svg{width:25px;height:25px;overflow:visible}
+.coffee-live-dot{position:absolute;right:4px;top:4px;width:6px;height:6px;border-radius:50%;background:#a4d5a2;box-shadow:0 0 8px #9ad28a88}
+.coffee-live-dot[hidden]{display:none}
+.coffee-popover{position:absolute;right:0;top:calc(100% + 15px);width:360px;box-sizing:border-box;padding:23px;border:1px solid #b8a16b88;border-radius:16px;background:radial-gradient(ellipse at 100% 0,#69533245,transparent 60%),linear-gradient(145deg,#23302b,#121e1b 75%);box-shadow:0 22px 65px #0009,0 0 0 5px #b7995d08;color:#e7e4d8;z-index:85;opacity:0;visibility:hidden;transform:translateY(-5px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
+.coffee-popover::before{content:"";position:absolute;left:0;right:0;top:-18px;height:20px}
+.coffee-popover::after{content:"";position:absolute;top:-6px;right:15px;width:11px;height:11px;transform:rotate(45deg);border-left:1px solid #b8a16b88;border-top:1px solid #b8a16b88;background:#354034}
+.coffee-support.is-open .coffee-popover{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.coffee-pay{display:flex;flex-direction:column;align-items:center;gap:9px;border-radius:12px;padding:13px 12px 12px;background:#f4f1e8;color:#3e5949;border:1px solid #fff9;margin:0}
+.coffee-pay img{display:block;width:206px;height:auto;border-radius:8px;background:#fff;max-width:100%}
+.coffee-live{margin-top:18px;padding-top:16px;border-top:1px solid #b9a77630}
+.coffee-live-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.coffee-live-name{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;color:#ebdfc1}
+.coffee-avatar{width:29px;height:29px;border:1px solid #bdab7044;border-radius:8px;background:#d5b66a13;display:grid;place-items:center;color:#dfc284;font-family:var(--serif);font-size:16px}
+.coffee-status{font-size:12px;padding:3px 8px;border-radius:20px;background:#d7c8ab10;color:#b6bdb0;white-space:nowrap}
+.coffee-status[data-state=live]{background:#7dbd7220;color:#b0dc9b}
+.coffee-status[data-state=live]::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#a8d78f;margin-right:5px;vertical-align:middle;box-shadow:0 0 6px #9bc18199}
+.coffee-room-title{font-size:13px;line-height:1.65;color:#b4bfb0;margin:9px 0 8px;overflow-wrap:anywhere}
+.coffee-viewers{font-size:14px;color:#dbd6be;margin:7px 0 10px}
+.coffee-viewers b{font-family:Georgia,serif;font-size:23px;font-weight:400;color:#e4d193;margin-right:5px}
+.coffee-room-link{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:10px 13px;font-size:14px;line-height:1.5;color:#ebd59e;background:#c4a45e12;border:1px solid #b89c5b55;border-radius:7px;transition:background .15s}
+.coffee-room-link:hover{background:#d6b36725;border-color:#d9b770}
+.coffee-updated{display:block;font-size:11px;line-height:1.6;color:#829483;margin-top:8px}
+.coffee-popover [hidden]{display:none!important}
+@media(min-width:1100px) and (max-width:1350px){.site-header .header-inner{gap:18px;padding-right:54px}.coffee-support{margin-left:4px;padding-left:11px}.coffee-toggle{height:39px;gap:10px}.coffee-cup{width:39px;height:39px}.coffee-toggle-label{font-size:14px}}
+
+.coffee-thanks{margin:12px 4px 0;color:#d6c59e;font-size:13px;line-height:1.7;text-align:center;text-wrap:pretty}

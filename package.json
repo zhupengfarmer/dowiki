@@ -1,0 +1,21 @@
+{
+  "name": "dowiki",
+  "version": "1.23.0",
+  "private": true,
+  "description": "Dungekon Wiki, bilingual guides and build planner",
+  "engines": { "node": ">=22.13.0" },
+  "devDependencies": {
+    "acorn": "8.19.2",
+    "jsqr": "1.4.0",
+    "sharp": "0.34.5"
+  },
+  "scripts": {
+    "start": "node scripts/start.cjs",
+    "verify": "node scripts/verify.cjs",
+    "test": "node scripts/test.cjs",
+    "test:engine": "node scripts/test-engine.cjs",
+    "test:package": "node scripts/test-package.cjs",
+    "package": "node scripts/package.cjs",
+    "prepare:engine": "node scripts/prepare-engine.cjs"
+  }
+}

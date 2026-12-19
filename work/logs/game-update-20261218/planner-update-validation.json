@@ -1,0 +1,64 @@
+{
+  "pass": true,
+  "checks": 115,
+  "vectors": [
+    "basic",
+    "cube60",
+    "support",
+    "u_titan",
+    "u_quantity",
+    "u_summons",
+    "u_a_veil",
+    "u_mk_titan",
+    "u_el_avatar",
+    "u_void_king",
+    "u_strike",
+    "u_power",
+    "duplicates",
+    "cube60-doomcaller",
+    "cube60-mage",
+    "cube60-ranger",
+    "cube60-monk",
+    "cube60-assassin",
+    "cube60-elementalist"
+  ],
+  "nativeFacts": 19,
+  "layouts": [
+    {
+      "locale": "",
+      "width": 1280,
+      "scroll": 1273,
+      "broken": 0
+    },
+    {
+      "locale": "",
+      "width": 1600,
+      "scroll": 1593,
+      "broken": 0
+    },
+    {
+      "locale": "",
+      "width": 1920,
+      "scroll": 1913,
+      "broken": 0
+    },
+    {
+      "locale": "en/",
+      "width": 1280,
+      "scroll": 1273,
+      "broken": 0
+    },
+    {
+      "locale": "en/",
+      "width": 1600,
+      "scroll": 1593,
+      "broken": 0
+    },
+    {
+      "locale": "en/",
+      "width": 1920,
+      "scroll": 1913,
+      "broken": 0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),crypto=require('crypto');
+const {createWikiServer}=require('../stats-server.cjs');
+const root=path.resolve(__dirname,'../../..'),fixtures=path.join(root,'work/tests/i18n-statistics');fs.mkdirSync(fixtures,{recursive:true});const checks=[];
+function check(name,value){assert.ok(value,name);checks.push({name,pass:true});}
+(async()=>{let server;try{server=createWikiServer({root:path.join(root,'outputs/攻略站'),dataDir:fixtures});await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+for(const [url,lang]of [['/does-not-exist/','zh-CN'],['/en/does-not-exist/','en']]){const r=await fetch(base+url),html=await r.text();check('Localized 404 '+lang,r.status===404&&html.includes('lang="'+lang+'"'));const h=await fetch(base+url,{method:'HEAD'});check('Empty HEAD '+lang,h.status===404&&(await h.text())==='');}
+for(const [url,lang]of [['/guide/monk/3/','zh-CN'],['/en/guide/monk/3/','en']]){const r=await fetch(base+url),html=await r.text();check('Nested page '+lang,r.status===200&&html.includes('lang="'+lang+'"'));}
+const a=await(await fetch(base+'/api/site-stats')).json(),id=crypto.randomUUID();let r=await fetch(base+'/api/site-stats',{method:'POST',headers:{'content-type':'application/json',referer:base+'/en/'},body:JSON.stringify({id})});let b=await r.json();check('English visit increments shared statistics',r.ok&&b.pageViews===a.pageViews+1);r=await fetch(base+'/api/site-stats');check('Chinese reads same totals',(await r.json()).pageViews===b.pageViews);
+const js=fs.readFileSync(path.join(root,'outputs/攻略站/stats.js'),'utf8');check('English uses root statistics endpoint',js.includes("'../api/site-stats'"));
+}finally{if(server?.listening)await new Promise(r=>server.close(r));fs.writeFileSync(path.join(root,'work/logs/i18n-20261213/statistics.json'),JSON.stringify({checks,passed:checks.length},null,2));console.log({passed:checks.length});}})().catch(e=>{console.error(e);process.exitCode=1;});

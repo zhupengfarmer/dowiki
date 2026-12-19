@@ -1,0 +1,1 @@
+window.WIKI_CHUNKS=window.WIKI_CHUNKS||{};window.WIKI_CHUNKS["article-zenith"]={"article":{"id":"zenith","title":"天顶成长手册","icon":"dock_paragon","group":"终局","lead":"70 级后的天顶等级、13 项属性、点数上限与升级经验。","route":"guide/systems/zenith","image":"assets/0412beee8e52fa7f.png","sections":[]}};

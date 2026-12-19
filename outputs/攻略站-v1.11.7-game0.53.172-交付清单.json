@@ -1,0 +1,45 @@
+{
+  "siteVersion": "1.11.7",
+  "liveGameQueueTested": false,
+  "deployed": false,
+  "publicOnly": true,
+  "steamAccountLoginTested": true,
+  "packages": [
+    {
+      "files": 4871,
+      "bytes": 43207150,
+      "file": "攻略站-v1.11.7-game0.53.172-发布包.zip",
+      "kind": "发布包",
+      "sha256": "41013b1aea1b1ba726f84884196828810fd98ea1083c23dd7fcc2a40da64fcd8"
+    },
+    {
+      "files": 4878,
+      "bytes": 43287620,
+      "file": "攻略站-v1.11.7-game0.53.172-服务部署包.zip",
+      "kind": "服务部署包",
+      "sha256": "a123c2fa2b2d9017ed12b42720e415b4be873f05ca06196c9459fb57849e33aa"
+    }
+  ],
+  "statsDatabaseIncluded": false,
+  "date": "2026-12-12",
+  "tests": {
+    "statistics": 26,
+    "browser": 36,
+    "service": 51
+  },
+  "authentication": "independent Steam account collector; password and maFile verified; game ownership AccessDenied; no live game session",
+  "gameVersion": "0.53.172",
+  "assets": 1337,
+  "linuxRuntimeTested": false,
+  "validation": {
+    "service": 51,
+    "browser": 36,
+    "statistics": 26,
+    "packagedWebsite": 372,
+    "isolation": 128,
+    "accountProvider": 22,
+    "guardAlgorithm": 6,
+    "packagedCollector": 16
+  },
+  "totalChecks": 657
+}

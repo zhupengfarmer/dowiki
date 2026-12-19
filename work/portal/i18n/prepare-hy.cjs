@@ -1,0 +1,10 @@
+const fs=require('fs');let s=fs.readFileSync('work/portal/i18n/translate-local.cjs','utf8');
+s=s.replace("const candidatesPath=path.join(dir,'local-candidates.json')","const candidatesPath=path.join(dir,'hy-candidates.json')");
+s=s.replace("'local-translation-issues.json'","'hy-translation-issues.json'");
+s=s.replace("'必暴':'guaranteed critical hit'","'必暴':'guaranteed critical hit','灰烬':'Ash Dust','仆从':'Minion','双重打击':'Twin Strike','火花':'Prism Spark','双子':'Twin Sparks','钢铁软泥':'Iron Aether Ooze','疫病软泥':'Blighted Aether Ooze','炽焰软泥':'Blazing Aether Ooze','免伤':'damage immunity','生命':'HP','成长':'progression','开孔':'add sockets','追伤':'additional damage','承伤':'damage taken','词条':'affix','栏位':'slot'");
+s=s.replace("const numeric=",`const compositions=JSON.parse(fs.readFileSync(path.join(logs,'compositions.json')));for(const [text]of Object.entries(compositions))if((text.match(/[\\u3400-\\u9fff]/g)||[]).length>7||/[时后的及与为不在将每]/.test(text))source.push({text,count:1});\nconst numeric=`);
+s=s.replace("if(candidates[text]||!", "if(candidates[text]||/^[\\s\\\"<>]/.test(text)||!");
+s=s.replace("{messages:[{role:'system',content:system},{role:'user',content:'Terminology (use the matching meaning):\\n'+glossary+'\\n\\nInput JSON:\\n'+JSON.stringify(protectedText.map(x=>x.input))}]",`{messages:[{role:'user',content:'Context: Dungekon game Wiki. Translate faithfully into natural English. Ailments, damage coefficients, HP thresholds and recovery are distinct mechanics. Do not invent effects or change requirements.\\n\\nReference terminology:\\n'+glossary+'\\n\\n### Task\\nTranslate the user-facing string values in the following JSON into English. Preserve its exact structure, item order and number of items. Preserve every __NUM0__ style variable placeholder verbatim, exactly once. Do not add digits. Translate fragments as fragments; do not add extra advice or explanations. Return only the translated JSON.\\n\\n### Source JSON\\n'+JSON.stringify({translations:protectedText.map(x=>x.input)})}]`);
+s=s.replace('Math.min(2800,','Math.min(1800,');
+s=s.replace("'\\bexcept\\b|", "'\\bexcept\\b|");
+fs.writeFileSync('work/portal/i18n/translate-hy.cjs',s);

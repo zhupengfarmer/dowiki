@@ -1,0 +1,10 @@
+const fs=require('fs');let s=fs.readFileSync('work/portal/audit-all-page-styles.cjs','utf8');
+s=s.replace("work/logs/style-audit-20261213","work/logs/i18n-final-20261213");
+s=s.replace("route:html.match(/data-route=\"([^\"]*)\"/)?.[1],file:","route:html.match(/data-route=\"([^\"]*)\"/)?.[1],locale:file.startsWith('en'+path.sep)?'en':'zh-CN',file:");
+s=s.replace("'http://127.0.0.1:4173/'+(item.route?item.route+'/':'')","'http://127.0.0.1:4173/'+item.file");
+s=s.replace("const row={route:item.route,file:item.file,","const row={route:item.route,locale:item.locale,file:item.file,");
+s=s.replace("if(!links.has(link))links.set(link,item.route)","if(!links.has((item.locale==='en'?'en/':'')+link))links.set((item.locale==='en'?'en/':'')+link,item.file)");
+s=s.replace("const report={pages:inventory.length,","const report={pages:inventory.length,locales:inventory.reduce((a,r)=>(a[r.locale]=(a[r.locale]||0)+1,a),{}),");
+s=s.replace("return {ready:true,route:","const untranslated=[];if(document.documentElement.lang==='en'){const walk=document.createTreeWalker(page,NodeFilter.SHOW_TEXT);while(walk.nextNode()){const node=walk.currentNode;if(/[\\\\u3400-\\\\u9fff]/.test(node.textContent)&&!node.parentElement.closest('.language-switch,script,style'))untranslated.push(node.textContent.trim().slice(0,180));}}const localeLinks=[...page.querySelectorAll('a[data-route]')].filter(a=>document.documentElement.lang==='en'&&!new URL(a.href).pathname.startsWith('/en/')).map(a=>a.getAttribute('href'));return {ready:true,untranslated,localeLinks,route:");
+s=s.replace("!row.ready||!row.heading||","!row.ready||!row.heading||row.untranslated?.length||row.localeLinks?.length||");
+fs.writeFileSync('work/portal/audit-all-page-styles-bilingual.cjs',s);

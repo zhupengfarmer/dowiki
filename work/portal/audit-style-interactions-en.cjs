@@ -1,0 +1,33 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{connect}=require('./cdp-audit-client.cjs');
+const root=path.resolve(__dirname,'../..'),logs=path.join(root,'work/logs/i18n-20261213'),shots=path.join(logs,'interaction-screenshots');fs.mkdirSync(shots,{recursive:true});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const inspect=`(()=>{const page=document.querySelector('#page'),visible=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0},clipped=e=>{for(let p=e.parentElement;p&&p!==page;p=p.parentElement)if(['auto','scroll','hidden','clip'].includes(getComputedStyle(p).overflowX))return true;return false};return {heading:page?.querySelector('h1')?.textContent,width:innerWidth,bodyWidth:document.documentElement.scrollWidth,overflow:[...page.querySelectorAll('*')].filter(e=>visible(e)&&!clipped(e)).filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+2||r.left< -2}).slice(0,8).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,60)})),hiddenVisible:[...page.querySelectorAll('[hidden]')].filter(visible).map(e=>e.id||e.className),brokenImages:[...page.querySelectorAll('img')].filter(e=>e.complete&&!e.naturalWidth).map(e=>e.src)}})()`;
+(async()=>{const c=await connect(),results=[],failures=[];
+ async function check(route,state,selector){
+  await sleep(60);
+  for(const width of [1280,1600,1920]){
+   await c.call('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
+   const info=await c.evaluate(inspect),row={route,state,...info,exceptions:[...c.events.exceptions],networkErrors:[...c.events.network]};results.push(row);
+   if(!row.heading||row.overflow.length||row.hiddenVisible.length||row.brokenImages.length||row.bodyWidth>width+2||row.exceptions.length||row.networkErrors.length)failures.push(row);
+   if(width===1600&&selector){await c.evaluate(`(document.querySelector(${JSON.stringify(selector)})||document.querySelector('#page details[open]'))?.scrollIntoView({block:'start',behavior:'instant'});scrollBy({top:-170,behavior:'instant'})`);await sleep(60);const shot=await c.call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(shots,route.replaceAll('/','--')+'--'+state+'.png'),Buffer.from(shot.data,'base64'));}
+  }
+ }
+ async function open(route){c.events.exceptions.length=0;c.events.network.length=0;await c.call('Page.navigate',{url:'http://127.0.0.1:4173/en/'+(route?route+'/':'')});for(let i=0;i<100;i++){await sleep(40);if(await c.evaluate(`!!window.wiki&&window.wiki.route===${JSON.stringify(route)}&&!!document.querySelector('#page')`))return;}throw Error('Page not ready '+route);}
+ try{
+  for(const cls of ['monk','knight','elementalist','assassin','mage','ranger'])for(const phase of [0,3,7]){const route='guide/'+cls+'/'+phase;await open(route);await c.evaluate(`document.querySelectorAll('#page details').forEach(d=>d.open=true)`);await check(route,'expanded',phase===3?'.tree-details':null);if(phase===3){await c.evaluate(`document.querySelector('[data-reading-mode]')?.click()`);await check(route,'large-reading','.skill-loadout');await c.evaluate(`document.querySelector('[data-reading-mode]')?.click()`);}}
+  for(const route of ['classes/skill/mk_rising','enemies/effect/knell-toll','enemies/stat/boss_bp','guide/systems/conditions','items/unique/emberwake','world/sanctum/2-7']){await open(route);await c.evaluate(`document.querySelectorAll('#page details').forEach(d=>d.open=true)`);await check(route,'expanded','details[open],.encounter-list,.secondary-grid');}
+  await open('statuses');await c.evaluate(`let e=document.querySelector('#statusSearch');e.value='slowed';e.dispatchEvent(new Event('input',{bubbles:true}));document.querySelectorAll('#page details').forEach(d=>d.open=true)`);await check('statuses','slow-sources','.status-atlas-grid');
+  await c.evaluate(`document.querySelector('#statusClass').value='monk';document.querySelector('#statusClass').dispatchEvent(new Event('change',{bubbles:true}));document.querySelectorAll('#page details').forEach(d=>d.open=true)`);await check('statuses','monk-sources','.status-atlas-grid');
+  await open('enemies/enemy/lava_colossus');
+  for(const mode of ['endless','campaign']){await c.evaluate(`document.querySelector('#monsterMode').value=${JSON.stringify(mode)};document.querySelector('#monsterMode').dispatchEvent(new Event('change',{bubbles:true}));`);for(let i=0;i<100;i++){await sleep(60);if(!await c.evaluate(`!!document.querySelector('.monster-loading')`))break;}await check('enemies/enemy/lava_colossus',mode,'[data-monster-form]');}
+  await c.evaluate(`document.querySelector('#monsterCorrupt').click()`);await check('enemies/enemy/lava_colossus','corrupted','[data-monster-form]');
+  await open('world/endless');await c.evaluate(`document.querySelector('[data-endless-layer="2000"]').click()`);await check('world/endless','layer2000','.endgame-layer-controls');
+  for(const route of ['tools/defense','tools/enhance','tools/level','tools/affixes','tools/acquisition','guide/systems/combat']){await open(route);await c.evaluate(`document.querySelectorAll('#page details').forEach(d=>d.open=true);for(const e of document.querySelectorAll('.tool-form input,[data-combat], [data-range-form] input[type=number]'))if(e.type==='number'){e.value=e.max||Math.max(Number(e.value||0),100);e.dispatchEvent(new Event('input',{bubbles:true}));}`);await check(route,'calculated','.tool-result,.combat-calculator,.range-form');}
+  await open('');await c.evaluate(`let e=document.querySelector('#globalSearch');e.value='Monk';e.dispatchEvent(new Event('input',{bubbles:true}));e.focus()`);await sleep(250);
+  const popup=await c.evaluate(`(()=>{const e=document.querySelector('.search-popup'),r=e?.getBoundingClientRect();return {exists:!!e,results:document.querySelectorAll('.search-result').length,rect:r?.toJSON(),width:innerWidth}})()`);results.push({route:'',state:'search-popup',...popup});if(!popup.exists||!popup.results||popup.rect.right>popup.width||popup.rect.left<0)failures.push(popup);
+  const shot=await c.call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(shots,'search-popup.png'),Buffer.from(shot.data,'base64'));
+  await c.evaluate(`document.querySelector('#globalSearch').blur();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}))`);
+ }finally{await c.close();}
+ const report={checks:results.length,failures,results};fs.writeFileSync(path.join(logs,'interaction-layouts.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({checks:results.length,failures}));if(failures.length)process.exitCode=1;
+})().catch(e=>{console.error(e.stack);process.exitCode=1;});

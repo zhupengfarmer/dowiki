@@ -1,0 +1,5 @@
+/* Mage guide · desktop */
+.mage-hero{background-image:linear-gradient(90deg,#191a25fa 0,#2d2138ef 44%,#5d335b33 100%),var(--class-art);background-position:76% center;border-color:#e8b16b66}
+.mage-hero .eyebrow{color:#efc48c}.mage-actions .tile-row{margin:10px 0 5px}.mage-actions li>div{min-width:0}
+.guide-card-grid .guide-card.mage{grid-column:1/-1;min-height:300px;border-color:#e6af7955;background:linear-gradient(115deg,#302538,#17202b)}
+.guide-card.mage .guide-card-content{width:68%}.guide-card.mage .guide-card-art{left:58%;background-position:64% 23%}.guide-card.mage .eyebrow{color:#efc48c}

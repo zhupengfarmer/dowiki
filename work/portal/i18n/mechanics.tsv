@@ -1,0 +1,520 @@
+钢铁为盾，烈焰为锋	Steel for defense, flame for offense
+近战 · 力量	Melee · Strength
+以打击积攒怒气，强技负责爆发，战旗与绝技维持战斗节奏。	Generate Fury with Strikes, spend it on burst Powers, and sustain your combat rhythm with Banner and Arts.
+受击触发决心，基础触发间隔 0.8 秒。决心最多 5 层，每层使受到的伤害降低 3%；消耗决心的技能会同时改变防护状态。	Being hit grants Resolve, with a base trigger interval of 0.8 seconds. Resolve stacks up to 5 times, reducing damage taken by 3% per stack. Skills that consume Resolve also change your defensive state.
+以拳破阵，以石镇敌	Break ranks with fists, subdue enemies with stone
+打击、震颤与石灵形成持续输出，升龙积累动量，投石覆盖远处与群体目标。	Strikes, Tremor and Stone Spirits provide sustained damage. Rising Fist builds Momentum, while Boulder Toss reaches distant targets and packs.
+消耗带有震颤标签的效果时恢复 6 点气。武僧基础移动速度提高 20%，拳套基础攻击间隔为 1.15 秒。	Consuming an effect with the Tremor tag restores 6 Qi. Monk has 20% higher base Movement Speed, and Knuckles have a base attack interval of 1.15 seconds.
+箭矢穿风，猎物无处可藏	Arrows through the wind, nowhere for prey to hide
+远程 · 敏捷	Ranged · Dexterity
+以弓箭和标记建立远程输出，逐风者强化射击，驯兽师发展召唤，毒猎者围绕毒素构筑。	Deal ranged damage with bows and Marks. Windrunner enhances shooting, Beastmaster develops summons, and Venomstalker focuses on Poison.
+使用弓积累资源，强技消耗资源。标记、毒素与召唤分别通过实际技能和升华构筑；弩车是单次召唤强技，不触发投射物专属效果。 升华方向：逐风者、驯兽师、毒猎者。	Use a bow to generate resources and spend them with Powers. Marks, Poison and summons depend on the chosen skills and Ascendancy. Ballista is a single-cast summon Power and does not trigger projectile-only effects. Ascendancies: Windrunner, Beastmaster and Venomstalker.
+冰火雷霆，尽在掌中	Fire, frost and thunder at your command
+远程 · 智力	Ranged · Intelligence
+使用法杖与魔杖，以火焰、冰霜、闪电构筑法术循环。	Use Staves and Wands to build spell rotations around Fire, Cold and Lightning.
+基本技积攒法力，强技消耗法力，绝技提供范围输出或防护。升华按法术、投射物及状态等实际条件触发；召唤技能需单独核对标签。	Strikes generate Mana, Powers spend it, and Arts provide area damage or protection. Ascendancy effects require their actual spell, projectile and status conditions. Check summon skill tags separately.
+隐于阴影，一击终结	Strike from the shadows, finish in a blow
+近战 · 敏捷	Melee · Dexterity
+用匕首或剑建立流血、毒素与连击，再以终结技释放伤害。	Use Daggers or Swords to build Bleeding, Poison and Combo Points, then spend them on Finishers.
+终结技每消耗 1 点连击点，恢复约 1.2% 最大生命；5 点约 6%，受整数取整与治疗效果影响。普通攻击与非终结强技不触发这项回复。	Each Combo Point spent by a Finisher restores about 1.2% of Max HP; 5 points restore about 6%, subject to integer rounding and healing effectiveness. Basic attacks and non-Finisher Powers do not trigger this recovery.
+四相交织，万象共鸣	Four elements woven into resonance
+轮换火、冰、雷、毒属性，以元素协调和棱彩状态强化强技。	Rotate Fire, Cold, Lightning and Poison, using elemental Attunements and Prismatic to empower Powers.
+施放火、冰、雷、毒技能获得对应协调。集齐四种协调后转为棱彩；棱彩期间强技可附加燃烧、冰冷、静电与中毒。	Casting Fire, Cold, Lightning and Poison skills grants the corresponding Attunements. Collecting all four converts them to Prismatic. While Prismatic, Powers can apply Burning, Chilled, Static and Poisoned.
+此条不单独造成一段伤害；收益来自提供的属性、状态、技能修正或回复与控制。	This effect does not deal a separate damage instance. Its benefits come from stats, statuses, skill modifiers, recovery or crowd control.
+各段伤害分别选择有效加成，触发前提见本条效果说明。	Each damage component uses its applicable modifiers. See the effect description for trigger requirements.
+明确的必定暴击机制另算。	Explicit guaranteed-critical mechanics are evaluated separately.
+额外暴击伤害。基础额外暴伤 150%，暴击命中为普通命中的 2.5 倍。	Additional critical damage. The base bonus is 150%, so a critical hit deals 2.5 times a normal hit's damage.
+提高打击速度，收益取决于技能与武器循环。	Increases Strike speed. Its value depends on the skill and weapon rotation.
+降低物理承伤，减伤比例为护甲÷（护甲＋50×攻击者等级）。	Reduces Physical damage taken by Armor / (Armor + 50 × attacker level).
+降低非物理承伤，减伤比例为魔抗÷（魔抗＋50×攻击者等级）。	Reduces non-Physical damage taken by Magic Resistance / (Magic Resistance + 50 × attacker level).
+命中时恢复生命，重视触发频率。	Restores HP on eligible hits. Trigger frequency matters.
+击杀时恢复生命，首领战缺少小怪时收益会下降。	Restores HP on kills. Less useful against bosses without additional enemies.
+缩短有冷却技能的间隔，提高绝技循环效率。	Reduces the interval of skills with cooldowns, improving Art uptime.
+提高金币收益，用于资源成长。	Increases Gold rewards for progression.
+改善战利品相关收益，不等于直接提高所有独立稀有掉落几率。	Improves applicable loot rewards. It does not directly increase every independent rare-drop chance.
+提高清完遭遇后的药水补给概率，最高 100%；	Increases the chance of potion replenishment after clearing an encounter, up to 100%;
+不提高治疗量。	Does not increase healing amount.
+闪避敌人的直接命中，实际总闪避上限45%；	Dodges direct enemy hits. Total effective Dodge is capped at 45%;
+不回避持续掉血和地面持续伤害。	Does not avoid ongoing HP loss or persistent ground damage.
+目标生命严格高于 80% 时生效；	Active when target HP is strictly above 80%;
+与其他满足条件的目标增伤通常相加。	Usually adds to other active target-condition bonuses.
+目标生命严格低于 30% 时生效；	Active when target HP is strictly below 30%;
+回血首领未进入该血线时不能提供收益。	Provides no benefit until a regenerating boss reaches that HP range.
+游戏词条“对减速”检查减速或定身：冰冷、恍惚、束缚、锁链都能触发。	The damage to Slowed affix checks slows or roots: Chilled, Dazed, Snared and Shackled all qualify.
+眩晕、踉跄、冻结单独存在时不满足。	Stunned, Staggered or Frozen alone do not qualify.
+对精英、稀有、小首领、首领及被标记的同波随从提高伤害；	Increases damage to Elite, Rare, Mini-boss and Boss enemies, and marked minions in the same wave;
+Uber特殊首领战的小怪也适用。	Also applies to minions in Uber special boss encounters.
+普通波的普通怪不适用。	Does not apply to ordinary enemies in normal waves.
+提高打击（基本技）伤害。	Increases Strike damage.
+提高强技伤害。	Increases Power damage.
+提高绝技伤害。	Increases Art damage.
+按时间持续恢复生命。	Continuously restores HP over time.
+敌人直接命中你后，以当前荆棘值造成物理反伤。	After a direct enemy hit, retaliates with Physical damage based on current Thorns.
+荆棘面板已计入常驻物理、通用与荆棘增伤；	The Thorns stat already includes persistent Physical, generic and Thorns damage bonuses;
+不吃健康、受伤、首领等条件增伤。	Does not benefit from Healthy, Injured, Boss or other conditional damage bonuses.
+目标已有易伤时，增加对应易伤条件增伤	Adds the corresponding conditional damage bonus when the target is already Vulnerable
+提高经验收益。满 70 后优先让位于当前需要的战斗属性。	Increases XP rewards. At level 70, prioritize replacing it with needed combat stats.
+游戏词条“对眩晕”按硬控制类别判定：眩晕、踉跄、冻结都能触发。	The damage to Stunned affix checks the hard-control damage category: Stunned, Staggered and Frozen all qualify.
+定身和减速单独存在时不满足；	Roots or slows alone do not qualify;
+韧性计数属于另一套判定。	Resilience counters use a separate classification.
+目标已有流血时生效；	Active when the target is already Bleeding;
+撕裂是独立状态，不自动代替流血	Rupture is a separate status and does not automatically replace Bleeding
+目标已有中毒时生效	Active when the target is already Poisoned
+目标中心距离严格超过 6 米时生效，远程职业也不保证全程覆盖。	Active when the target's center is strictly more than 6 m away. Ranged classes do not guarantee full uptime.
+目标已有燃烧时生效	Active when the target is already Burning
+目标已有充能时生效	Active when the target already has Static
+降低对应类型的伤害，用于解决特定地图的承伤缺口。	Reduces the corresponding damage type to cover survival weaknesses in specific maps.
+燃烧、中毒等异常计算单层伤害时，与通用及对应属性增伤相加；	When calculating per-stack Burning, Poison and other ailment damage, adds to generic and matching damage-type bonuses;
+不自动继承原技能全部倍率。	Does not automatically inherit every multiplier of the original skill.
+放大适用的生命回复，不能超过缺失生命，也不能救回已被击杀的角色。	Increases applicable HP recovery. Cannot exceed missing HP or revive an already-killed character.
+放大药水固定瞬回和持续回复；	Increases the potion's flat instant and ongoing recovery;
+与受到的治疗加成分开相乘。	Multiplies separately from healing-received bonuses.
+降低一般承伤，常规上限为 85%。	Reduces general damage taken, normally capped at 85%.
+面板合计可能超过 85%；	The displayed total may exceed 85%;
+承伤结算时才将一般减伤限制到 85%，超出部分不会继续降低常规承伤。	General reduction is capped at 85% during damage calculation. Excess does not further reduce ordinary damage taken.
+药水基础冷却 5 秒；	Potions have a base cooldown of 5 seconds;
+缩减上限 50%，最低约 2.5 秒。	Reduction is capped at 50%, for a minimum of about 2.5 seconds.
+提高适用宠物与召唤效果。	Enhances applicable pet and summon effects.
+带召唤标签的技能命中将该加成计入技能类别组，具体触发仍需看效果规则。	For skill hits with the Summon tag, this bonus enters the skill-category group. Actual triggers still follow the effect's rules.
+武器提供的基础伤害，与附加平伤、主属性和职业系数共同决定伤害基数。	Base damage from the weapon combines with added flat damage, the primary attribute and the class coefficient to determine damage before modifiers.
+骑士与武僧的主属性，进入“1＋主属性÷100”的伤害基数倍率；	Primary attribute for Knight and Monk. Enters the base-damage multiplier (1 + primary attribute / 100);
+也提供护甲。	Also grants Armor.
+游侠与刺客的主属性，进入“1＋主属性÷100”的伤害基数倍率；	Primary attribute for Ranger and Assassin. Enters the base-damage multiplier (1 + primary attribute / 100);
+也降低敌人暴击的额外伤害。	Also reduces additional damage from enemy critical hits.
+法师与元素使的主属性，进入“1＋主属性÷100”的伤害基数倍率；	Primary attribute for Mage and Elementalist. Enters the base-damage multiplier (1 + primary attribute / 100);
+也提供魔抗。	Also grants Magic Resistance.
+目标已有燃烧，再受到冰霜伤害命中：消耗一层燃烧，造成 130% 武器伤害的冰霜伤害，随后施加易伤。	A Cold hit against a Burning target consumes one Burning stack, deals 130% weapon damage as Cold, then applies Vulnerable.
+目标已有冰冷，再受到闪电伤害命中：消耗一层冰冷，造成 90% 武器伤害的闪电伤害，范围 2 米。	A Lightning hit against a Chilled target consumes one Chilled stack and deals 90% weapon damage as Lightning in a 2 m area.
+目标已有充能，再受到火焰伤害命中：消耗一层充能，造成 110% 武器伤害的火焰伤害，范围 2.5 米，随后施加踉跄。	A Fire hit against a target with Static consumes one Static stack, deals 110% weapon damage as Fire in a 2.5 m area, then applies Staggered.
+仍需满足效果中的触发条件	The effect's trigger requirements must still be met
+打击条件；	Requires a Strike;
+强技条件；	Requires a Power;
+技能类型或伤害属性匹配；	The skill type or damage element must match;
+注意效果中的增减取舍	Check the effect's bonuses and penalties
+适用全部技能；	Applies to all skills;
+绝技条件；	Requires an Art;
+需匹配技能标签；	The skill tags must match;
+常驻属性	Permanent stats
+此技能可装辅助	Supports compatible with this skill
+常规关	Regular stage
+基础概率 100%；	Base chance: 100%;
+效果直接提及此技能	The effect explicitly names this skill
+每次 1 层	1 stack per activation
+当前技能专属	Specific to this skill
+状态关联	Related statuses
+打击条件	Requires a Strike
+提供的属性	Granted stats
+先消耗一层前置异常，再结算反应；	Consumes one stack of the prerequisite ailment before resolving the reaction;
+最后一层消失时，对该异常的条件增伤可能失效。	When the last stack is removed, damage bonuses conditional on that ailment may stop applying.
+一段命中最多触发一次可匹配反应；	Each hit component can trigger at most one matching reaction;
+反应按结果属性选择元素增伤。	Reaction damage uses bonuses matching the resulting element.
+需匹配技能标签	The skill tags must match
+第 1 段	Component 1
+每有效等级 +2 个百分点。	+2 percentage points per effective level.
+当前技能专属；	Specific to this skill;
+40% 基础概率	40% base chance
+内置冷却 20 秒；	Internal cooldown: 20 seconds;
+直接命中 · 	Direct hit · 
+命中施加状态	Applies a status on hit
+基础持续 6 秒，基础上限 8 层。	Base duration: 6 seconds. Base maximum: 8 stacks.
+这段伤害属于异常本身，不能沿用施加技能的直接命中加成。	This damage belongs to the ailment itself and does not inherit the applying skill's direct-hit bonuses.
+改变效力、持续时间或固定时长；	Modifies potency, duration or a fixed time value;
+触发前提；	Trigger prerequisite;
+普通追伤本身不继续触发元素反应。	Ordinary additional damage does not itself trigger further elemental reactions.
+本段可触发 · 	This component can trigger · 
+同类状态保留较高的单层伤害，增加层数并刷新持续时间。	Applications of the same status retain the higher damage per stack, add stacks and refresh the duration.
+满足效果条件后提供	Granted when the effect's conditions are met
+基础范围 2.5 米。	Base radius: 2.5 meters.
+本段造成匹配属性的正伤害	This component deals positive damage of the matching element
+施加燃烧后 · 	After applying Burning · 
+最短间隔 0.5 秒；	Minimum interval: 0.5 seconds;
+满足状态条件时生效	Applies while the status condition is met
+目标已有燃烧，被冰霜命中后，造成 130% 武器伤害；	A Cold hit against an already Burning target deals 130% Weapon Damage;
+反应伤害后施加易伤。	Applies Vulnerable after dealing reaction damage.
+本次反应不享受本次新施加的易伤。	This reaction does not benefit from the Vulnerable it newly applies.
+强技条件	Requires a Power
+粉碎它们的震颤：每层增加 25% 伤害。	Shatters their Tremor: +25% damage per stack.
+状态效果与持续	Status potency and duration
+改变状态效果	Modifies status potency
+需目标命中前已有燃烧，触发热冲击；	The target must already be Burning before the hit to trigger Thermal Shock;
+反应伤害后施加易伤	Applies Vulnerable after dealing reaction damage
+满足条件后的属性	Conditional stats
+需目标命中前已有充能，触发过载；	The target must already have Static before the hit to trigger Overload;
+反应伤害后施加踉跄	Applies Staggered after dealing reaction damage
+冷却缩减与专属充能影响循环；	Cooldown Reduction and skill-specific charges affect the rotation;
+普通攻击速度不会直接缩短本技能冷却。	Ordinary Attack Speed does not directly shorten this skill's cooldown.
+直接／持续命中的冰霜伤害段；	Cold damage components of direct or repeated hits;
+直接／持续命中的火焰伤害段；	Fire damage components of direct or repeated hits;
+施加给自身 3 米内目标	Applies to targets within 3 meters of you
+施放获得自身增益；	Casting grants a buff to yourself;
+具体层数、范围及条件见技能效果	See the skill effect for stack counts, area and conditions
+目标已有充能，被火焰命中后，造成 110% 武器伤害，基础范围 2.5 米；	A Fire hit against a target already affected by Static deals 110% Weapon Damage in a base radius of 2.5 meters;
+反应伤害后施加踉跄。	Applies Staggered after dealing reaction damage.
+本次反应不享受本次新施加的踉跄。	This reaction does not benefit from the Staggered it newly applies.
+绝技条件	Requires an Art
+目标已有冰冷，被闪电命中后，造成 90% 武器伤害，基础范围 2 米。	A Lightning hit against an already Chilled target deals 90% Weapon Damage in a base radius of 2 meters.
+没有后续附加状态。	Does not apply a follow-up status.
+这里说明基础效果与结算路径；	This section describes the base effect and calculation path;
+等级、宠物星级或其他明确修正可改变参数，成长与装备条件见来源词条。	Level, pet stars and other explicit modifiers can change these values. See the source entry for scaling and equipment requirements.
+直接承载本效果	Directly provides this effect
+目标具有减速、定身或硬控制	The target is slowed, rooted or under hard crowd control
+关卡怪物、技能、生命与伤害。	Stage monsters, skills, HP and damage.
+按镶嵌部位生效	Applies according to the socketed equipment slot
+普通攻击速度与武器速度影响打击出手频率；	Ordinary Attack Speed and weapon speed affect Strike frequency;
+额外打击可改变命中次数。	Additional Strikes can change the number of hits.
+触发施放此技能	Triggers a cast of this skill
+直接技能额外命中一轮，使用 70% 的伤害比例；	Direct skills gain an extra round of hits at 70% damage;
+引导／区域技能走该次额外伤害处理。	Channeling and area skills use their corresponding additional-damage handling.
+施加给目标周围 3 米内敌人	Applies to enemies within 3 meters of the target
+内置冷却 0.5 秒	Internal cooldown: 0.5 seconds
+每层每 1 秒造成 30% 武器伤害，每个有效施加等级再增加 1.1 个百分点；	Each stack deals 30% Weapon Damage every 1 second, plus 1.1 percentage points per effective application level;
+本效果单独说明触发、实际伤害加成与后续效果；	This effect lists its own trigger, applicable damage bonuses and follow-up effects;
+不把上一段伤害的加成直接复制过来。	Bonuses from the preceding damage component are not simply copied to this one.
+施加中毒后 · 	After applying Poisoned · 
+条件伤害	Conditional damage
+神话装备池	Mythic equipment pool
+本条提供成长、镶嵌或药剂属性，不独立造成一段伤害。	This entry grants progression, socket or potion stats. It does not deal a separate damage instance.
+按效果说明中的属性，进入具体技能与被动的对应伤害路径。	The listed stats feed into the applicable damage calculations of skills and passives.
+30% 基础概率；	30% base chance;
+目标命中前已有燃烧；	The target must already be Burning before the hit;
+目标命中前已有充能；	The target must already have Static before the hit;
+目标具有持续伤害异常	The target has a damage-over-time ailment
+回复与生存	Recovery and survival
+施加冰冷后 · 	After applying Chilled · 
+同名增益的基础持续 6 秒；	The buff of the same name has a base duration of 6 seconds;
+成长、刷新和消耗按施加来源。	Scaling, refreshing and consumption depend on the applying source.
+施放获得增益	Casting grants a buff
+每次 1 层；	1 stack per activation;
+施加充能后 · 	After applying Static · 
+清除角色当前异常状态	Removes the character's current ailments
+闪避时；	On evading;
+本段被判定为技能召唤伤害，额外读取召唤伤害；	This component is classified as skill summon damage and also uses Summon Damage;
+与当前打击／强技／绝技及技能增伤同组相加。	It adds to the same group as the applicable Strike, Power, Art and skill damage bonuses.
+宠物本领是另一条结算。	Pet abilities use a separate calculation path.
+每第 4 次；	Every 4th activation;
+宠物升星会调整本领数值、部分触发间隔、范围与常驻属性。	Pet stars modify ability values, some trigger intervals, areas and permanent stats.
+宠物本领间隔与技能召唤攻击速度分别计算。	Pet ability intervals and summoned skill Attack Speed are calculated separately.
+最短间隔 1 秒	Minimum interval: 1 second
+底材没有独立的触发伤害。	The base item does not deal separate triggered damage.
+武器底伤与词条按所用技能及已绑定特效分别结算；	Weapon base damage and affixes are evaluated separately for the skill used and its linked effects;
+同一武器可以影响直接命中、异常和武器追伤，但不会直接放大生命脉冲。	The same weapon can affect direct hits, ailments and additional weapon damage, but does not directly amplify HP-based pulses.
+该次事件暴击；	The triggering event critically strikes;
+达到 6 层时，独立造成 150% 武器伤害，基础范围 2.5 米。	Reaching 6 stacks deals a separate 150% Weapon Damage in a base radius of 2.5 meters.
+提高状态效果强度不会直接放大满层爆发的独立系数。	Increasing status potency does not directly increase the separate coefficient of the full-stack burst.
+目标命中前已有冰冷；	The target must already be Chilled before the hit;
+技能效果条件；	Requires the skill effect's conditions;
+刷新时把旧流血剩余的单层基础伤害摊入新持续时间。	On refresh, the old Bleeding's remaining base damage per stack is spread over the new duration.
+施加流血后 · 	After applying Bleeding · 
+额外施放	Additional cast
+按该技能元素轮换生效	Applies according to this skill's elemental rotation
+命中施加异常概率	Chance to apply an ailment on hit
+施加给所有存活目标	Applies to all living targets
+触发后保留状态；	The status remains after triggering;
+只有层数从阈值以下跨到阈值时再次触发。	It triggers again only when stacks rise from below the threshold to reach it.
+仅在来源说明的对应段命中时生效	Applies only when the component specified by the source hits
+目标具有眩晕、踉跄或冻结	The target is Stunned, Staggered or Frozen
+施加震颤后 · 	After applying Tremor · 
+增益结束时；	When the buff ends;
+效果强度放大保存的单层持续伤害；	Potency increases the stored damage over time per stack;
+持续时间可增加总跳数。	Duration can increase the total number of ticks.
+持续时间与层数上限分别处理，不能把强度当成技能伤害倍率。	Duration and maximum stacks are handled separately. Potency is not a skill damage multiplier.
+宠物本领的武器追伤额外读取宠物／召唤伤害加成；	Additional weapon damage from pet abilities also uses Pet/Summon Damage bonuses;
+该加成不会自动传给宠物施加的流血或中毒。	That bonus does not automatically carry over to Bleeding or Poisoned applied by the pet.
+提高最大生命；	Increases Max HP;
+只有明确按生命计算的脉冲、护盾、回复与转换会把它变成额外收益。	It provides an extra benefit only to pulses, shields, recovery and conversions explicitly based on HP.
+移除自身增益	Removes a buff from yourself
+使用药水时；	On using a potion;
+节点成长属性	Node scaling stats
+目标已有冰冷	The target is already Chilled
+每第 4 次	Every 4th activation
+它们全部震颤，有 20% 几率踉跄。	All of them gain Tremor and have a 20% chance to become Staggered.
+每第三次石拳会震裂地面：对 2.5 米内最多三个敌人造成 141.2%，它们也会震颤。	Every third Stonefist cracks the ground, dealing 141.2% damage to up to three enemies within 2.5 meters and applying Tremor to them.
+消耗全部决心：每层增加 20% 伤害。	Consumes all Resolve: +20% damage per stack.
+该次事件暴击	The triggering event critically strikes
+效果强度放大状态内提供的属性；	Potency increases the stats granted by the status;
+属性随后由各自结算路径读取。	Those stats are then used by their respective calculation paths.
+施放消耗层数；	Casting consumes stacks;
+消耗量和追加收益见技能效果	See the skill effect for the amount consumed and additional benefits
+直接命中与异常可暴击；	Direct hits and ailments can critically strike;
+武器追伤／反应／非荆棘属性脉冲按全局暴击期望计算。	Additional weapon damage, reactions and stat-based pulses other than Thorns use expected global critical damage.
+敌人技能施加；	Applied by enemy skills;
+作用对象与概率见技能说明	See the skill description for targets and chance
+限定法术标签；	Requires the Spell tag;
+每第 5 次满足条件的事件触发；	Triggers on every 5th qualifying event;
+具体倍率及条件见技能效果	See the skill effect for coefficients and conditions
+额外打击概率	Additional Strike chance
+区域每跳频率由区域速度修正决定；	Area tick frequency is determined by area speed modifiers;
+区域持续时间与数量影响总伤害，普通攻击速度不直接提高区域每跳频率。	Area duration and count affect total damage. Ordinary Attack Speed does not directly increase area tick frequency.
+触发技能	Triggered skill
+限定打击	Requires a Strike
+更多技能伤害	More skill damage
+这是一次追加命中或触发施放；	This is an additional hit or triggered cast;
+以被调用技能的实际命中、区域或引导规则结算。	It follows the invoked skill's actual hit, area or channeling rules.
+限定棱光火花	Requires Prism Spark
+自身已有棱彩；	You must already have Prismatic;
+继承同名装备特效	Inherits the equipment effect of the same name
+只改变外观，不提供战斗属性。	Changes appearance only and grants no combat stats.
+同职业的所有英雄共享。	Shared by all heroes of the same class.
+状态实际用途	How this status is used
+受击时	When hit
+改变最大层数；	Modifies maximum stacks;
+召唤攻击频率、持续时间及每轮攻击次数由召唤专属修正决定；	Summon-specific modifiers determine attack frequency, duration and attacks per cycle;
+普通攻击速度不直接加快其攻击。	Ordinary Attack Speed does not directly make its attacks faster.
+不同目标分配、弹跳与衰减仍按技能说明。	Target distribution, bounces and damage falloff still follow the skill description.
+限定法术标签技能；	Requires a skill with the Spell tag;
+受到致命伤害时；	On taking fatal damage;
+濒死时；	When near death;
+按实际已激活的节点生效。	Only the nodes actually activated apply.
+节点各自的属性、独立追伤与触发条件分别结算，进入下方节点查看具体加成。	Each node's stats, independent additional damage and trigger requirements are evaluated separately. Open a node below for its specific bonuses.
+限定投射物标签技能；	Requires a skill with the Projectile tag;
+自身炽热至少 6 层	You must have at least 6 stacks of Heat
+被消耗的状态不再提供其原承伤叠层。	Consumed statuses no longer provide their previous damage-taken stacks.
+限定棱彩护盾状态事件；	Requires a Prismatic Ward status event;
+以投射物攻击；	Attacks with a projectile;
+施放增益持续时间	On-cast buff duration
+按该技能实际使用的施放增益持续时间字段生效，影响次数、覆盖或循环；	Uses the skill's on-cast buff duration field, affecting count, coverage or rotation;
+继承同名触发规则，仍需满足触发条件	Inherits the trigger rules of the same name; trigger requirements still apply
+本阶段卡点	Stage checkpoints
+购买传奇纹章现为每次 2 火焰塔兹，结果随机；	Purchasing a Legendary Sigil now costs 2 Flame Taz per attempt, with a random result;
+先留主武器强化及关键补给预算，不为 100 合 1 专门耗尽资源。	Reserve resources for main weapon enhancement and essential supplies before spending on 100-to-1 combining.
+开启已解锁纹章／护符自动入库，保持仓库容量；	Enable unlocked Sigil/Charm auto-storage and keep space in storage;
+满包时部分野外掉落会丢失。	Some field drops are lost when inventory is full.
+锁住核心纹章后，再考虑用 100 枚同阶闲置纹章随机升一阶。	Lock key Sigils first. Then consider combining 100 unused Sigils of the same tier into a random Sigil one tier higher.
+限定全部已装备技能；	Applies to all equipped skills;
+闪避时	On evading
+远程敌人，优先检查对应伤害类型与接敌效率。	Against ranged enemies, check the relevant damage type and how quickly you can reach or hit them.
+限定范围标签；	Requires the Area tag;
+改变最大层数	Modifies maximum stacks
+本组基础 3 次命中；	This group has 3 base hits;
+限定元素释放及保留其基础关联的变体；	Requires Elemental Release or a variant retaining its base association;
+受到伤害后	After taking damage
+还需满足该段周期条件；	This component's cycle requirement must also be met;
+需满足该增益的触发与范围条件	The buff's trigger and area requirements must be met
+每账号每套一次	Once per set per account
+条件攻速影响普通打击出手，不直接加快区域、召唤或被动计时。	Conditional Attack Speed affects ordinary Strike timing. It does not directly speed up areas, summons or passive timers.
+层数取决于本次消耗	Stacks depend on the amount consumed
+引导频率由专属引导速度决定，普通攻击速度不会直接缩短每跳间隔。	Channeling frequency uses its specific channeling speed. Ordinary Attack Speed does not directly shorten tick intervals.
+该增益的效果强度可放大爆炸系数；	This buff's potency can increase the explosion coefficient;
+施放技能的护盾强度辅助只增强护盾，不增强爆炸。	The casting skill's shield-strength Support improves the shield only, not the explosion.
+药剂生效期间	While the elixir is active
+从来源列出的增益中随机获得一种	Randomly grants one of the buffs listed by the source
+药水、草药与药剂	Potions, Herbs and Elixirs
+辅助与技能石	Supports and Skill Stones
+同一时间只选一种药剂。	Choose only one elixir at a time.
+本技能未到周期强化次数时使用。	Used on this skill's casts before the periodic empowered activation.
+只在本技能的周期强化次数触发。	Triggers only on this skill's periodic empowered activation.
+按该技能实际使用的区域持续时间字段生效，影响次数、覆盖或循环；	Uses the skill's area duration field, affecting count, coverage or rotation;
+只进入异常施加时的单层伤害，不放大普通命中、反应或独立武器追伤。	Applies only to damage per stack when an ailment is applied. It does not amplify ordinary hits, reactions or independent additional weapon damage.
+护盾量由最大生命、增益有效等级、护盾量加成、该增益效果强度决定；	Shield amount depends on Max HP, effective buff level, Shield Amount bonuses and the buff's potency;
+对应技能的护盾辅助另算。	The relevant skill's shield Support is evaluated separately.
+护盾量增大不直接提高其结束爆炸伤害。	A larger shield does not directly increase its ending explosion damage.
+限定震地标签技能；	Requires a skill with the Tremor tag;
+巅峰每点成长	Paragon scaling per point
+限定庇护盾状态事件；	Requires an Aegis status event;
+随机目标	Random target
+触发成功时处决非首领／非小首领目标。	On a successful trigger, executes targets that are neither bosses nor minibosses.
+伤害后施加；	Applies after damage;
+仍受目标存活与施加条件限制	Still requires a living target and valid application conditions
+目标已有对应状态	The target must already have the relevant status
+本次施放额外伤害	Additional damage for this cast
+按该技能实际使用的召唤持续时间字段生效，影响次数、覆盖或循环；	Uses the skill's summon duration field, affecting count, coverage or rotation;
+作用于范围标签技能。	Applies to skills with the Area tag.
+直接设置为最大生命的一定比例，不经过普通治疗加成。	Directly sets HP to a percentage of Max HP, without ordinary healing bonuses.
+每第 3 次满足条件的事件触发	Triggers on every 3rd qualifying event
+属性转换	Stat conversion
+按角色属性计算顺序生效，不把原伤害再次复制一份。	Applies in character stat calculation order. It does not create another copy of the original damage.
+本段造成匹配属性的正伤害，且满足本段周期条件	This component must deal positive damage of the matching element and meet its cycle requirement
+先施加对应状态，再按状态自身条件结算	Applies the relevant status first, then resolves it under that status's own rules
+补充	Additional notes
+本条提供或施加对应效果	This entry grants or applies the corresponding effect
+效果强度可提高护盾与该增益结束爆炸的系数；	Potency can increase the shield and the coefficient of the buff's ending explosion;
+普通命中增伤仍与这段爆炸分开。	Ordinary hit bonuses remain separate from this explosion.
+受到近战攻击	When struck by a melee attack
+该状态的普通承伤百分比与满层爆发不会因效果强度直接放大；	Potency does not directly increase this status's ordinary damage-taken percentage or full-stack burst;
+延长持续时间有利于覆盖。	Longer duration improves uptime.
+触发过载；	Triggers Overload;
+引爆剩余持续伤害，保留该异常	Detonates the remaining damage over time while retaining the ailment
+限定近战标签；	Requires the Melee tag;
+免费触发该技能，按被调用技能自身伤害结算	Triggers the skill at no cost, using the invoked skill's own damage calculation
+屏障破裂或到期爆发时，对范围内仍存活的敌人施加	Applies to living enemies in range when the barrier bursts on breaking or expiry
+引导跳伤 · 	Channeling tick · 
+施放时回复生命	Restores HP on cast
+按最大生命比例治疗并受治疗效果影响，不造成独立伤害。	Heals for a percentage of Max HP, modified by healing effectiveness. It does not deal separate damage.
+限定终结标签；	Requires the Finisher tag;
+消耗目标的震颤，每层提供 30% 本段额外伤害；	Consumes the target's Tremor, granting 30% additional damage to this component per stack;
+目标是精英及以上强敌；	The target must be Elite or a higher category;
+使用药水后	After using a potion
+基础概率 30% → 39%（有效等级 1 → 10）；	Base chance: 30% → 39% (effective level 1 → 10);
+元素反应时；	On an elemental reaction;
+此段命中获得自身增益；	This component's hit grants a buff to yourself;
+需要暴击	Requires a critical hit
+手套与鞋子	Gloves and Boots
+腰带、项链与双戒指	Belt, Amulet and both Rings
+材料按用途保留	Keep materials according to their use
+宠物与伙伴	Pets and Companions
+强化、宝石与孔位	Enhancement, Gems and Sockets
+生活树、背包与刷图	Life Tree, Inventory and Farming
+一般减伤结算上限 85%。	General Damage Reduction is capped at 85% in the final calculation.
+区域数量	Area Count
+引导伤害频率	Channeling Tick Frequency
+技能射程	Skill Range
+弹跳次数	Bounce Count
+消耗敌方状态的伤害收益	Damage Bonus from Consuming Enemy Statuses
+消耗自身资源的伤害收益	Damage Bonus from Spending Your Resource
+每轮召唤攻击次数	Attacks per Summon Cycle
+首组额外打击次数	Additional Hits in the First Group
+召唤持续时间	Summon Duration
+区域持续时间	Area Duration
+引导持续时间	Channeling Duration
+命中恢复生命	Life on Hit
+技能充能／冷却	Skill Charges / Cooldown
+本次施放必暴	Guaranteed Critical Hits for This Cast
+本次施放上下文中的直接命中必定暴击；	Direct hits in this cast's context are guaranteed critical hits;
+不让独立追伤、异常和反应一起必暴。	This does not also grant guaranteed critical hits to independent additional damage, ailments or reactions.
+不等于宠物本领充能。	This is separate from pet ability recharge.
+其伤害／暴击收益须按该栏位规则结算。	Its damage and critical benefits follow that skill slot's rules.
+按该状态剩余基础伤害的 160% 引爆并移除。	Detonates for 160% of the status's remaining base damage and removes it.
+通过庇护盾，在屏障破裂或到期爆发时施加；	Applies through Aegis when the barrier bursts on breaking or expiry;
+强化、开孔与宝石	Enhancement, Sockets and Gems
+宠物、伙伴与升星	Pets, Companions and Star Upgrades
+此段会继续检查元素反应。	This damage component also checks for elemental reactions.
+条件暴击	Conditional Critical Hits
+缩短引导伤害间隔，不直接放大单跳伤害。	Shortens channeling tick intervals without directly increasing damage per tick.
+伤害加成不放大资源回复。	Damage bonuses do not amplify resource recovery.
+本技能额外消耗的资源按技能自身规则增加本次伤害，资源量与最低消耗要求见技能说明。	Extra resources spent by this skill increase this cast's damage under the skill's own rules. See the skill description for amounts and minimum cost requirements.
+只放大元素反应的独立系数。	Amplifies only the separate elemental reaction coefficient.
+条件提供的暴击率只由技能直接命中读取；	Conditional Critical Chance is used only by direct skill hits;
+异常、追伤与属性脉冲的全局暴击路径不读取此条件属性。	The global critical calculations for ailments, additional damage and stat-based pulses do not use this conditional stat.
+独立武器追伤、异常跳伤、反应和属性脉冲不读取这条条件暴击。	Independent additional weapon damage, ailment ticks, reactions and stat-based pulses do not use this conditional critical modifier.
+目标生命低于 6%，每消耗一层资源阈值再增加 2 个百分点 时，对非首领／非小首领执行处决。	Executes targets that are neither bosses nor minibosses below 6% HP. Each resource stack consumed raises the threshold by 2 percentage points.
+按最大资源比例恢复；	Restores a percentage of maximum resource;
+缩短技能召唤的攻击间隔；	Shortens the attack interval of skill summons;
+施放时获得免伤。	Grants damage immunity on cast.
+两种来源可叠加。	The two sources can stack.
+两组要分开看：通用增伤进入“属性增伤组”，会和本次伤害对应的物理／火／冰／雷／毒／奥术增伤相加；“全伤害增幅组”先把组内效果相加，再作为独立倍率乘上去。例：基础伤害 1,000，通用增伤 +20%、物理增伤 +30%，属性组为 ×1.50，得到 1,500；再有全伤害增幅 +40%，最终为 1,500 ×1.40 = 2,100。	Treat the two groups separately. Generic Increased Damage adds to the Physical, Fire, Cold, Lightning, Poison or Arcane bonus matching this damage instance in the elemental bonus group. All Damage Amplification sums its own group before multiplying independently. Example: 1,000 base damage with +20% Generic Increased Damage and +30% Physical Damage gives ×1.50, or 1,500. Add +40% All Damage Amplification, and the result is 1,500 ×1.40 = 2,100.
+灰烬	Ash Dust
+仆从	Minion
+双重打击	Twin Strike
+火花	Prism Spark
+双子	Twin Sparks
+轮转火花	Rotating Prism Spark
+钢铁软泥	Iron Aether Ooze
+疫病软泥	Blighted Aether Ooze
+炽焰软泥	Blazing Aether Ooze
+以当前荆棘面板为基础；	Based on your current Thorns stat;
+属性数值脉冲、荆棘、反射与剩余异常引爆不读取此普通承伤叠层。	Stat-based pulses, Thorns, reflection and detonation of remaining ailment damage do not use these ordinary damage-taken stacks.
+按该技能实际使用的区域数量字段生效，影响次数、覆盖或循环；	Uses the skill's Area Count parameter, affecting count, coverage or rotation;
+按该技能实际使用的消耗敌方状态的伤害收益字段生效，影响次数、覆盖或循环；	Uses the skill's Damage Bonus from Consuming Enemy Statuses parameter, affecting count, coverage or rotation;
+造成基础伤害 100% 的奥术伤害，可以暴击。	Deals Arcane damage equal to 100% of base damage. This can critically strike.
+施加于敌人自身；	Applies to the enemy itself;
+药水与补给 → 关键成长与主武器 → 必要孔位和绑定 → 有余量再重洗或抽宠物。	Potions and supplies → essential progression and the main weapon → necessary sockets and binding → rerolls or pet draws when resources allow.
+药水与补给 → 主武器和关键成长 → 必要绑定及孔位 → 有余量再重洗、抽宠物。	Potions and supplies → the main weapon and essential progression → necessary binding and sockets → rerolls and pet draws when resources allow.
+先让已拥有的宠物出战，回复不足选回复，连续承伤选防护，能够稳定清图后再换输出。	Deploy a pet you already own. Choose recovery if healing is insufficient, protection for sustained incoming damage, and damage once clears are reliable.
+10 级得到升华核心，额外点在 20、30、40、55、70 级依次投入；	Gain the Ascendancy core at level 10, then allocate additional points at levels 20, 30, 40, 55 and 70;
+金币优先关键成长与补给，有稳定余量才抽取，不能用随机抽取替代当前武器升级。	Spend Gold on essential progression and supplies first. Draw pets only with a reliable surplus; random draws do not replace upgrading your current weapon.
+小塔兹用于确定能继续使用的底材，灰烬留给打造与开孔，强化材料优先主武器；	Spend Small Taz on base items you expect to keep, reserve Ash Dust for crafting and sockets, and prioritize the main weapon for enhancement materials;
+小塔兹留给有效底材加词条与重洗，灰烬用于打造与开孔，强化材料先给主武器。	Reserve Small Taz for adding affixes and rerolling useful base items, Ash Dust for crafting and sockets, and enhancement materials for the main weapon first.
+换盘阶段列出完整重排点序，70 级合计只有 70 个普通点，不额外假设所有副盘都投满。	Stages that change boards list the full reallocation order. Level 70 provides 70 normal points in total; not every secondary board is assumed to be full.
+本次施放必暴	Guaranteed Critical Hits for This Cast
+武器底伤与附加伤害经过职业主属性及职业伤害倍率，再乘本段技能系数。	Weapon base damage and added damage are scaled by the class's main stat and class damage multiplier, then by this component's skill coefficient.
+通用伤害、实际伤害属性、暴击率／暴击伤害、满足条件的目标增伤、对应打击／强技／绝技增伤、匹配本技能标签或名称的技能增伤、技能石伤害与独立更多伤害。	Generic Damage, the actual damage element, Critical Chance/Damage, applicable target-condition bonuses, the corresponding Strike/Power/Art bonus, bonuses matching the skill's tags or name, Skill Stone damage and independent More Damage multipliers.
+持续伤害增伤、元素反应增伤不会直接提高这一段命中；	Damage over Time and Elemental Reaction Damage bonuses do not directly increase this hit;
+生命、护甲、荆棘也不直接成为其底伤。	HP, Armor and Thorns do not directly become its base damage either.
+属性转换或额外触发伤害另算。	Stat conversions and additional triggered damage are calculated separately.
+每段独立判定暴击；	Each component rolls critical hits independently;
+可读取本技能专属暴击、条件暴击和明确的必暴效果。	Can use skill-specific critical modifiers, conditional critical modifiers and explicit guaranteed-critical effects.
+读取这次命中前的目标状态。	Checks the target's statuses before this hit.
+目标身上的标记、震颤等对应承伤效果与易伤另结算。	Applicable target damage-taken effects such as Mark and Tremor, along with Vulnerable, are evaluated separately.
+独立武器追伤	Independent Additional Weapon Damage
+按当前武器底伤、附加伤害、职业主属性与职业倍率重新计算；	Recalculates using current weapon base damage, added damage, the class's main stat and class multiplier;
+不是照抄触发它的那一击的最终伤害。	It does not copy the final damage of the hit that triggered it.
+通用伤害、实际伤害属性、全局及增益提供的暴击率／暴击伤害、满足条件的全局目标增伤、未限定具体技能的条件增伤，以及目标对应属性的承伤状态。	Generic Damage, the actual damage element, global and buff-provided Critical Chance/Damage, applicable global target-condition bonuses, conditional bonuses without a specific skill restriction, and target damage-taken statuses for the relevant element.
+不继承触发技能的打击／强技／绝技增伤、范围／投射物等标签增伤、技能石伤害、辅助的更多伤害或技能专属暴击；	Does not inherit the triggering skill's Strike/Power/Art bonus, tag bonuses such as Area or Projectile, Skill Stone damage, Support More Damage or skill-specific critical modifiers;
+持续伤害与反应增伤也不直接生效。	Damage over Time and Reaction Damage bonuses do not directly apply either.
+按全局与当前增益的暴击期望折入伤害；	Includes expected critical damage using global and current buff modifiers;
+不单独产生技能暴击标记，不读取技能专属暴击与条件暴击率。	Does not generate a separate skill critical-hit flag or use skill-specific critical modifiers or conditional Critical Chance.
+在追伤发生时重新检查目标条件；	Rechecks target conditions when the additional damage occurs;
+原技能施加状态和追伤的先后顺序会影响收益。	The order of status application and additional damage affects the resulting benefit.
+异常持续伤害	Ailment Damage over Time
+施加时按当前武器伤害基础、状态系数及该次施加等级保存单层伤害，再按层数与跳数结算。	On application, stores damage per stack using the current weapon damage base, status coefficient and application level. Damage then scales with stacks and ticks.
+施加时的通用伤害、对应属性伤害、持续伤害增伤、该状态的效果强度；	Generic Damage, matching elemental damage, Damage over Time and status potency at application;
+每跳时的全局暴击、目标条件增伤和对应承伤状态。	Global critical modifiers, target-condition bonuses and matching damage-taken statuses at each tick.
+不继承施加技能的范围／投射物等标签增伤、打击／强技／绝技增伤、技能石的直接伤害奖励、辅助更多伤害、技能专属暴击或反应增伤。	Does not inherit the applying skill's tag bonuses such as Area or Projectile, Strike/Power/Art bonuses, Skill Stone direct-damage bonuses, Support More Damage, skill-specific critical modifiers or Reaction Damage.
+每跳可按全局及当前增益的暴击率／暴击伤害独立暴击。	Each tick can critically strike independently using global and current buff Critical Chance/Damage.
+武器、属性增伤及持续伤害强度在施加时保存；	Weapon damage, elemental bonuses and damage-over-time potency are stored on application;
+目标条件、全局暴击与敌方防御在每跳结算。	Target conditions, global critical modifiers and enemy defenses are evaluated at each tick.
+反应使用自己的武器伤害系数与固定反应属性；	Reactions use their own Weapon Damage coefficient and fixed reaction element;
+不按触发命中的最终伤害计算。	They are not calculated from the triggering hit's final damage.
+武器伤害基础、主属性、通用伤害、反应结果对应的属性伤害、元素反应伤害增幅、全局及增益暴击、发生时满足的目标条件与承伤状态。	Weapon damage base, main stat, Generic Damage, the resulting reaction's element, Elemental Reaction Damage, global and buff critical modifiers, and target conditions and damage-taken statuses applicable when it occurs.
+范围／投射物／技能专属增伤、打击／强技／绝技增伤、技能石伤害、辅助更多伤害与持续伤害增伤不直接提高反应伤害。	Area, Projectile and skill-specific bonuses, Strike/Power/Art bonuses, Skill Stone damage, Support More Damage and Damage over Time do not directly increase reaction damage.
+按全局及当前增益的暴击期望折入伤害；	Includes expected critical damage using global and current buff modifiers;
+不读取触发技能的专属暴击。	Does not use the triggering skill's specific critical modifiers.
+先消耗触发反应的状态或一层持续异常，再计算反应伤害，最后施加反应附带的新状态。	First consumes the prerequisite status or one damage-over-time ailment stack, then resolves reaction damage, and finally applies the reaction's new status.
+属性数值脉冲	Stat-Based Damage Pulse
+直接取指定的角色当前属性数值，乘本效果比例，作为这次伤害基础。	Uses the specified current character stat multiplied by this effect's coefficient as the damage base.
+指定基础属性、通用伤害、脉冲对应属性伤害、全局及增益提供的暴击率／暴击伤害。	The specified base stat, Generic Damage, the pulse's damage element, and global and buff-provided Critical Chance/Damage.
+武器底伤与主属性不直接再乘入；	Weapon base damage and the main stat are not directly multiplied in again;
+不读取目标条件增伤、范围等技能标签增伤、打击／强技／绝技增伤、技能石／辅助更多伤害、持续伤害增伤或元素反应增伤。	Does not use target-condition bonuses, skill tag bonuses such as Area, Strike/Power/Art bonuses, Skill Stone or Support More Damage, Damage over Time or Elemental Reaction Damage.
+按全局及当前增益的暴击期望折入；	Includes expected critical damage using global and current buff modifiers;
+不读取技能专属暴击或条件暴击。	Does not use skill-specific or conditional critical modifiers.
+仍受敌人易伤、实际物理／魔法防御、免疫和护卫减伤影响；	Still affected by enemy Vulnerable, actual Physical/Magical defense, immunity and Guardian damage reduction;
+标记、震颤等普通承伤叠层不在这条伤害路径中。	Ordinary damage-taken stacks such as Mark and Tremor are not part of this damage path.
+荆棘主动伤害	Active Thorns Damage
+读取当前荆棘面板值，乘本效果比例。	Uses the current displayed Thorns value multiplied by this effect's coefficient.
+荆棘面板已经包含物理、通用与荆棘增伤；	The displayed Thorns value already includes Physical, Generic and Thorns damage bonuses;
+不要再把同一项乘第二次。	Do not apply the same bonus a second time.
+荆棘数值、荆棘增伤、常驻物理与通用增伤；	Thorns value, Thorns Damage, and permanent Physical and Generic Damage bonuses;
+主属性提高的是基础荆棘部分，护甲／生命等按已有荆棘转换效果增加基础。	The main stat increases base Thorns. Armor, HP and other stats add to that base through applicable Thorns conversion effects.
+不再额外计算暴击、目标条件增伤、范围标签增伤、技能栏位增伤、技能石、辅助更多伤害、持续伤害或反应增伤。	Does not additionally apply critical modifiers, target-condition bonuses, Area tag bonuses, skill-slot bonuses, Skill Stones, Support More Damage, Damage over Time or Reaction Damage.
+自然反伤可暴击的特效不会让这次主动荆棘自动暴击。	Effects allowing natural Thorns retaliation to critically strike do not automatically allow this active Thorns damage to do so.
+本段不判定暴击，也不折入暴击期望。	This component neither rolls critical hits nor includes expected critical damage.
+最后仍结算敌人易伤、物理防御、免疫及护卫减伤；	Enemy Vulnerable, Physical defense, immunity and Guardian damage reduction still apply at the end;
+不读取普通承伤叠层。	Does not use ordinary damage-taken stacks.
+受击荆棘反伤	Thorns Retaliation on Hit
+受到敌人的直接攻击后，用当前荆棘值反击；	Retaliates with the current Thorns value after taking a direct enemy attack;
+不是按这次受到的伤害比例计算。	It is not a percentage of the damage taken from that attack.
+荆棘数值、常驻荆棘／物理／通用增伤，已有的主属性、护甲或生命转荆棘效果。	Thorns value, permanent Thorns/Physical/Generic bonuses, and existing main stat, Armor or HP conversions to Thorns.
+不读取武器底伤、技能标签／栏位增伤、技能石、条件增伤、持续伤害或元素反应增伤。	Does not use weapon base damage, skill tag or slot bonuses, Skill Stones, conditional damage bonuses, Damage over Time or Elemental Reaction Damage.
+获得明确允许荆棘暴击的效果后，才读取全局及增益暴击率／暴击伤害。	Uses global and buff Critical Chance/Damage only after gaining an effect that explicitly permits Thorns to critically strike.
+荆棘溅射沿用这次反伤数值。	Thorns splash uses this retaliation's damage value.
+按受伤数值反射	Reflection Based on Damage Taken
+读取本次受伤事件记录的伤害值，再乘反射比例；	Uses the damage value recorded by this damage-taken event, multiplied by the reflection percentage;
+受伤事件数值已由承伤流程决定。	The recorded event value has already been determined by the incoming-damage calculation.
+受伤事件的伤害值、本效果反射比例；	The damage-taken event value and this effect's reflection percentage;
+最终敌人易伤与对应防御仍参与结算。	Enemy Vulnerable and the relevant defenses still apply at the end.
+不会再乘武器伤害、主属性、通用／属性增伤、暴击、范围伤害、技能栏位、技能石或各类条件增伤。	Does not additionally multiply by weapon damage, main stat, Generic/elemental bonuses, critical modifiers, Area Damage, skill-slot bonuses, Skill Stones or conditional damage bonuses.
+反射仍受敌人免疫与护卫减伤影响；	Reflection is still affected by enemy immunity and Guardian damage reduction;
+反射属性决定使用敌人物理防御还是魔法防御。	The reflected damage element determines whether enemy Physical or Magical defense is used.
+剩余持续伤害引爆	Detonation of Remaining Damage over Time
+合计指定持续异常已保存的单层伤害 × 当前层数 × 剩余整跳数，再乘引爆比例；	Sums the specified ailments' stored damage per stack × current stacks × remaining whole ticks, then multiplies by the detonation percentage;
+每种异常至少按一跳估算。	Each ailment contributes at least one tick to the estimate.
+提高异常在施加时保存的伤害、当前层数、剩余时长及本效果引爆比例。	Improve the ailment damage stored on application, current stacks, remaining duration and this effect's detonation percentage.
+引爆时不再额外读取暴击、条件增伤、通用／属性增伤、持续伤害增伤、范围标签、技能栏位、技能石或辅助更多伤害。	Detonation does not additionally apply critical modifiers, conditional bonuses, Generic/elemental bonuses, Damage over Time, Area tags, skill-slot bonuses, Skill Stones or Support More Damage.
+引爆本身不再次暴击；	The detonation itself does not critically strike again;
+也不会把未来每跳的暴击与条件收益提前计入。	It does not include future ticks' critical or conditional bonuses in advance.
+最终仍经过敌人易伤、免疫、护卫减伤与对应防御；	Enemy Vulnerable, immunity, Guardian damage reduction and the relevant defenses still apply at the end;
+同时引爆多种异常时，合计值按最后遍历到的持续异常属性结算。	When several ailments are detonated together, the combined damage uses the element of the last damage-over-time ailment processed.
+削减目标当前生命	Reduction of Current Target HP
+按目标当前生命的一定比例直接扣除，首领与小首领使用单独比例，至少保留 1 点生命。	Directly removes a percentage of the target's current HP. Bosses and minibosses use separate percentages, and at least 1 HP remains.
+目标当时的当前生命、本效果对普通目标或首领的扣血比例。	The target's current HP at that moment, and this effect's HP-reduction percentage for ordinary targets or bosses.
+不经过武器、主属性、通用／属性增伤、暴击、目标条件、范围、技能石、持续伤害／反应增伤，也不经过敌人护甲、魔抗、易伤与护卫减伤。	Bypasses weapon damage, main stat, Generic/elemental bonuses, critical modifiers, target conditions, Area, Skill Stones, Damage over Time and Reaction Damage. Also bypasses enemy Armor, Magic Resistance, Vulnerable and Guardian damage reduction.
+免疫目标不扣血；	Immune targets lose no HP;
+这个效果不能独立造成最后一击。	This effect cannot deliver the killing blow by itself.
+条件处决	Conditional Execution
+目标满足血量阈值及目标类别要求时，直接令其生命归零。	Directly sets the target's HP to zero when the HP threshold and target category requirements are met.
+处决阈值、满足条件的目标种类与触发机会。	The execution threshold, eligible target categories and trigger opportunities.
+没有一段可被武器、属性、通用增伤、暴击、范围或技能石放大的普通伤害。	There is no ordinary damage instance for weapon damage, stats, Generic Damage, critical modifiers, Area or Skill Stones to amplify.
+首领与小首领不在此类普通处决目标范围内；	Bosses and minibosses are excluded from this kind of ordinary execution;
+具体触发仍看本效果说明。	See this effect's description for its specific trigger.
+生命保证药水冷却期间不被击杀，护甲与魔抗分别处理物理与元素承伤；	Build enough HP to survive while your potion is on cooldown. Armor and Magic Resistance address Physical and elemental damage taken, respectively;
+5／15／25／35／45／55／65 级检查药水升级。	Check potion upgrades at levels 5／15／25／35／45／55／65.
+通常消耗一层前置状态，反应保留效果另算	Normally consumes one stack of the prerequisite status; effects that preserve it are handled separately
+具体暴击或溅射条件见本效果说明。	See this effect's description for specific critical-hit or splash requirements.
+提高中毒的层数上限，只有实际叠到额外层数才产生对应收益。	Raises the maximum Poisoned stacks. The extra capacity benefits you only when those extra stacks are actually applied.
+含税最终价格以 Steam 窗口为准。	The final price, including tax, is shown in the Steam checkout window.
+查看三个难度的关卡、怪物生命与攻击。	Browse stages, monster HP and Attack across all three difficulties.
+范围、比例与是否移除见技能效果	See the skill effect for area, coefficient and whether the status is removed
+荆棘 × 100%，基础范围 4 米。	Thorns × 100%, base radius 4 meters.
+生命 × 50%，基础范围 4 米。	HP × 50%, base radius 4 meters.
+战斗中每 5 秒伤害提高 6%，最多 6 次。新遭遇开始时重置。	Every 5 seconds in combat, gain 6% more damage, up to 6 times. Resets at the start of a new encounter.
+终结技每消耗 1 点连击点，恢复约 1.2% 最大生命；5 点约 6%，受整数取整与治疗效果影响。普通攻击与非终结强技不触发这项回复。	Spending 1 Combo Point with a Finisher restores about 1.2% of Max HP; 5 points restore about 6%, subject to integer rounding and healing effectiveness. Basic attacks and non-Finisher Powers do not trigger this recovery.

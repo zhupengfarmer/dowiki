@@ -1,0 +1,10 @@
+$ErrorActionPreference='Stop'
+$root=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
+if(-not $root.StartsWith('E:\codex\',[StringComparison]::OrdinalIgnoreCase)){throw 'Unexpected workspace'}
+$env:TEMP=Join-Path $root 'work/tmp';$env:TMP=$env:TEMP;$env:TMPDIR=$env:TEMP
+$relative=@('work/build/defense-order-20261212/service','work/tests/defense-order-20261212/runtime/.godot','work/tests/defense-order-20261212/runtime/user','work/tests/defense-order-20261212/runtime/core','work/tests/defense-order-20261212/runtime/game','work/tests/defense-order-20261212/runtime/actual.json','work/tests/defense-order-20261212/browser-stats','work/cache/defense-order-20261212-browser')
+$processes=@(Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('msedge.exe','Godot_v4.6.2-stable_win64_console.exe') -and $_.CommandLine -like '*defense-order-20261212*' })
+if($processes.Count){throw 'Task runtime still running; keeping artifacts'}
+$record=@();foreach($rel in $relative){$target=Join-Path $root $rel;if(-not(Test-Path -LiteralPath $target)){continue};$resolved=(Resolve-Path -LiteralPath $target).Path;if(-not $resolved.StartsWith(($root+'\'),[StringComparison]::OrdinalIgnoreCase)){throw 'Unsafe target'};$items=@(Get-Item -LiteralPath $resolved -Force);if($items[0].PSIsContainer){$items+=@(Get-ChildItem -LiteralPath $resolved -Force -Recurse)};if(@($items | Where-Object {($_.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0}).Count){throw 'Link found; keeping target'};$files=@($items | Where-Object {-not $_.PSIsContainer});$bytes=($files | Measure-Object Length -Sum).Sum;Remove-Item -LiteralPath $resolved -Recurse -Force;$record+=@{path=$rel;files=$files.Count;bytes=$bytes}}
+@{removed=$record;preserved='Source, test scripts, previous-site backups, validation records, screenshots, dependencies, deployment packages'} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $root 'work/logs/defense-order-20261212/cleanup.json') -Encoding utf8
+$record | ConvertTo-Json -Depth 3

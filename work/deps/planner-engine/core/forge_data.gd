@@ -1,0 +1,365 @@
+class_name ForgeData
+extends RefCounted
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const PREFIX_MAX: = 4
+const SUFFIX_MAX: = 3
+const TIERS: = 5
+
+const TIER_BANDS: Array = [[1150, 1150], [1100, 1150], [1040, 1099], [970, 1039], [910, 969], [850, 909]]
+
+const TIER_MIN_IL: Array = [0, 500, 350, 200, 80, 0]
+
+
+
+const SHINY_MIN_LVL: = 40
+
+const SHINY_MIN_IL: = 520
+const SHINY_BP: = 300
+const SHINY_SUN: = 1
+
+const BASE_BANDS: Array = [[0, "Rough"], [80, "Sturdy"], [200, "Fine"], [350, "Superior"], [500, "Masterwork"], [650, "Exalted"], [800, "Starforged"], 
+	[900, "Bloodforged"], [1000, "Ashborn"], [1200, "Voidforged"], [1450, "Abyssal"], [1700, "Worldbreaker"]]
+
+const TIER_WEIGHTS: Array = [0, 6, 14, 30, 30, 20]
+
+const ASH_COST: = 2
+
+
+
+const ASH: = "ash"
+const ASH_SMALL_BASE: = 1
+const ASH_SMALL_DIV: = 150
+const ASH_FLAME_BASE: = 5
+const ASH_FLAME_DIV: = 60
+const ASH_T0: = 2000
+const QUENCH_MAX: = 5
+
+const HEAT_MAX: Array = [8, 10, 12, 14, 14, 16]
+
+
+
+const SMALL_TAZ: = "small_taz"
+const FLAME_TAZ: = "dawnflame"
+const SMALL_TAZ_COST: = 5
+const FLAME_TAZ_COST: = 1
+const SMALL_TAZ_MAX: = 9999999
+const T0_COST: = 30
+
+const SHINY_TAZ_MULT: = 2
+
+
+
+
+const BAND_TAZ: Array = [2, 3, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28]
+const BAND_ASH: Array = [1, 2, 3, 4, 5, 7, 9, 11, 13, 16, 19, 22]
+
+const SHINY_T0_MAX: = 4
+const T0_BP: = 3000
+const CRAFT_OPS: Array[String] = ["add_p", "add_s", "reroll", "t0"]
+
+const CURRENCIES: Array[String] = ["ash", "small_taz", "dawnflame"]
+
+const OLD_MATS: Array[String] = ["sunsteel", "c_raw", "c_fury", "c_ward", "c_gale", "c_prism", "c_crown", 
+	"e_unmake", "e_shift", "e_rise", "e_chaos", "e_bind", "e_hone", "e_focus", "e_cool"]
+const OLD_MAT_TAZ: = 5
+
+const COLORS: = {"ash": "b7aea4", "small_taz": "ffb35a", "dawnflame": "ff6a2a", "gold": "ffd04f", "cube_taz": "b48cff", "ult_cube": "ff3b30"}
+
+
+
+
+
+const POUCHES: = {
+
+	"small_500": {"mat": SMALL_TAZ, "n": 500, "rar": 2, "p10m": 0, "lvl": 20, "retired": true}, 
+	"small_1000": {"mat": SMALL_TAZ, "n": 1000, "rar": 3, "p10m": 0, "lvl": 20, "retired": true}, 
+	"small_5000": {"mat": SMALL_TAZ, "n": 5000, "rar": 4, "p10m": 15, "lvl": 30}, 
+	"flame_3": {"mat": FLAME_TAZ, "n": 3, "rar": 3, "p10m": 60, "lvl": 40}, 
+	"flame_6": {"mat": FLAME_TAZ, "n": 6, "rar": 3, "p10m": 25, "lvl": 40}, 
+	"flame_9": {"mat": FLAME_TAZ, "n": 9, "rar": 4, "p10m": 12, "lvl": 50}, 
+	"flame_15": {"mat": FLAME_TAZ, "n": 15, "rar": 5, "p10m": 5, "lvl": 60}, 
+
+	"gold_25k": {"mat": "gold", "n": 25000, "rar": 3, "p10m": 60, "lvl": 20}, 
+	"gold_100k": {"mat": "gold", "n": 100000, "rar": 4, "p10m": 30, "lvl": 30}, 
+	"gold_500k": {"mat": "gold", "n": 500000, "rar": 4, "p100m": 120, "lvl": 45}, 
+	"gold_1m": {"mat": "gold", "n": 1000000, "rar": 5, "p100m": 67, "lvl": 60}, 
+
+
+	"pet_5": {"mat": "pet_stone", "n": 5, "rar": 4, "boss_ppm": 3000, "lvl": 1}, 
+	"pet_10": {"mat": "pet_stone", "n": 10, "rar": 5, "boss_ppm": 1000, "lvl": 1}, 
+
+	"cube_2": {"mat": "cube_taz", "n": 2, "rar": 4, "cube": true, "lvl": 1}, 
+	"cube_5": {"mat": "cube_taz", "n": 5, "rar": 5, "cube": true, "lvl": 1}, 
+
+
+
+	"ult_cube_1": {"mat": "ult_cube", "n": 1, "rar": 5, "cube": true, "ult": true, "lvl": 1, "retired": true}, 
+	"ult_cube_3": {"mat": "ult_cube", "n": 3, "rar": 5, "cube": true, "ult": true, "lvl": 1}, 
+
+
+	"ult_gold": {"mat": "gold", "n": 100000000, "rar": 5, "ult": true, "ultdrop": true, "lvl": 1}, 
+	"ult_flame": {"mat": FLAME_TAZ, "n": 500, "rar": 5, "ult": true, "ultdrop": true, "lvl": 1}, 
+}
+const POUCH_ORDER: Array[String] = ["small_500", "small_1000", "small_5000", "flame_3", "flame_6", "flame_9", "flame_15", "gold_25k", "gold_100k", "gold_500k", "gold_1m", "pet_5", "pet_10", "cube_2", "cube_5", "ult_cube_1", "ult_cube_3", "ult_gold", "ult_flame"]
+const PET_POUCH_MIN_BP: = 2000
+
+const DROP_DIV: = 2
+
+
+const POUCH_F_MIN: = 480
+const POUCH_F_MAX: = 2400
+
+
+
+
+static func pet_pouch_scale(zone: int, depth: int, diff: int) -> int:
+	var per_diff: int = Defs.ZONE_COUNT * Defs.DEPTHS_PER_ZONE
+	var top: int = per_diff * Defs.DIFFICULTIES.size() - 1
+	var at: int = clampi(diff, 0, Defs.DIFFICULTIES.size() - 1) * per_diff + clampi((zone - 1) * Defs.DEPTHS_PER_ZONE + depth - 1, 0, per_diff - 1)
+	return PET_POUCH_MIN_BP + (10000 - PET_POUCH_MIN_BP) * at / maxi(1, top)
+
+
+
+static func roll_pet_pouch(roll: int, scale_bp: int) -> String:
+	var at: = 0
+	for pid: String in POUCH_ORDER:
+		var d: Dictionary = POUCHES[pid]
+		if not d.has("boss_ppm"):
+			continue
+		at += int(d["boss_ppm"]) * scale_bp / 100 / DROP_DIV
+		if roll <= at:
+			return pid
+	return ""
+
+
+
+static func p100m(pid: String) -> int:
+	var d: Dictionary = POUCHES[pid]
+	return int(d["p100m"]) if d.has("p100m") else int(d.get("p10m", 0)) * 10
+
+
+
+static func pouch_factor(zone: int, depth: int, diff: int) -> int:
+	var per_diff: int = Defs.ZONE_COUNT * Defs.DEPTHS_PER_ZONE
+	var top: int = per_diff * Defs.DIFFICULTIES.size() - 1
+	var at: int = clampi(diff, 0, Defs.DIFFICULTIES.size() - 1) * per_diff + clampi((zone - 1) * Defs.DEPTHS_PER_ZONE + depth - 1, 0, per_diff - 1)
+	return POUCH_F_MIN + (POUCH_F_MAX - POUCH_F_MIN) * at / maxi(1, top)
+
+
+
+static func roll_pouch(roll: int, lvl: int, mult: int, f_pct: int = 100) -> String:
+	var at: = 0
+	for pid: String in POUCH_ORDER:
+		var d: Dictionary = POUCHES[pid]
+		if lvl < int(d["lvl"]) or d.has("boss_ppm") or d.has("cube") or d.has("ultdrop"):
+			continue
+		at += p100m(pid) * mult * f_pct / 100 / DROP_DIV
+		if roll <= at:
+			return pid
+	return ""
+
+const SALVAGE: Array = [
+	[["ash", 1, 5]], 
+	[["ash", 1, 8]], 
+	[["ash", 2, 12], ["small_taz", 0, 0]], 
+	[["ash", 4, 20], ["small_taz", 5, 10]], 
+	[["ash", 6, 30], ["small_taz", 10, 15]], 
+	[["ash", 10, 40], ["small_taz", 15, 25]], 
+]
+
+
+
+const SALVAGE_TAZ_Q: = 8
+
+const SALVAGE_UP_TAZ: = 2
+
+
+
+const SALVAGE_SIGIL_FLAME: = 0
+
+
+static func is_currency(id: String) -> bool:
+	return id in CURRENCIES
+
+
+static func heat_max(item: Dictionary) -> int:
+	return int(HEAT_MAX[clampi(int(item.get("rar", 0)), 0, HEAT_MAX.size() - 1)])
+
+
+static func heat(item: Dictionary) -> int:
+	return int(item.get("ht", 0))
+
+
+static func quenches(item: Dictionary) -> int:
+	return int(item.get("qn", 0))
+
+
+
+static func quench_cost(item: Dictionary) -> int:
+	return 1 + quenches(item) * 2 + maxi(0, int(item.get("rar", 0)) - 2)
+
+
+
+static func best_tier(item_level: int, shiny: bool = false) -> int:
+	if shiny:
+		return 1
+	for t in range(2, TIERS + 1):
+		if item_level >= int(TIER_MIN_IL[t]):
+			return t
+	return TIERS
+
+
+static func is_shiny(item: Dictionary) -> bool:
+	return bool(item.get("sh", false))
+
+
+
+static func base_band(item_level: int) -> String:
+	return str(BASE_BANDS[base_band_idx(item_level)][1])
+
+
+
+static func base_band_idx(item_level: int) -> int:
+	var out: = 0
+	for i: int in BASE_BANDS.size():
+		if item_level >= int(BASE_BANDS[i][0]):
+			out = i
+	return out
+
+
+
+static func roll_tier(rng: DRng, item_level: int, floor_t: int = TIERS, shiny: bool = false) -> int:
+	var best: int = best_tier(item_level, shiny)
+	var ts: Array = []
+	var ws: Array = []
+	for t in range(best, mini(TIERS, floor_t) + 1):
+		ts.append(t)
+		ws.append(int(TIER_WEIGHTS[t]))
+	if ts.is_empty():
+		return best
+	return int(ts[rng.weighted(ws)])
+
+
+
+static func roll_spread(rng: DRng, t: int) -> int:
+	var b: Array = TIER_BANDS[clampi(t, 0, TIERS)]
+	return rng.range_i(int(b[0]), int(b[1]))
+
+
+
+static func tier_of_spread(spread: int) -> int:
+	for t in range(1, TIERS + 1):
+		if spread >= int(TIER_BANDS[t][0]):
+			return t
+	return TIERS
+
+
+
+static func tier(item: Dictionary, key: String) -> int:
+	if key in item.get("ga", []):
+		return 0
+	var t: int = int(item.get("tr", {}).get(key, -1))
+	if t < 0 and int(item.get("rar", 0)) >= Defs.Rarity.LEGENDARY and item.get("stats", {}).has(key) and key != "potions"\
+	and Defs.ITEM_POOLS.has(str(item.get("slot", "")).trim_suffix("2")) and key in item.get("affixes", []):
+		return inferred_tier(item, key)
+	return t
+
+
+
+static func inferred_tier(item: Dictionary, key: String) -> int:
+	var pk: String = Items.pool_key(key)
+	if not Defs.ITEM_STATS.has(pk):
+		return TIERS
+	var v: int = int(item["stats"][key])
+	for t in range(1, TIERS + 1):
+		if v >= Items.value_at(pk, int(item["ilvl"]), int(item["rar"]), int(TIER_BANDS[t][0]), int(item.get("q", 0)), int(item.get("ix", 0))):
+			return t
+	return TIERS
+
+
+
+
+
+static func tier_range(item: Dictionary, key: String) -> Array:
+	var t: int = tier(item, key)
+	if t < 1 or t > TIERS or not item.get("stats", {}).has(key) or key == "potions":
+		return []
+	var pk: String = Items.pool_key(key)
+	if not Defs.ITEM_STATS.has(pk) or not item.has("ilvl"):
+		return []
+	var args: Array = [int(item["ilvl"]), clampi(int(item.get("rar", 0)), 0, Defs.Rarity.DIVINE), int(item.get("q", 0)), int(item.get("ix", 0))]
+	var lo: int = Items.value_at(pk, args[0], args[1], int(TIER_BANDS[t][0]), args[2], args[3])
+	var hi: int = Items.value_at(pk, args[0], args[1], int(TIER_BANDS[t][1]), args[2], args[3])
+	var raw: int = int(item["stats"][key])
+	var shown: int = Items.stat_of(item, key)
+	if raw > 0 and shown != raw:
+		lo = lo * shown / raw
+		hi = hi * shown / raw
+	if key.ends_with("_bp"):
+		lo = Items.bp_whole(lo)
+		hi = Items.bp_whole(hi)
+	return [mini(lo, hi), maxi(lo, hi)]
+
+
+
+static func craft_best(item: Dictionary) -> int:
+	if is_shiny(item) or int(item.get("rar", 0)) >= Defs.Rarity.LEGENDARY:
+		return 1
+	return best_tier(int(item["ilvl"]) * (Defs.ITEM_LEVELS_PER_LEVEL + int(item.get("q", 0))) + int(item.get("ix", 0)))
+
+
+
+static func craft_cost(item: Dictionary, op: String = "") -> Dictionary:
+	var il: int = Items.item_level(item)
+	if op == "t0":
+		return {FLAME_TAZ: T0_COST, ASH: ASH_T0}
+
+
+	var b: int = clampi(base_band_idx(il), 0, BAND_TAZ.size() - 1)
+	var m: int = SHINY_TAZ_MULT if is_shiny(item) else 1
+	return {SMALL_TAZ: int(BAND_TAZ[b]) * m, ASH: int(BAND_ASH[b]) * m}
+
+
+
+static func missing_error(cost: Dictionary, have: Callable) -> String:
+	for m: String in cost:
+		if int(have.call(m)) < int(cost[m]):
+			return "no_ash" if m == ASH else "no_taz"
+	return ""
+
+
+static func roll_tier_best(rng: DRng, best: int) -> int:
+	var ts: Array = []
+	var ws: Array = []
+	for t in range(clampi(best, 1, TIERS), TIERS + 1):
+		ts.append(t)
+		ws.append(int(TIER_WEIGHTS[t]))
+	return int(ts[rng.weighted(ws)])
+
+
+
+static func craft_odds(best: int) -> Array:
+	var out: Array = []
+	var sum: = 0
+	for t in range(clampi(best, 1, TIERS), TIERS + 1):
+		sum += int(TIER_WEIGHTS[t])
+	for t in range(clampi(best, 1, TIERS), TIERS + 1):
+		out.append([t, 100.0 * int(TIER_WEIGHTS[t]) / maxf(1.0, sum)])
+	return out

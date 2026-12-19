@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "zipEntries": 4622,
+  "siteVersion": "1.4.0",
+  "files": [
+    {
+      "sha256": "aea4d7d07cf77dac0ae4f562078f7bfe0e95ff7ccf756ed82382213725f5536c",
+      "file": "攻略站-v1.4.0-game0.53.142-刺客攻略预览.png",
+      "bytes": 812283
+    },
+    {
+      "sha256": "ad2d6d65847e28d75844a1ae0d11eb88a61b39f6cefcd059e2b447748b9ee8ef",
+      "file": "攻略站-v1.4.0-game0.53.142-刺客技能配装预览.png",
+      "bytes": 704783
+    },
+    {
+      "sha256": "2321b4693fe49c5ed94a55608d42531f776092d3135b73e4cd2815ecd225c3d4",
+      "file": "攻略站-v1.4.0-game0.53.142-发布包.zip",
+      "bytes": 39603989
+    },
+    {
+      "sha256": "48c886b6f0e4f016ba27c37e15f9793a25bf7a3802fec520a85db381c3da9753",
+      "file": "攻略站-v1.4.0-game0.53.142-更新记录预览.png",
+      "bytes": 817954
+    },
+    {
+      "sha256": "f2d5248a35f43ce9c41480c56f03d47da9fef44819c46de1d7f79bdd35a53767",
+      "file": "攻略站-v1.4.0-game0.53.142-使用与部署.md",
+      "bytes": 1453
+    }
+  ],
+  "gameVersion": "0.53.142",
+  "guide": "guide/assassin/"
+}
