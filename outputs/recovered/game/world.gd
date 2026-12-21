@@ -245,7 +245,7 @@ func travel(by_map: bool) -> void :
 
 func _ensure_zone() -> void :
 
-	var id: String = "uber" if sim.is_uber() else str(Defs.ZONES[int(sim.st["zone"]) - 1]["id"])
+	var id: String = ("shift" if str(sim.uber_def().get("kind", "")) == "shift" else "uber") if sim.is_uber() else str(Defs.ZONES[int(sim.st["zone"]) - 1]["id"])
 
 	var sig: = "%d/%d/%d" % [int(sim.st["zone"]), int(sim.st["depth"]), sim.difficulty()]
 	if sig != _stage_sig:
@@ -263,7 +263,7 @@ func _ensure_zone() -> void :
 			_tp_layer.visible = true
 			Sfx.play("teleport", 0.0)
 		_tp_to = id
-		_tp_uber = id == "uber"
+		_tp_uber = id in ["uber", "shift"]
 		if not _tp_uber:
 			_roar_t = -1.0
 		return
@@ -320,7 +320,10 @@ func _build_zone(id: String) -> void :
 			sp.region_enabled = true
 			sp.region_rect = Rect2(0, 0, size.x / sc + 2, t.get_height())
 			sp.position = Vector2(0, y)
-			_layers.append({"sp": sp, "par": float(ld["par"]), "sc": sc})
+			var tl: = {"sp": sp, "par": float(ld["par"]), "sc": sc}
+			if ld.has("lights"):
+				tl.merge({"lights": ld["lights"], "tw": float(t.get_width()), "y0": y, "flame": bool(ld.get("flame", false))})
+			_layers.append(tl)
 		_bg.add_child(sp)
 	var under: = ColorRect.new()
 	under.color = th["under"]
@@ -499,6 +502,7 @@ func _enemy_places() -> Dictionary:
 
 const DIFF_TINT: Array[Color] = [Color(1, 1, 1), Color(0.86, 0.8, 1.22), Color(1.28, 0.78, 0.7)]
 const ENDLESS_TINT: = Color(1.12, 0.6, 0.82)
+const UBER_TINT: = Color(0.9, 0.62, 1.2)
 const BOSS_COL: = Color("e0509a")
 const MINI_COL: = Color("ff9a3d")
 
@@ -544,12 +548,13 @@ func _make_actor(i: int, fade: bool) -> Actor:
 	a.sprite.self_modulate = Art.mob_tint(str(e["t"])) * (Color(1.25, 1.05, 0.7) if e["elite"] else Color.WHITE) * DIFF_TINT[sim.difficulty()]
 	if sim.is_endless():
 
-		a.sprite.self_modulate = Art.mob_tint(str(e["t"])) * (Color(1.25, 1.05, 0.7) if e["elite"] else Color.WHITE) * ENDLESS_TINT
-		a.set_endless(UITheme.ENDLESS)
+		var uen: bool = EndlessData.is_uber(int(sim.st.get("endless", 0)))
+		a.sprite.self_modulate = Art.mob_tint(str(e["t"])) * (Color(1.25, 1.05, 0.7) if e["elite"] else Color.WHITE) * (UBER_TINT if uen else ENDLESS_TINT)
+		a.set_endless(UITheme.endless_col(int(sim.st.get("endless", 0))))
 		if int(sim.st.get("endless", 0)) >= EndlessData.CURSE_FROM:
 
-			a.sprite.self_modulate = a.sprite.self_modulate * Color(1.3, 0.62, 0.55)
-			a.set_ult_glow()
+			a.sprite.self_modulate = a.sprite.self_modulate * (Color(1.0, 0.7, 1.3) if uen else Color(1.3, 0.62, 0.55))
+			a.set_ult_glow(uen)
 	if e.get("cor", false):
 
 		a.sprite.self_modulate = Art.mob_tint(str(e["t"])) * CORRUPT_MOB * (Color(0.92, 0.8, 0.95) if e.get("cb", false) else Color.WHITE)
@@ -569,7 +574,12 @@ func _make_actor(i: int, fade: bool) -> Actor:
 		elif str(e["tr"]) == "enraged":
 			a.set_trait_state(int(e["hp"]) * 100 < int(e["mhp"]) * int(Defs.TRAITS["enraged"]["rage_at"]), true)
 	elif e["boss"]:
-		pass
+		if e.get("sshd", false):
+
+			a.sprite.self_modulate = Color(0.36, 0.26, 0.58)
+			a.set_endless(Color("a870ff"))
+		elif e.has("ub") and Defs.MOBS[str(e["t"])].has("nobest"):
+			_ss_attach_aura(a, str(e["t"]))
 	elif e.get("cb", false) and not e.get("mini", false):
 		a.add_hp_bar(clampf(a.half_width * 1.8, 54.0, 96.0), CORRUPT_COL)
 	elif e.get("mini", false) or e["elite"]:
@@ -714,6 +724,10 @@ var _rec_dir: = OS.get_environment("PEU_REC") if OS.is_debug_build() else ""
 
 
 func _process(delta: float) -> void :
+	if _ss_aegis != null and is_instance_valid(_ss_aegis) and sim != null:
+		var en0: Array = sim.st["enemies"]
+		if not en0.is_empty() and int(en0[0].get("sshm", 0)) > 0:
+			_ss_aegis.frac = float(int(en0[0].get("ssh", 0))) / float(int(en0[0]["sshm"]))
 	if _rec_dir != "":
 
 		_rec_n += 1
@@ -789,14 +803,15 @@ const ZONE_LIFE: = {
 	"void": {"mist": Color(0.72, 0.56, 1.0, 0.16), "fly": "", "stars": true}, 
 
 	"uber": {"mist": Color(0.95, 0.22, 0.42, 0.13), "fly": "", "bolt": true, "bolt_col": Color(1.0, 0.36, 0.52), "maw": true}, 
+	"shift": {"mist": Color(0.55, 0.3, 0.95, 0.12), "fly": "", "bolt": true, "bolt_col": Color(0.72, 0.5, 1.0), "shift": true}, 
 }
 
 
 
 const ZONE_RIM: = {"cemetery": 0.34, "town": 0.26, "grotto": 0.32, "caves": 0.34, "ashfields": 0.36, "stormspire": 0.3, 
-	"sanctum": 0.34, "frostreach": 0.36, "keep": 0.26, "void": 0.38, "uber": 0.4}
+	"sanctum": 0.34, "frostreach": 0.36, "keep": 0.26, "void": 0.38, "uber": 0.4, "shift": 0.42}
 
-const ZONE_WAVER: = {"ashfields": 0.6, "uber": 0.5}
+const ZONE_WAVER: = {"ashfields": 0.6, "uber": 0.5, "shift": 0.35}
 
 
 
@@ -961,6 +976,8 @@ func _draw_ambience() -> void :
 			_amb.draw_polyline(pts, Color(bc.lightened(0.45), 0.75 * (1.0 - _bolt_t / 0.22)), 1.5, true)
 	if life.get("maw", false):
 		_draw_maw(t)
+	if life.get("shift", false):
+		_draw_shift(t)
 
 
 
@@ -1003,6 +1020,7 @@ const FORE: = {
 	"grotto": {"kinds": ["spike", "grass", "crystal", "stone", "spike", "grass"], "col": Color(0.01, 0.035, 0.05)}, 
 	"caves": {"kinds": ["shroom", "grass", "shroom", "stone", "grass", "grass"], "col": Color(0.035, 0.015, 0.06)}, 
 	"uber": {"kinds": ["spike", "spike", "stone", "crystal", "spike", "stone"], "col": Color(0.03, 0.0, 0.02)}, 
+	"shift": {"kinds": ["crystal", "stone", "crystal", "spike", "stone", "crystal"], "col": Color(0.02, 0.005, 0.04)}, 
 }
 const FORE_SPAN: = 2400.0
 const FORE_PAR: = 1.35
@@ -1013,7 +1031,7 @@ static func _h(k: int, salt: int) -> float:
 
 
 func _draw_fore() -> void :
-	if not UiFx.on or _zone_id == "":
+	if not UiFx.on or not Art.ZONE_ART.has(_zone_id):
 		return
 	var theme: String = str(Art.ZONE_ART[_zone_id]["theme"])
 	var look: Dictionary = FORE.get(theme, FORE["cemetery"])
@@ -1205,7 +1223,7 @@ func apply_events(events: Array) -> void :
 				_rebuild_enemies(true)
 				var champ: = false
 				for e: Dictionary in sim.st["enemies"]:
-					if e["boss"] or e.get("mini", false):
+					if (e["boss"] or e.get("mini", false)) and not e.get("dorm", false) and not (e.has("ub") and Defs.MOBS[str(e["t"])].has("nobest")):
 						_boss_intro(str(e["t"]), bool(e["boss"]), bool(e.get("cb", false)), L.enemy(e))
 					elif e.get("cb", false):
 
@@ -1297,6 +1315,8 @@ func apply_events(events: Array) -> void :
 				_aura_switch_fx(str(ev["k"]))
 			"eatk":
 				_enemy_attack(ev)
+				if str(ev.get("a", "")).begins_with("Ss"):
+					_ss_hit(str(ev["a"]))
 			"ecast":
 				_enemy_cast(int(ev["i"]), str(ev["id"]))
 			"hfx":
@@ -1318,6 +1338,8 @@ func apply_events(events: Array) -> void :
 					float_text("+" + L.short(int(ev["n"])), ha.position + Vector2(0, - minf(ha.height, 96.0) - 6), UITheme.GREEN, 14, 24.0, 1.0, true)
 			"uber":
 				_uber_event(ev)
+			"ss":
+				_ss_event(ev)
 			"erevive":
 
 				var ri: int = ev["i"]
@@ -3956,6 +3978,8 @@ func _enemy_cast(i: int, id: String) -> void :
 				Fx.sparks(_fx, a.position + Vector2(0, -6), Color(0.9, 0.85, 0.75), 30.0, 8, 0.3)
 	if ead.has("self"):
 		Fx.rise(_fx, a.position, STATUS_COLORS.get(str(ead["self"]), col), maxf(24.0, a.half_width * 1.4), minf(a.height, 96.0), 0.7)
+	if id.begins_with("Ss"):
+		_ss_cast(a, id)
 
 
 func _loot(i: int, item: Dictionary, sold: bool) -> void :
@@ -4543,7 +4567,7 @@ func _draw_teleport() -> void :
 			if _tp_uber and sim.is_uber():
 
 				title = L.t("uber_" + str(sim.st["uber"])).to_upper()
-				sub = L.t("uber_arena")
+				sub = L.t("uber_arena_" + str(sim.st["uber"])) if L.has("uber_arena_" + str(sim.st["uber"])) else L.t("uber_arena")
 			var f: Font = UITheme.font_title
 			var fs: = 30
 			var ts: = f.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
@@ -4674,6 +4698,102 @@ func _draw_maw(t: float) -> void :
 
 
 
+
+var _ssf_t: = -1.0
+var _ssf_col: = Color("b060ff")
+
+
+func shift_flare(col: Color) -> void :
+	_ssf_t = 0.0
+	_ssf_col = col
+
+
+func _draw_shift(t: float) -> void :
+	var flare: float = 0.0
+	if _ssf_t >= 0.0:
+		_ssf_t += get_process_delta_time()
+		flare = clampf(_ssf_t / 0.15, 0.0, 1.0) * clampf((1.8 - _ssf_t) / 1.2, 0.0, 1.0)
+		if _ssf_t > 1.8:
+			_ssf_t = -1.0
+	var mc: = maw_center()
+	var breath: float = 0.5 + 0.5 * sin(t * 0.9)
+	if mc != Vector2.INF:
+		UiFx.glow_at(_amb, mc, 150.0 + 12.0 * breath + 60.0 * flare, Color(_ssf_col.r, _ssf_col.g, _ssf_col.b, 0.07 + 0.03 * breath + 0.22 * flare))
+		for l: Dictionary in _layers:
+			if l.has("frames"):
+				(l["sp"] as Sprite2D).modulate = Color(1.0 + 0.6 * flare, 1.0 + 0.35 * flare, 1.0 + 0.6 * flare)
+
+		for k in 6:
+			var a: float = t * 0.12 + k * TAU / 6.0
+			var ln: float = 210.0 + 40.0 * sin(t * 0.7 + k)
+			var w: float = 0.07
+			var ra: float = (0.035 + 0.02 * sin(t * 0.9 + k * 1.7) + 0.12 * flare)
+			var c1: = Color(0.78, 0.6, 1.0, ra)
+			var c0: = Color(0.78, 0.6, 1.0, 0.0)
+			var p1: = mc + Vector2(cos(a - w), sin(a - w) * 0.55) * ln
+			var p2: = mc + Vector2(cos(a + w), sin(a + w) * 0.55) * ln
+			UITheme.polyc(_amb, PackedVector2Array([mc, p1, p2]), PackedColorArray([c1, c0, c0]))
+
+	for l: Dictionary in _layers:
+		if not l.has("lights"):
+			continue
+		var sc: float = float(l["sc"])
+		var tw: float = float(l["tw"]) * sc
+		var off: float = fposmod(scroll * float(l["par"]), tw)
+		for i in (l["lights"] as Array).size():
+			var lp: Array = l["lights"][i]
+			var fl: float = 0.75 + 0.15 * sin(t * 9.0 + i * 2.1) + 0.1 * sin(t * 23.0 + i * 5.3)
+			var bx: float = float(lp[0]) * sc - off
+			while bx < size.x + tw:
+				if bx > -40.0:
+					var p: = Vector2(bx, float(l["y0"]) + float(lp[1]) * sc)
+					if l["flame"]:
+						UiFx.glow_at(_amb, p, 46.0 * fl, Color(0.7, 0.4, 1.0, 0.22 * fl))
+						for k in 5:
+							var ph: float = fposmod(t * 1.6 + k * 0.21 + i * 0.37, 1.0)
+							var fx: = p + Vector2(sin(t * 6.0 + k * 1.9) * 3.0 * (1.0 - ph), 4.0 - ph * 20.0)
+							var fs: float = 4.0 * (1.0 - ph) + 1.0
+							_amb.draw_rect(Rect2(fx.round() - Vector2(fs, fs) * 0.5, Vector2(fs, fs)), Color(0.85, 0.62, 1.0, 0.85 * (1.0 - ph)).lerp(Color(1, 0.95, 1, 1.0 - ph), 0.4 * (1.0 - ph)))
+					else:
+						UiFx.glow_at(_amb, p, 26.0 * fl, Color(0.75, 0.5, 1.0, 0.25 * fl))
+						_amb.draw_rect(Rect2(p.round() - Vector2(1, 1), Vector2(2, 2)), Color(1.0, 0.9, 1.0, 0.9 * fl))
+				bx += tw
+
+	for k in 16:
+		var life: float = 11.0 + 3.0 * (k % 4)
+		var ph: float = fposmod(t + k * 2.31, life) / life
+		var x: float = fposmod(k * 173.3 - scroll * (0.08 + 0.03 * (k % 3)), size.x + 80.0) - 40.0 + sin(t * 0.4 + k) * 14.0
+		var y: float = GROUND_Y - 10.0 - ph * (GROUND_Y - 30.0)
+		var fade: float = clampf(ph / 0.15, 0.0, 1.0) * clampf((1.0 - ph) / 0.2, 0.0, 1.0)
+		var rot: float = t * (0.8 + 0.3 * (k % 3)) + k
+		var s: float = 3.0 + float(k % 3)
+		var sx: float = cos(rot)
+		var pts: = PackedVector2Array([Vector2(x, y - s * 1.3), Vector2(x + s * 0.8 * sx, y), Vector2(x, y + s), Vector2(x - s * 0.6 * sx, y + 0.3 * s)])
+		UITheme.poly(_amb, pts, Color(0.06, 0.03, 0.12, 0.85 * fade))
+		var glint: float = pow(maxf(0.0, sx), 6.0)
+		_amb.draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[3], pts[0]]), Color(0.72, 0.52, 1.0, (0.5 + 0.5 * glint) * fade), 1.0)
+		if glint > 0.6:
+			UiFx.glow_at(_amb, Vector2(x, y), 12.0, Color(0.95, 0.85, 1.0, 0.5 * glint * fade))
+
+	for k in 18:
+		var life2: float = 4.0 + 1.5 * (k % 3)
+		var ph2: float = fposmod(t + k * 0.83, life2) / life2
+		var x2: float = fposmod(k * 97.7 - scroll * 0.9, size.x)
+		var p2: = Vector2(x2 + sin(t * 1.3 + k) * 6.0 * ph2, GROUND_Y + 4.0 - ph2 * 70.0)
+		var a2: float = clampf(ph2 / 0.1, 0.0, 1.0) * (1.0 - ph2)
+		var sz: float = 3.0 if k % 3 == 0 else 2.0
+		_amb.draw_rect(Rect2(p2.round(), Vector2(sz, sz)), Color(0.05, 0.02, 0.09, 0.85 * a2))
+		_amb.draw_rect(Rect2(p2.round(), Vector2(sz, 1.0)), Color(0.66, 0.42, 1.0, 0.7 * a2))
+
+	var gy: = GROUND_Y + 2.0
+	var c1g: = Color(0.6, 0.35, 1.0, 0.09 + 0.04 * breath + 0.12 * flare)
+	var c0g: = Color(0.6, 0.35, 1.0, 0.0)
+	UITheme.polyc(_amb, PackedVector2Array([Vector2(0, gy - 26.0), Vector2(size.x, gy - 26.0), Vector2(size.x, gy), Vector2(0, gy)]), PackedColorArray([c0g, c0g, c1g, c1g]))
+	var sw: float = fposmod(t * 90.0, size.x + 400.0) - 200.0
+	UITheme.polyc(_amb, PackedVector2Array([Vector2(sw - 120.0, gy), Vector2(sw, gy - 3.0), Vector2(sw + 120.0, gy), Vector2(sw, gy + 3.0)]), 
+		PackedColorArray([Color(0.9, 0.8, 1.0, 0.0), Color(0.9, 0.8, 1.0, 0.22), Color(0.9, 0.8, 1.0, 0.0), Color(0.9, 0.8, 1.0, 0.22)]))
+
+
 const UBER_COL: = Color("6fc8ff")
 func _uber_event(ev: Dictionary) -> void :
 	var boss: Variant = _enemy(0)
@@ -4702,3 +4822,166 @@ func _uber_event(ev: Dictionary) -> void :
 			Sfx.play("boss", 0.0)
 			flash(Color(0.85, 0.05, 0.1), 0.25)
 			float_text(L.t("uber_enrage") if str(ev["k"]) == "enrage" else L.t("uber_rage", [int(ev.get("n", 1)) * 25]), Vector2(size.x * 0.5, 124), Color("ff4a4a"), 20, 8.0, 1.8, true)
+
+
+
+
+const SS_COL: = Color("a870ff")
+const SS_TEXT_Y: = 150.0
+const SS_FORM_COL: = {"ss_knight": Color("b070ff"), "ss_mage": Color("5ac8ff"), "ss_assassin": Color("ff46be")}
+var _ss_aegis: ShiftFx = null
+var _ss_aura: ShiftFx = null
+
+
+func _ss_attach_aura(a: Actor, form: String) -> void :
+	if _ss_aura != null and is_instance_valid(_ss_aura):
+		_ss_aura.queue_free()
+	_ss_aura = ShiftFx.make(_under, "aura", a.position, SS_FORM_COL.get(form, SS_COL), maxf(40.0, a.half_width * 1.5), minf(a.height, 140.0))
+	_ss_aura.follow = a
+
+
+
+func _ss_morph(form: String, title: String) -> void :
+	var old: Variant = _enemy(0)
+	var at: = Vector2(old.position.x if old != null else size.x * 0.7, GROUND_Y)
+	var fcol: Color = SS_FORM_COL.get(form, SS_COL)
+	if old != null and is_instance_valid(old):
+		var otw: Tween = old.create_tween()
+		otw.tween_property(old, "modulate:a", 0.0, 0.35)
+		otw.tween_callback(old.queue_free)
+	shift_flare(fcol)
+	var fx: = ShiftFx.make(_fx, "form", at, fcol, 60.0, 140.0, ShiftFx.FORM_T)
+	fx.z_index = 6
+	Sfx.play("ab_magic", 0.0)
+	Fx.smoke(_under, at + Vector2(0, -6), Color(0.08, 0.02, 0.14), 14, 60.0, 50.0, 1.0, 1.4)
+	get_tree().create_timer(ShiftFx.FORM_T * 0.74).timeout.connect( func() -> void :
+		if not is_inside_tree() or sim.st["enemies"].is_empty():
+			return
+		Sfx.play("boss", 0.0)
+		shake(5.0)
+		flash(fcol, 0.35)
+		Fx.ring(_fx, at + Vector2(0, -2), fcol, 150.0, 0.5, 0.3)
+		Fx.rays(_fx, at + Vector2(0, -70), Color("f2e6ff"), 120.0, 14, 0.45)
+		if int(sim.st["enemies"][0]["hp"]) > 0 and not sim.st["enemies"][0].get("dorm", false):
+			var na: Actor = _make_actor(0, true)
+			enemies[0] = na
+			na.position.x = at.x
+			na.target_x = at.x
+		if title != "":
+			float_text(title, Vector2(size.x * 0.5, SS_TEXT_Y), fcol.lightened(0.3), 24, 10.0, 2.4, true)
+		float_text(L.mob(form).to_upper(), Vector2(size.x * 0.5, SS_TEXT_Y + (28.0 if title != "" else 0.0)), fcol, 20, 8.0, 2.2, true))
+
+
+func _ss_event(ev: Dictionary) -> void :
+	var boss: Variant = _enemy(0)
+	var bp: Vector2 = _mid(boss) if boss != null else Vector2(size.x * 0.7, GROUND_Y - 60.0)
+	match str(ev["k"]):
+		"intro":
+			var form: String = str(sim.st["enemies"][0]["t"]) if not sim.st["enemies"].is_empty() else "ss_knight"
+			if boss != null:
+				boss.visible = false
+			_ss_morph(form, "")
+		"form":
+			_ss_morph(str(ev.get("m", "")), "")
+		"leave":
+			if boss != null and is_instance_valid(boss):
+				Fx.vortex(_fx, boss.position, SS_COL, 50.0, minf(boss.height, 140.0), 0.9, 1.0)
+				Fx.smoke(_under, boss.position + Vector2(0, -8), Color(0.08, 0.02, 0.14), 16, 50.0, 70.0, 1.0, 1.4)
+				var ltw: Tween = boss.create_tween()
+				ltw.tween_property(boss, "modulate:a", 0.0, 0.6)
+				ltw.tween_callback(boss.queue_free)
+			if _ss_aura != null and is_instance_valid(_ss_aura):
+				_ss_aura.queue_free()
+			Sfx.play("teleport", 0.0)
+			flash(Color(0.2, 0.05, 0.35), 0.3)
+			float_text(L.t("ss_leave"), Vector2(size.x * 0.5, SS_TEXT_Y), SS_COL.lightened(0.2), 20, 8.0, 2.4, true)
+		"champ":
+			Sfx.play("boss", 0.0)
+			shake(2.5)
+			for i: Variant in ev.get("ids", []):
+				var ai: int = int(i)
+				if ai < enemies.size() and ai < sim.st["enemies"].size():
+					var a: Actor = _make_actor(ai, true)
+					enemies[ai] = a
+					a.position.x = _enemy_pos(ai).x
+					a.target_x = a.position.x
+					Fx.pillar(_fx, a.position, SS_COL, 30.0, 150.0, 0.6)
+					Fx.ring(_fx, a.position + Vector2(0, -2), SS_COL, 70.0, 0.4, 0.3)
+					float_text(L.t("ss_champ", [int(ev.get("n", 1)), int(ev.get("of", 4)), L.mob(str(sim.st["enemies"][ai]["t"]))]), 
+						Vector2(size.x * 0.5, SS_TEXT_Y + 30.0), SS_COL.lightened(0.25), 18, 8.0, 2.2, true)
+		"aegis":
+			if _ss_aegis != null and is_instance_valid(_ss_aegis):
+				_ss_aegis.queue_free()
+			var host: Variant = _enemy(0)
+			get_tree().create_timer(ShiftFx.FORM_T * 0.8).timeout.connect( func() -> void :
+				var h2: Variant = _enemy(0)
+				if not is_inside_tree() or h2 == null or not is_instance_valid(h2):
+					return
+				_ss_aegis = ShiftFx.make(_fx, "aegis", h2.position, Color("9a6cff"), maxf(54.0, h2.half_width * 1.6), minf(h2.height, 150.0))
+				_ss_aegis.follow = h2
+				_ss_aegis.z_index = 6
+				Sfx.play("ab_magic", 0.0)
+				Fx.ring(_fx, _mid(h2), Color("9a6cff"), 120.0, 0.5)
+				float_text(L.t("ss_aegis", [int(ev.get("s", 60))]), Vector2(size.x * 0.5, SS_TEXT_Y + 34.0), Color("d8c2ff"), 20, 8.0, 3.0, true))
+		"aegis_break":
+			if _ss_aegis != null and is_instance_valid(_ss_aegis):
+				_ss_aegis.queue_free()
+			_ss_aegis = null
+			shift_flare(Color.WHITE)
+			Sfx.play("legend", 0.0)
+			shake(6.0)
+			flash(Color.WHITE, 0.35)
+			Fx.shards(_fx, bp, Color("d8c2ff"), 110.0, 18, 0.7)
+			Fx.ring(_fx, bp, Color.WHITE, 140.0, 0.45)
+			float_text(L.t("ss_aegis_broken"), Vector2(size.x * 0.5, SS_TEXT_Y), Color.WHITE, 24, 10.0, 2.2, true)
+		"doom":
+			if _ss_aegis != null and is_instance_valid(_ss_aegis):
+				_ss_aegis.queue_free()
+			_ss_aegis = null
+			Sfx.play("uber_roar", 0.0)
+			shake(9.0)
+			flash(Color(0.45, 0.0, 0.25), 0.55)
+			if hero != null:
+				Fx.pillar(_fx, hero.position, Color("ff3a6a"), 46.0, 220.0, 0.8)
+			float_text(L.t("ss_doom"), Vector2(size.x * 0.5, SS_TEXT_Y), Color("ff6a8a"), 24, 10.0, 2.6, true)
+		"final":
+			float_text(L.t("ss_final"), Vector2(size.x * 0.5, SS_TEXT_Y - 26.0), Color("ff46be"), 24, 10.0, 2.6, true)
+
+
+
+func _ss_cast(a: Actor, id: String) -> void :
+	match id:
+		"SsEclipse":
+			if hero != null:
+				var ec: = ShiftFx.make(_fx, "eclipse", hero.position, Color("c47cff"), 46.0, hero.height, ShiftFx.ECLIPSE_T)
+				ec.follow = hero
+				ec.z_index = 7
+				float_text(L.eab(id).to_upper(), Vector2(size.x * 0.5, SS_TEXT_Y), Color("e0b8ff"), 22, 8.0, 2.0, true)
+		"SsMirrorDance":
+			Fx.vortex(_fx, a.position, Color("ff46be"), 40.0, minf(a.height, 140.0), 0.6, 1.0)
+			float_text(L.eab(id).to_upper(), Vector2(size.x * 0.5, SS_TEXT_Y), Color("ff8ad6"), 22, 8.0, 2.0, true)
+		"SsLeap":
+			Fx.streak(_fx, _mid(a), hero.position + Vector2(0, -30) if hero != null else _mid(a), Color("b070ff"), 5.0, 0.25)
+		"SsMeteor":
+			if hero != null:
+				Fx.comet(_fx, hero.position + Vector2(-80, -220), hero.position + Vector2(0, -10), Color("b070ff"), 16.0, 0.35)
+
+
+func _ss_hit(id: String) -> void :
+	if hero == null:
+		return
+	var hp: Vector2 = hero.position + Vector2(0, - hero.height * 0.5)
+	match id:
+		"SsEclipse":
+			Sfx.play("boss", 0.0)
+			shake(7.0)
+			flash(Color(0.35, 0.1, 0.6), 0.45)
+			Fx.glow(_fx, hp, Color("c47cff"), 130.0, 0.6)
+			Fx.ring(_fx, hero.position + Vector2(0, -2), Color("c47cff"), 170.0, 0.55, 0.3)
+			Fx.rays(_fx, hp, Color("f2e6ff"), 140.0, 16, 0.5)
+		"SsMirrorDance":
+			var ang: float = randf() * TAU
+			Fx.slash(_fx, hp, Color("ff46be"), 46.0, ang, ang + 2.2, 0.18)
+			Fx.xcut(_fx, hp + Vector2(randf_range(-10, 10), randf_range(-14, 14)), Color("ffc2ea"), 26.0, 0.16)
+		"SsCleave":
+			Fx.crescent(_fx, hp + Vector2(30, -10), hp + Vector2(-20, 20), Color("b070ff"), 50.0, 0.25)

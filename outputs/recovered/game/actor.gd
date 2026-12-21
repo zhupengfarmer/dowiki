@@ -138,7 +138,7 @@ static func weapon_style(wtype: String) -> String:
 
 
 static func weapon_cat(wtype: String) -> String:
-	if wtype in ["staff", "spear"]:
+	if wtype in ["staff", "spear", "rod"]:
 		return "pole"
 	if wtype == "bow":
 		return "bow"
@@ -209,6 +209,12 @@ func _place_weapon() -> void :
 			return
 		pose = list[clampi(sprite.frame, 0, list.size() - 1)]
 	var hold: String = str(pose[2])
+	if _wtype in TOOL_TYPES and hold == "none":
+
+		var wl: Array = WeaponPoses.POSES.get(_wcls, {}).get("walk", [])
+		if not wl.is_empty():
+			pose = wl[0]
+			hold = "hold"
 	if hold == "none" or _wtype == "knuckle" or (weapon_attack_only and not an.begins_with("attack")):
 		weapon_spr.visible = false
 		return
@@ -218,6 +224,8 @@ func _place_weapon() -> void :
 	if styled:
 		own_ang = int(pose[3]) != -999 and cat != "bow"
 	var ang: float = float(pose[3]) if own_ang else float(HELD_ANGLE[cat].get(hold, 0.0))
+	if _wtype == "rod":
+		ang = ROD_ANGLE + rod_tilt
 
 	var tex_name: String = _wname + ("_ns" if styled and pose.size() > 4 and int(pose[4]) == 1 else "")
 
@@ -239,6 +247,23 @@ func _place_weapon() -> void :
 		weapon_spr.rotation_degrees = ang + 45.0
 		weapon_spr.scale = Vector2(1, 1)
 	_place_string(pull, p, fw)
+
+
+
+const ROD_ANGLE: = -38.0
+const TOOL_TYPES: = ["axe", "pickaxe", "rod"]
+var rod_tilt: = 0.0:
+	set(v):
+		rod_tilt = v
+		_place_weapon()
+
+
+
+func rod_tip() -> Vector2:
+	if weapon_spr == null or not is_instance_valid(weapon_spr) or not weapon_spr.visible:
+		return Vector2.INF
+	var tex: = weapon_spr.texture
+	return weapon_spr.get_global_transform() * (weapon_spr.offset + Vector2(tex.get_width() - 4.0, 4.0))
 
 
 static var _tips: = {}
@@ -381,11 +406,14 @@ func set_endless(col: Color) -> void :
 
 
 
-func set_ult_glow() -> void :
+func set_ult_glow(uber: bool = false) -> void :
 	var wide: float = maxf(44.0, half_width * 2.6)
-	var body: = Fx.loop(self, "circle_hold", Vector2(0, - height * 0.42), Color(1.0, 0.16, 0.1, 0.32), wide * 1.25, {"h": wide * 1.05, "loops": 0.7, "gray": 1, "add": true})
+
+	var c1: Color = Color(0.7, 0.25, 1.0, 0.34) if uber else Color(1.0, 0.16, 0.1, 0.32)
+	var c2: Color = Color(0.78, 0.4, 1.0, 0.58) if uber else Color(1.0, 0.25, 0.15, 0.55)
+	var body: = Fx.loop(self, "circle_hold", Vector2(0, - height * 0.42), c1, wide * 1.25, {"h": wide * 1.05, "loops": 0.7, "gray": 1, "add": true})
 	body.z_index = -1
-	var ring: = Fx.loop(self, "circle_hold", Vector2(0, 1), Color(1.0, 0.25, 0.15, 0.55), wide, {"h": wide * 0.28, "loops": 0.9, "gray": 1, "add": true})
+	var ring: = Fx.loop(self, "circle_hold", Vector2(0, 1), c2, wide, {"h": wide * 0.28, "loops": 0.9, "gray": 1, "add": true})
 	ring.z_index = -1
 
 

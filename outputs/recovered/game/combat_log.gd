@@ -61,14 +61,14 @@ func _meter_add(key: String, d: int, crit: bool, type: String, rolls: bool = tru
 		var row: Array = m["src"].get(key, [0, 0, 0, type, 0])
 		if row.size() < 5:
 			row.append(0)
-		row[0] = int(row[0]) + d
+		row[0] = Sim.sat_add(int(row[0]), d)
 		row[4] = int(row[4]) + (1 if rolls else 0)
 		row[1] = int(row[1]) + 1
 		row[2] = int(row[2]) + (1 if crit else 0)
 		if str(row[3]) == "":
 			row[3] = type
 		m["src"][key] = row
-		m["total"] = int(m["total"]) + d
+		m["total"] = Sim.sat_add(int(m["total"]), d)
 	meter_v += 1
 
 
@@ -210,7 +210,7 @@ func feed(sim: Sim, events: Array) -> void :
 						_push({"k": "proc", "src": proc_name(pf[1] if pf.size() > 1 else "", pf[0]), "to": _name_at(sim, int(h[0])), "d": int(h[1]), 
 							"t": str(h[4]) if h.size() > 4 else str(ev.get("k", ""))}, clock)
 						continue
-					total += int(h[1])
+					total = Sim.sat_add(total, int(h[1]))
 					n += 1
 					if h.size() > 2 and bool(h[2]):
 						crits += 1
@@ -319,13 +319,13 @@ func _death(sim: Sim, by: String, tick: int, clock: String) -> void :
 	var srcs: = {}
 	for r: Dictionary in window:
 		var main: int = int(r["d"]) - int(r["x"])
-		total += int(r["d"])
+		total = Sim.sat_add(total, int(r["d"]))
 		types[str(r["t"])] = int(types.get(str(r["t"]), 0)) + main
 		if int(r["x"]) > 0:
 			types[str(r["xt"])] = int(types.get(str(r["xt"]), 0)) + int(r["x"])
 		var key: String = "%s|%s|%d" % [str(r["by"]), str(r["ab"]), 1 if r["dot"] else 0]
 		var s: Array = srcs.get(key, [0, 0])
-		srcs[key] = [int(s[0]) + int(r["d"]), int(s[1]) + 1]
+		srcs[key] = [Sim.sat_add(int(s[0]), int(r["d"])), int(s[1]) + 1]
 	var type_list: Array = []
 	for t: String in types:
 		if int(types[t]) > 0:

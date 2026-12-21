@@ -10,7 +10,7 @@ const verify=require('./verify.cjs'),{createWikiServer}=require('../outputs/ๆ”ป็
  try{
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   const origin='http://127.0.0.1:'+server.address().port;
-  for(const locale of ['','en/'])for(const route of ['','planner/','statuses/','guide/systems/combat/','guide/monk/0/','updates/']){const r=await fetch(origin+'/'+locale+route);assert.equal(r.status,200);assert((await r.text()).includes('?v=1.23.0'));checks++;}
+  for(const locale of ['','en/'])for(const route of ['','planner/','statuses/','guide/systems/combat/','guide/monk/0/','updates/']){const r=await fetch(origin+'/'+locale+route);assert.equal(r.status,200);assert((await r.text()).includes('?v='+verification.siteVersion));checks++;}
   for(const endpoint of ['site-stats','planner/builds']){const r=await fetch(origin+'/api/'+endpoint);assert.equal(r.status,200);await r.json();checks++;}
   const post=(endpoint,headers)=>new Promise((resolve,reject)=>{const req=http.request(origin+'/api/'+endpoint,{method:'POST',headers:{...headers,'Content-Type':'application/json'}},res=>{let data='';res.on('data',b=>data+=b);res.on('end',()=>resolve({status:res.statusCode,json:()=>JSON.parse(data)}));});req.on('error',reject);req.end('{}');});
   for(const host of ['do.baizhigame.cn','dungekon.baizhigame.cn'])for(const endpoint of ['site-stats','planner/builds']){

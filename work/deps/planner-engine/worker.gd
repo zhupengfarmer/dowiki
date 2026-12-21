@@ -72,22 +72,28 @@ func fresh(b: Dictionary, seed_value: int, compact: bool = false, pet_start: boo
 		if g.t == "k":
 			it = Items.make_kon(str(g.k))
 		else:
-			it = {"id":1,"slot":slot.trim_suffix("2"),"ilvl":int(b.l),"rar":Defs.Rarity.RARE,"up":int(g.u),"stats":{},"affixes":[],"sec":[],"wtype":weapon if slot == "weapon" else "","cls":str(g.get("oc",b.c)),"q":0,"ix":0,"base":"planner","nm":0}
+			it = {"id":1,"slot":slot.trim_suffix("2"),"ilvl":int(b.l),"ix":int(g.get("il", int(b.l) * Defs.ITEM_LEVELS_PER_LEVEL)) - int(b.l) * Defs.ITEM_LEVELS_PER_LEVEL,"rar":Defs.Rarity.RARE,"up":int(g.u),"stats":{},"affixes":[],"sec":[],"wtype":weapon if slot == "weapon" else "","cls":str(g.get("oc",b.c)),"q":0,"base":"planner","nm":0}
 			var spread: int = [850,1000,1150][int(b.calc.roll)]
 			if slot == "weapon":
 				it.stats.wspd = int(b.calc.speed)
-				it.stats.wdmg = Items.weapon_damage_at(int(b.l), Defs.Rarity.RARE, spread, int(b.calc.speed))
+				it.stats.wdmg = Items.weapon_damage_at(int(b.l), Defs.Rarity.RARE, spread, int(b.calc.speed), 0, int(it.ix))
 			elif "armor" in Defs.ITEM_POOLS[str(it.slot)].get("fixed", []):
-				it.stats.armor = Items.value_at("armor", int(b.l), Defs.Rarity.RARE, spread)
+				it.stats.armor = Items.value_at("armor", int(b.l), Defs.Rarity.RARE, spread, 0, int(it.ix))
 			for arr in [g.p,g.s]:
 				for aff in arr:
 					var key: String = str(aff[0])
 					var target: String = str(Defs.CLASSES[str(b.c)].primary) if key == "main" else ("dmg_" + str(aff[2]) + "_bp" if key == "edmg" else key)
 					var band: Array = ForgeData.TIER_BANDS[int(aff[1])]
 					var roll: int = int(band[int(b.calc.roll) / 2]) if int(b.calc.roll) != 1 else (int(band[0]) + int(band[1])) / 2
-					it.stats[target] = Items.value_at(key, int(b.l), Defs.Rarity.RARE, roll)
+					it.stats[target] = Items.value_at(key, int(b.l), Defs.Rarity.RARE, roll, 0, int(it.ix))
+					if arr == g.s: it.sec.append(target)
+					it.affixes.append(target)
 					if int(aff[1]) == 0:
 						Items.make_greater(it, target)
+			it.sh = bool(g.sh)
+			it.ue = bool(g.get("ue",false))
+			it.ur = bool(g.get("ur",false))
+			if it.ur: it.uf = str(g.get("uf",""))
 			it.soc = g.gm.duplicate()
 			if str(g.sg) != "":
 				Items.bind_sigil(it, str(g.sg))
@@ -99,6 +105,7 @@ func fresh(b: Dictionary, seed_value: int, compact: bool = false, pet_start: boo
 	h.bless = []
 	for id in b.ch:
 		h.bless.append({"bl":str(id)} if str(id) != "" else null)
+	sim.st.endless = int(b.calc.get("endless",0))
 	sim.st.minion = b.pet
 	if str(b.pet) != "":
 		sim.st.minions[str(b.pet)] = int(b.ps)
@@ -337,7 +344,7 @@ func calculate(raw: Dictionary) -> Dictionary:
 		if not Defs.STATUS.has(sid): b.calc.status.erase(sid)
 		else: b.calc.status[sid] = mini(int(b.calc.status[sid]), sim.status_max(sid))
 	sim = fresh(b, 73487)
-	var out = {"version":"1.23.0","gameVersion":Defs.BUILD,"stats":sim.hs,"skills":[],"pet":[],"options":available,"unarmed":not b.g.has("weapon")}
+	var out = {"version":"1.24.0","gameVersion":Defs.BUILD,"stats":sim.hs,"skills":[],"pet":[],"options":available,"unarmed":not b.g.has("weapon")}
 	for i in 4:
 		out.skills.append(run_cast(b,i) if b.sk[i] != null else null)
 	out.auras = []

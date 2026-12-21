@@ -5,7 +5,19 @@
 class_name EndlessData
 extends RefCounted
 
-const MAX: = 4000
+const MAX: = 6000
+
+
+
+const UBER_FROM: = 4001
+const UBER_HP_PCT: = 115
+const UBER_DMG_PCT: = 110
+const UBER_HP_GROW: = 8
+const UBER_DMG_GROW: = 5
+const OLD_MAX: = 4000
+
+
+const UBER_ODDS: = 400000
 
 const LATE_FROM: = 300
 
@@ -104,7 +116,7 @@ static func curse_mods(c: String, n: int) -> Array:
 	var out: Array = []
 	if not CURSES.has(c):
 		return out
-	var pct: int = 100 + 100 * clampi(n - CURSE_FROM, 0, MAX - CURSE_FROM) / maxi(1, MAX - CURSE_FROM)
+	var pct: int = 100 + 100 * clampi(n - CURSE_FROM, 0, OLD_MAX - CURSE_FROM) / maxi(1, OLD_MAX - CURSE_FROM)
 	for k: String in CURSES[c]:
 		out.append([k, int(CURSES[c][k]) * pct / 100])
 	return out
@@ -137,12 +149,25 @@ static func zd(n: int) -> Array:
 	return [i / Defs.DEPTHS_PER_ZONE + 1, i % Defs.DEPTHS_PER_ZONE + 1]
 
 
+static func is_uber(n: int) -> bool:
+	return n >= UBER_FROM
+
+
 static func hp_pct(n: int) -> int:
-	var k: int = clampi(n, 1, MAX)
+	var k: int = clampi(n, 1, OLD_MAX)
 	var v: float = float(HP_START) * pow(1.0 + HP_GROW_PM / 1000.0, float(mini(k, LATE_FROM) - 1))
 	if k > LATE_FROM:
 		v *= pow(1.0 + HP_LATE_PM / 10000.0, float(k - LATE_FROM))
+	v *= _uber_mult(n, UBER_HP_PCT, UBER_HP_GROW)
 	return int(round(v))
+
+
+
+static func _uber_mult(n: int, pct: int, grow: int) -> float:
+	var k: int = clampi(n, 1, MAX)
+	if k < UBER_FROM:
+		return 1.0
+	return float(pct) / 100.0 * pow(1.0 + grow / 10000.0, float(k - OLD_MAX - 1))
 
 
 const DMG_SOFT_UNTIL: = 2000
@@ -161,14 +186,14 @@ static func dmg_cap_pct(n: int) -> float:
 
 
 static func dmg_pct(n: int) -> int:
-	var k: int = clampi(n, 1, MAX)
+	var k: int = clampi(n, 1, OLD_MAX)
 	var v: float = float(DMG_START) * pow(1.0 + DMG_GROW_PM / 1000.0, float(mini(k, LATE_FROM) - 1))
 	if k > LATE_FROM:
 		v *= pow(1.0 + DMG_LATE_PM / 10000.0, float(k - LATE_FROM))
 
 	if k < DMG_SOFT_UNTIL:
 		v *= float(DMG_SOFT_PCT) / 100.0
-	return int(round(minf(v, dmg_cap_pct(k))))
+	return int(round(minf(v, dmg_cap_pct(k)) * _uber_mult(n, UBER_DMG_PCT, UBER_DMG_GROW)))
 
 
 

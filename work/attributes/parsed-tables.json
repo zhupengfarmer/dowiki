@@ -249,7 +249,11 @@
       "tool_reroll",
       "tool_unbind",
       "cube_taz",
-      "ult_cube"
+      "ult_cube",
+      "uber_key"
+    ],
+    "BOUND_MATS": [
+      "uber_key"
     ],
     "TOOLS": [
       "tool_reroll",
@@ -7956,6 +7960,106 @@
         "drop": "band_of_the_drowned",
         "key_ppm": 0
       },
+      "ss_knight": {
+        "name": "Shadow Knight",
+        "src": "ShadowKnight",
+        "sprite": "bosses/ss_knight",
+        "hp": 10000,
+        "dmg": 35,
+        "atk_ms": 1200,
+        "aspd": 800,
+        "move": 180,
+        "crit_bp": 1500,
+        "critdmg_bp": 20000,
+        "dodge_bp": 0,
+        "hd_hp": 11000,
+        "hd_dmg": 38,
+        "sp": 10,
+        "phases": [],
+        "scale": 100,
+        "tint": "ffffff",
+        "fly": 0,
+        "lead": 2,
+        "drop": "",
+        "key_ppm": 0,
+        "nobest": true,
+        "size": 12,
+        "abil": [
+          "EnemyBasicAttack",
+          "SsCleave",
+          "SsLeap",
+          "SsWarcry"
+        ],
+        "ranged": false,
+        "dt": "physical"
+      },
+      "ss_mage": {
+        "name": "Shadow Mage",
+        "src": "ShadowMage",
+        "sprite": "bosses/ss_mage",
+        "hp": 10000,
+        "dmg": 35,
+        "atk_ms": 1200,
+        "aspd": 800,
+        "move": 180,
+        "crit_bp": 1500,
+        "critdmg_bp": 20000,
+        "dodge_bp": 0,
+        "hd_hp": 11000,
+        "hd_dmg": 38,
+        "sp": 10,
+        "phases": [],
+        "scale": 100,
+        "tint": "ffffff",
+        "fly": 0,
+        "lead": 2,
+        "drop": "",
+        "key_ppm": 0,
+        "nobest": true,
+        "size": 10,
+        "abil": [
+          "SsBolt",
+          "SsFrozenOrb",
+          "SsMeteor",
+          "SsArcStorm"
+        ],
+        "ranged": true,
+        "dt": "fire"
+      },
+      "ss_assassin": {
+        "name": "Shadow Assassin",
+        "src": "ShadowAssassin",
+        "sprite": "bosses/ss_assassin",
+        "hp": 10000,
+        "dmg": 35,
+        "atk_ms": 1200,
+        "aspd": 800,
+        "move": 180,
+        "crit_bp": 1500,
+        "critdmg_bp": 20000,
+        "dodge_bp": 0,
+        "hd_hp": 11000,
+        "hd_dmg": 38,
+        "sp": 10,
+        "phases": [],
+        "scale": 100,
+        "tint": "ffffff",
+        "fly": 0,
+        "lead": 2,
+        "drop": "",
+        "key_ppm": 0,
+        "nobest": true,
+        "size": 10,
+        "abil": [
+          "EnemyBasicAttack",
+          "SsShadowStep",
+          "SsVenomFan",
+          "SsEclipse",
+          "SsMirrorDance"
+        ],
+        "ranged": false,
+        "dt": "physical"
+      },
       "void_herald": {
         "name": "Void Herald",
         "src": "VolcanoDragon",
@@ -8992,6 +9096,243 @@
             0
           ]
         ]
+      },
+      "SsCleave": {
+        "name": "Shadow Cleave",
+        "basic": false,
+        "range": 22,
+        "cd": 5000,
+        "stand": 400,
+        "fx": [
+          [
+            "dmg",
+            1600,
+            "physical",
+            true,
+            0
+          ],
+          [
+            "st",
+            "e_bleed",
+            10000
+          ]
+        ]
+      },
+      "SsLeap": {
+        "name": "Dread Leap",
+        "basic": false,
+        "range": 120,
+        "cd": 9000,
+        "stand": 500,
+        "fx": [
+          [
+            "dash"
+          ],
+          [
+            "dmg",
+            1400,
+            "physical",
+            true,
+            0
+          ],
+          [
+            "st",
+            "e_stun",
+            3000
+          ]
+        ]
+      },
+      "SsWarcry": {
+        "name": "Shadow Warcry",
+        "basic": false,
+        "range": 40,
+        "cd": 14000,
+        "stand": 300,
+        "fx": [
+          [
+            "st",
+            "frenzy",
+            10000
+          ]
+        ]
+      },
+      "SsBolt": {
+        "name": "Shadow Bolt",
+        "basic": true,
+        "range": 130,
+        "cd": 1500,
+        "stand": 0,
+        "proj": true,
+        "fx": [
+          [
+            "dmg",
+            1000,
+            "fire",
+            true,
+            0
+          ]
+        ]
+      },
+      "SsFrozenOrb": {
+        "name": "Frozen Orb",
+        "basic": false,
+        "range": 130,
+        "cd": 7000,
+        "stand": 400,
+        "proj": true,
+        "fx": [
+          [
+            "dmg",
+            1300,
+            "cold",
+            true,
+            0
+          ],
+          [
+            "st",
+            "e_chill",
+            10000
+          ]
+        ]
+      },
+      "SsMeteor": {
+        "name": "Shadow Meteor",
+        "basic": false,
+        "range": 130,
+        "cd": 10000,
+        "stand": 600,
+        "fx": [
+          [
+            "dmg",
+            1200,
+            "fire",
+            false,
+            0
+          ],
+          [
+            "zone",
+            200,
+            4,
+            1000,
+            400,
+            "fire"
+          ]
+        ]
+      },
+      "SsArcStorm": {
+        "name": "Arc Storm",
+        "basic": false,
+        "range": 130,
+        "cd": 13000,
+        "stand": 3000,
+        "chan": [
+          3000,
+          500
+        ],
+        "fx": [
+          [
+            "dmg",
+            380,
+            "lightning",
+            false,
+            0
+          ]
+        ]
+      },
+      "SsShadowStep": {
+        "name": "Shadow Step",
+        "basic": false,
+        "range": 140,
+        "cd": 7000,
+        "stand": 300,
+        "fx": [
+          [
+            "dash"
+          ],
+          [
+            "dmg",
+            1200,
+            "physical",
+            true,
+            0
+          ],
+          [
+            "st",
+            "e_vuln",
+            10000
+          ]
+        ]
+      },
+      "SsVenomFan": {
+        "name": "Venom Fan",
+        "basic": false,
+        "range": 60,
+        "cd": 6000,
+        "stand": 300,
+        "proj": true,
+        "fx": [
+          [
+            "dmg",
+            700,
+            "poison",
+            true,
+            0
+          ],
+          [
+            "st",
+            "e_poison",
+            10000
+          ]
+        ]
+      },
+      "SsEclipse": {
+        "name": "Formless Eclipse",
+        "basic": false,
+        "range": 200,
+        "cd": 16000,
+        "stand": 2600,
+        "chan": [
+          2600,
+          2600
+        ],
+        "fx": [
+          [
+            "dmg",
+            3200,
+            "arcane",
+            false,
+            0
+          ],
+          [
+            "zone",
+            300,
+            4,
+            1000,
+            350,
+            "arcane"
+          ]
+        ]
+      },
+      "SsMirrorDance": {
+        "name": "Mirror Dance",
+        "basic": false,
+        "range": 30,
+        "cd": 20000,
+        "stand": 4000,
+        "chan": [
+          4000,
+          400
+        ],
+        "self": "immune",
+        "fx": [
+          [
+            "dmg",
+            450,
+            "physical",
+            true,
+            0
+          ]
+        ]
       }
     },
     "ESTATUS": {
@@ -9113,6 +9454,13 @@
         "ms": 6600,
         "max": 1,
         "immune": true
+      },
+      "ss_aegis": {
+        "src": "SsAegis",
+        "name": "Aegis of Forms",
+        "on": "self",
+        "ms": 1000,
+        "max": 1
       }
     },
     "POTIONS": [
@@ -9343,6 +9691,31 @@
       14,
       16
     ],
+    "UPRINT_SLOTS": [
+      "helm",
+      "shoulders",
+      "chest",
+      "gloves",
+      "belt",
+      "pants",
+      "boots",
+      "necklace",
+      "ring",
+      "weapon"
+    ],
+    "UPRINT_STEPS": [
+      4000,
+      4500,
+      5000,
+      5500,
+      6000
+    ],
+    "UBER_CHARM_W": [
+      45,
+      30,
+      18,
+      7
+    ],
     "BAND_TAZ": [
       2,
       3,
@@ -9405,7 +9778,8 @@
       "dawnflame": "ff6a2a",
       "gold": "ffd04f",
       "cube_taz": "b48cff",
-      "ult_cube": "ff3b30"
+      "ult_cube": "ff3b30",
+      "uber_key": "b04dff"
     },
     "POUCHES": {
       "small_500": {
@@ -9563,6 +9937,514 @@
         "ult": true,
         "ultdrop": true,
         "lvl": 1
+      },
+      "uber_key": {
+        "mat": "uber_key",
+        "n": 1,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "lvl": 1
+      },
+      "urp_helm_4000": {
+        "mat": "",
+        "urp": "helm",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_helm_4500": {
+        "mat": "",
+        "urp": "helm",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_helm_5000": {
+        "mat": "",
+        "urp": "helm",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_helm_5500": {
+        "mat": "",
+        "urp": "helm",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_helm_6000": {
+        "mat": "",
+        "urp": "helm",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_shoulders_4000": {
+        "mat": "",
+        "urp": "shoulders",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_shoulders_4500": {
+        "mat": "",
+        "urp": "shoulders",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_shoulders_5000": {
+        "mat": "",
+        "urp": "shoulders",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_shoulders_5500": {
+        "mat": "",
+        "urp": "shoulders",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_shoulders_6000": {
+        "mat": "",
+        "urp": "shoulders",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_chest_4000": {
+        "mat": "",
+        "urp": "chest",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_chest_4500": {
+        "mat": "",
+        "urp": "chest",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_chest_5000": {
+        "mat": "",
+        "urp": "chest",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_chest_5500": {
+        "mat": "",
+        "urp": "chest",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_chest_6000": {
+        "mat": "",
+        "urp": "chest",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_gloves_4000": {
+        "mat": "",
+        "urp": "gloves",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_gloves_4500": {
+        "mat": "",
+        "urp": "gloves",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_gloves_5000": {
+        "mat": "",
+        "urp": "gloves",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_gloves_5500": {
+        "mat": "",
+        "urp": "gloves",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_gloves_6000": {
+        "mat": "",
+        "urp": "gloves",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_belt_4000": {
+        "mat": "",
+        "urp": "belt",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_belt_4500": {
+        "mat": "",
+        "urp": "belt",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_belt_5000": {
+        "mat": "",
+        "urp": "belt",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_belt_5500": {
+        "mat": "",
+        "urp": "belt",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_belt_6000": {
+        "mat": "",
+        "urp": "belt",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_pants_4000": {
+        "mat": "",
+        "urp": "pants",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_pants_4500": {
+        "mat": "",
+        "urp": "pants",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_pants_5000": {
+        "mat": "",
+        "urp": "pants",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_pants_5500": {
+        "mat": "",
+        "urp": "pants",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_pants_6000": {
+        "mat": "",
+        "urp": "pants",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_boots_4000": {
+        "mat": "",
+        "urp": "boots",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_boots_4500": {
+        "mat": "",
+        "urp": "boots",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_boots_5000": {
+        "mat": "",
+        "urp": "boots",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_boots_5500": {
+        "mat": "",
+        "urp": "boots",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_boots_6000": {
+        "mat": "",
+        "urp": "boots",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_necklace_4000": {
+        "mat": "",
+        "urp": "necklace",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_necklace_4500": {
+        "mat": "",
+        "urp": "necklace",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_necklace_5000": {
+        "mat": "",
+        "urp": "necklace",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_necklace_5500": {
+        "mat": "",
+        "urp": "necklace",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_necklace_6000": {
+        "mat": "",
+        "urp": "necklace",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_ring_4000": {
+        "mat": "",
+        "urp": "ring",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_ring_4500": {
+        "mat": "",
+        "urp": "ring",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_ring_5000": {
+        "mat": "",
+        "urp": "ring",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_ring_5500": {
+        "mat": "",
+        "urp": "ring",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_ring_6000": {
+        "mat": "",
+        "urp": "ring",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_weapon_4000": {
+        "mat": "",
+        "urp": "weapon",
+        "b": 4000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_weapon_4500": {
+        "mat": "",
+        "urp": "weapon",
+        "b": 4500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_weapon_5000": {
+        "mat": "",
+        "urp": "weapon",
+        "b": 5000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_weapon_5500": {
+        "mat": "",
+        "urp": "weapon",
+        "b": 5500,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
+      },
+      "urp_weapon_6000": {
+        "mat": "",
+        "urp": "weapon",
+        "b": 6000,
+        "rar": 5,
+        "ult": true,
+        "uber": true,
+        "print": true,
+        "lvl": 1
       }
     },
     "POUCH_ORDER": [
@@ -9584,7 +10466,58 @@
       "ult_cube_1",
       "ult_cube_3",
       "ult_gold",
-      "ult_flame"
+      "ult_flame",
+      "uber_key",
+      "urp_helm_4000",
+      "urp_helm_4500",
+      "urp_helm_5000",
+      "urp_helm_5500",
+      "urp_helm_6000",
+      "urp_shoulders_4000",
+      "urp_shoulders_4500",
+      "urp_shoulders_5000",
+      "urp_shoulders_5500",
+      "urp_shoulders_6000",
+      "urp_chest_4000",
+      "urp_chest_4500",
+      "urp_chest_5000",
+      "urp_chest_5500",
+      "urp_chest_6000",
+      "urp_gloves_4000",
+      "urp_gloves_4500",
+      "urp_gloves_5000",
+      "urp_gloves_5500",
+      "urp_gloves_6000",
+      "urp_belt_4000",
+      "urp_belt_4500",
+      "urp_belt_5000",
+      "urp_belt_5500",
+      "urp_belt_6000",
+      "urp_pants_4000",
+      "urp_pants_4500",
+      "urp_pants_5000",
+      "urp_pants_5500",
+      "urp_pants_6000",
+      "urp_boots_4000",
+      "urp_boots_4500",
+      "urp_boots_5000",
+      "urp_boots_5500",
+      "urp_boots_6000",
+      "urp_necklace_4000",
+      "urp_necklace_4500",
+      "urp_necklace_5000",
+      "urp_necklace_5500",
+      "urp_necklace_6000",
+      "urp_ring_4000",
+      "urp_ring_4500",
+      "urp_ring_5000",
+      "urp_ring_5500",
+      "urp_ring_6000",
+      "urp_weapon_4000",
+      "urp_weapon_4500",
+      "urp_weapon_5000",
+      "urp_weapon_5500",
+      "urp_weapon_6000"
     ],
     "SALVAGE": [
       [
@@ -15673,7 +16606,7 @@
       "leechfinger": {
         "name": "Leechfinger Gloves",
         "slot": "gloves",
-        "desc": "Your hits heal you for 4% of the damage they deal. Potions heal 50% less. At most 500 Life per hit.",
+        "desc": "Your hits heal you for 4% of the damage they deal. At most 1000 Life per hit.",
         "sec": [
           [
             "armor",
@@ -15696,12 +16629,7 @@
             3000
           ]
         ],
-        "mods": [
-          [
-            "potheal_bp",
-            -5000
-          ]
-        ],
+        "mods": [],
         "fx": [],
         "rules": [
           {
@@ -15710,7 +16638,7 @@
               [
                 "heal_dmg",
                 "$value",
-                500
+                1000
               ]
             ]
           }
@@ -15718,11 +16646,6 @@
         "tok": {
           "value": [
             400,
-            0,
-            "%"
-          ],
-          "less": [
-            5000,
             0,
             "%"
           ]
@@ -21305,7 +22228,7 @@
       "ouroboros": {
         "name": "Ouroboros Band",
         "slot": "ring",
-        "desc": "Your Powers heal you for 10% of the damage they deal. At most 500 Life per hit.",
+        "desc": "Your Powers heal you for 10% of the damage they deal. At most 1000 Life per hit.",
         "sec": [
           [
             "strong_bp",
@@ -21333,7 +22256,7 @@
               [
                 "heal_dmg",
                 "$value",
-                500
+                1000
               ]
             ],
             "sel": "kind:strong"
@@ -21350,7 +22273,7 @@
       "blood_pact": {
         "name": "Band of the Blood Pact",
         "slot": "ring",
-        "desc": "You carry no potions. Your hits heal you for 2% of the damage they deal, and you deal 20% more damage. At most 500 Life per hit.",
+        "desc": "You carry no potions. Your hits heal you for 2% of the damage they deal, and you deal 20% more damage. At most 1000 Life per hit.",
         "sec": [
           [
             "loh",
@@ -21387,7 +22310,7 @@
               [
                 "heal_dmg",
                 "$value",
-                500
+                1000
               ]
             ]
           }
@@ -24009,7 +24932,7 @@
         "rar": 3,
         "school": "blood",
         "cls": "",
-        "desc": "Your critical hits heal you for 2% of the damage dealt. At most 500 Life per hit.",
+        "desc": "Your critical hits heal you for 2% of the damage dealt. At most 1000 Life per hit.",
         "mods": [],
         "fx": [],
         "rules": [
@@ -24019,7 +24942,7 @@
               [
                 "heal_dmg",
                 "$value",
-                500
+                1000
               ]
             ],
             "if": [
@@ -29649,7 +30572,8 @@
       "void_devourer",
       "ult_frost_dragon",
       "ult_skeleton_lord",
-      "ult_colossus"
+      "ult_colossus",
+      "ult_thunderhound"
     ],
     "SHARED": {
       "ash_scorpling": "ash_scorpion"
@@ -32187,7 +33111,7 @@
         "fam": "beast",
         "ppm": 750,
         "trick": "Blood Sip",
-        "desc": "Your critical hits heal you for 1.5% of the damage dealt (max 500 Life).",
+        "desc": "Your critical hits heal you for 1.5% of the damage dealt (max 1000 Life).",
         "mods": [],
         "fx": [],
         "rules": [
@@ -32197,7 +33121,7 @@
               [
                 "heal_dmg",
                 "$value",
-                500
+                1000
               ]
             ],
             "if": [
@@ -32495,6 +33419,22 @@
             200
           ]
         ],
+        "fx": [],
+        "rules": [],
+        "tok": {},
+        "trade": true
+      },
+      "ult_thunderhound": {
+        "name": "Ultimate Thunderhound",
+        "rar": 3,
+        "ult": true,
+        "mob": "thunderhound",
+        "sprite": "enemies/hellhound_ult",
+        "fam": "beast",
+        "ppm": 0,
+        "trick": "Hunting Grounds",
+        "desc": "In Endless 1 to 4000 your hero deals double damage. Anywhere else, including Uber Endless from Endless-4001 on, it does nothing.",
+        "mods": [],
         "fx": [],
         "rules": [],
         "tok": {},
@@ -84395,7 +85335,7 @@
       "as_bloodwyrm_4": {
         "cls": "doomcaller",
         "name": "Bloodletting",
-        "desc": "Your hits heal you for {value} of the damage. At most 500 Life per hit.",
+        "desc": "Your hits heal you for {value} of the damage. At most 1000 Life per hit.",
         "max": 1,
         "req": 0,
         "cap": "",
@@ -84412,7 +85352,7 @@
               [
                 "heal_dmg",
                 "$value",
-                500
+                1000
               ]
             ],
             "if": [
@@ -85809,7 +86749,7 @@
         "buff": "aura_blood",
         "icon": "S_wb_blood",
         "col": "c03060",
-        "desc": "You deal {speed} more damage, plus {glowSpeed} for each Zeal, and your hits heal you for {leech} of the damage, plus {glowLeech} for each Zeal (at most 500 Life per hit). When it hands over it heals {release} of Max HP per Zeal.",
+        "desc": "You deal {speed} more damage, plus {glowSpeed} for each Zeal, and your hits heal you for {leech} of the damage, plus {glowLeech} for each Zeal (at most 1000 Life per hit). When it hands over it heals {release} of Max HP per Zeal.",
         "tok": {
           "speed": [
             800,
@@ -138965,7 +139905,8 @@
       "cube_up",
       "cube_roll",
       "cube_reset",
-      "cube_ult"
+      "cube_ult",
+      "uprint_open"
     ],
     "CLIENT_INTENTS": [
       "tool_buy",
@@ -139058,7 +139999,10 @@
       "cube_reset",
       "cube_ult",
       "pouch_open_all",
-      "sell_trade"
+      "sell_trade",
+      "uprint_open",
+      "unstash_pocket",
+      "cube_page"
     ],
     "INTENT_KEYS": {
       "a": "s",
@@ -139339,6 +140283,32 @@
       5,
       10,
       20
+    ],
+    "SHIFT_KEEP": [
+      "stk",
+      "hp",
+      "mhp",
+      "ub",
+      "lane",
+      "dist",
+      "ur",
+      "ssp",
+      "ssh",
+      "sshm",
+      "ssa_t",
+      "ssc",
+      "ufl",
+      "big",
+      "bf",
+      "fx",
+      "xp",
+      "lvl",
+      "boss",
+      "mini",
+      "elite",
+      "dorm",
+      "hold",
+      "dead"
     ]
   },
   "trade_house": {
@@ -139767,6 +140737,93 @@
       "leg",
       "myth",
       "div"
+    ]
+  },
+  "uber_data": {
+    "BOSSES": {
+      "void_devourer": {
+        "name": "Uber Void Devourer",
+        "mob": "void_devourer",
+        "sprite": "bosses/void_devourer_uber",
+        "at": [
+          10,
+          7,
+          2
+        ],
+        "unlock": [
+          10,
+          7,
+          2
+        ],
+        "hp_pct": 275,
+        "dmg_pct": 127,
+        "shells": [
+          70,
+          35
+        ],
+        "adds": 3,
+        "add": "void_stalker",
+        "add_hp_pct": 300,
+        "add_dmg_pct": 130,
+        "shell_rage_s": 20,
+        "enrage_s": 240,
+        "rage_iv_s": 10,
+        "rage_pct": 25,
+        "hunger_pct": 30
+      },
+      "shapeshifter": {
+        "name": "Shapeshifter",
+        "kind": "shift",
+        "endless": 2000,
+        "mob": "ss_knight",
+        "sprite": "bosses/ss_knight",
+        "at": [
+          10,
+          7,
+          2
+        ],
+        "unlock": [
+          10,
+          7,
+          2
+        ],
+        "hp_pct": 1500,
+        "dmg_pct": 173,
+        "take_bp": 1900,
+        "forms": [
+          "ss_knight",
+          "ss_mage",
+          "ss_assassin"
+        ],
+        "leave_at": 60,
+        "champs": [
+          "hollow_king",
+          "frost_dragon",
+          "thunder_titan",
+          "lava_colossus"
+        ],
+        "champ_hp_pct": 300,
+        "champ_dmg_pct": 150,
+        "aegis_pct": 25,
+        "aegis_s": 60,
+        "final_at": 30,
+        "shells": [],
+        "adds": 0,
+        "enrage_s": 420,
+        "rage_iv_s": 10,
+        "rage_pct": 25,
+        "hunger_pct": 0,
+        "key": "uber_key",
+        "loot": [
+          "ult_gold",
+          "ult_flame"
+        ],
+        "print_in": 10
+      }
+    },
+    "ORDER": [
+      "void_devourer",
+      "shapeshifter"
     ]
   }
 }

@@ -3,11 +3,12 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {setup}=require('./env.cjs'),root=setup(),children=require('./track-children.cjs')();
 const {createPlannerService}=require('../outputs/攻略站统计服务/planner-service.cjs');
 (async()=>{
- if(!process.env.PLANNER_GODOT)throw Error('Set PLANNER_GODOT; run npm run prepare:engine first');
+ const proofPath=path.join(root,'work/deps/planner-engine/provenance.json');if(fs.existsSync(proofPath)&&JSON.parse(fs.readFileSync(proofPath)).gameVersion==='0.53.181'){await require('./test-planner-0181.cjs')();}
+ process.env.PLANNER_GODOT||='E:/codex/workspace/地下城/work/deps/godot-4.6.2/Godot_v4.6.2-stable_win64_console.exe';
  const tests=path.join(root,'work/tests');fs.mkdirSync(tests,{recursive:true});const temp=fs.mkdtempSync(path.join(tests,'git-engine-'));
  const engine=path.join(root,'work/deps/planner-engine'),planner=createPlannerService({engine,bin:process.env.PLANNER_GODOT,root:path.join(root,'outputs/攻略站'),runtime:temp});
  try{
-  const vectors=JSON.parse(fs.readFileSync(path.join(engine,'check-update-0180.json'))),results=[];
+  const vectors=JSON.parse(fs.readFileSync(path.join(engine,'check-update-'+JSON.parse(fs.readFileSync(proofPath)).gameVersion.split('.').at(-1).padStart(4,'0')+'.json'))),results=[];
   for(const v of vectors){const result=await planner.calculate(v.input);assert.deepEqual(result,v.expected,v.name);results.push({name:v.name,passed:true});console.log('Matched: '+v.name);}
   fs.writeFileSync(path.join(root,'work/logs/repository-engine-test.json'),JSON.stringify({passed:true,vectors:results},null,2));
  }finally{

@@ -1,0 +1,2627 @@
+{
+  "sha256": "f8ddc55c6b79cb9830018171656edcc256a3f64d50d6fecd655cffa995ae38ef",
+  "oldCount": 19862,
+  "newCount": 20104,
+  "changes": [
+    {
+      "index": 2,
+      "path": ".godot/global_script_class_cache.cfg",
+      "offset": 357734704,
+      "size": 16805,
+      "md5": "5579148d7ce0a22c60ec55d2ca8f72ee",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 2942,
+      "path": ".godot/imported/attack.png-593ecf9504287ffc724305129dbd8417.ctex",
+      "offset": 75860768,
+      "size": 111638,
+      "md5": "e2e96a926fd2d66510b9ca979595784e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 2955,
+      "path": ".godot/imported/attack.png-9b5aa492206030bdee84882fe9a65de4.ctex",
+      "offset": 76423968,
+      "size": 39118,
+      "md5": "133d5b8cec27b24cc6c199fdfabe20a8",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 2978,
+      "path": ".godot/imported/attack1.png-0167e005098131f4d99869cb56e44e13.ctex",
+      "offset": 28847968,
+      "size": 17530,
+      "md5": "213b7378ae2d762367aba52a003df808",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 2988,
+      "path": ".godot/imported/attack1.png-0e84c37fe82ae2d8e8f23e23251e573d.ctex",
+      "offset": 26737232,
+      "size": 45594,
+      "md5": "ec0a22482e7ba7c819088545a01c0bea",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3010,
+      "path": ".godot/imported/attack1.png-3152fe11784762e2e1410b660b0e1e5d.ctex",
+      "offset": 27459024,
+      "size": 51956,
+      "md5": "0264c87d6e575d14a3e8b8ba317edf84",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3023,
+      "path": ".godot/imported/attack1.png-4a71e9fd8cecd67ef38bc9c9474161fb.ctex",
+      "offset": 28005008,
+      "size": 16510,
+      "md5": "630e7d70e156aacc3e9fd989cc2b12ba",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3066,
+      "path": ".godot/imported/attack1.png-a3e36e0647f6e63fd1a00a8493bbcc1e.ctex",
+      "offset": 27311200,
+      "size": 11814,
+      "md5": "4519b1f659dd74c87219648c8ef88457",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3108,
+      "path": ".godot/imported/attack1.png-f53b627eeca0d21be639789463c971e1.ctex",
+      "offset": 28179696,
+      "size": 70624,
+      "md5": "8975924bfbbac353f580224f8c06fe67",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3118,
+      "path": ".godot/imported/attack2.png-0a12d38c3b457b053ba696846a97fb1a.ctex",
+      "offset": 27323232,
+      "size": 14602,
+      "md5": "2480bb421c608645f7e3ad81bcfd6ce4",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3128,
+      "path": ".godot/imported/attack2.png-1bc15c58f85faa3d977c0373525920dc.ctex",
+      "offset": 27511200,
+      "size": 37670,
+      "md5": "5826d9e6c68bd0dc9f6408c1e4c9beeb",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3132,
+      "path": ".godot/imported/attack2.png-22a8ca8ec1708f0184a22df13ae28371.ctex",
+      "offset": 28865712,
+      "size": 20636,
+      "md5": "7b6d94a85588ed1a88c72e8b9034d559",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3162,
+      "path": ".godot/imported/attack2.png-4677e2b130a1dd0c542359e8d7ba107a.ctex",
+      "offset": 28250528,
+      "size": 81986,
+      "md5": "acbcaec8e642a36e8d166e408c9bbc25",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3177,
+      "path": ".godot/imported/attack2.png-66b448cf98e6434e6d3b20d12b19f064.ctex",
+      "offset": 26783040,
+      "size": 55814,
+      "md5": "8f93b25e47878e3b8e9f78c47a43fc9d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3189,
+      "path": ".godot/imported/attack2.png-864cccb35e34034663d97574fec2685f.ctex",
+      "offset": 28021728,
+      "size": 11758,
+      "md5": "837fc278a79f92e7a102d9a4fc3a2832",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3246,
+      "path": ".godot/imported/attack3.png-012efd73eae7f7308e88b313f465ab57.ctex",
+      "offset": 28886560,
+      "size": 28574,
+      "md5": "f2554d539a4d8ee750b05a0b11ff033b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3267,
+      "path": ".godot/imported/attack3.png-1e281d6a4a12109d662ed8d6879eca2d.ctex",
+      "offset": 27338048,
+      "size": 20858,
+      "md5": "38d712d5533c759f4cec3dd129ca69b2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3310,
+      "path": ".godot/imported/attack3.png-7132c9160b4e50c909b3a60b306da35a.ctex",
+      "offset": 27549088,
+      "size": 77174,
+      "md5": "ce09c35fa2b5d9eed72bdaad9406b441",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3315,
+      "path": ".godot/imported/attack3.png-772394da6d70dd07b624f2014f109c3b.ctex",
+      "offset": 28033696,
+      "size": 23708,
+      "md5": "2fecd32b1e8652c644fbad6e9faa3d65",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3333,
+      "path": ".godot/imported/attack3.png-963a28830581fb0f0441971d7f0d70a7.ctex",
+      "offset": 26839072,
+      "size": 79970,
+      "md5": "9f51c3cb2d28846e9f4fa519846e9e87",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 3341,
+      "path": ".godot/imported/attack3.png-ae94ba0ce51d300a4c1a0dd23ff53a7d.ctex",
+      "offset": 28332736,
+      "size": 113052,
+      "md5": "e4a1aa558a9aeef9e372f9621d390a54",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4096,
+      "path": ".godot/imported/death.png-405becd01b5a257ee5bb19d29aecc51b.ctex",
+      "offset": 27626480,
+      "size": 66338,
+      "md5": "f0f803cec3dad9395ac59afaf6137f5f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4102,
+      "path": ".godot/imported/death.png-459b8b902d7f2c0baa689380f01b70ac.ctex",
+      "offset": 27359120,
+      "size": 17502,
+      "md5": "e4f11c8f3c4de1f704186d7e409c7247",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4114,
+      "path": ".godot/imported/death.png-5dfadd1bfbb77cc8f19c8f6aa9f7e64d.ctex",
+      "offset": 28915344,
+      "size": 20672,
+      "md5": "79a94569d166ca861c13003fc022f35e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4129,
+      "path": ".godot/imported/death.png-6cdde214be6005385498766a160dcc62.ctex",
+      "offset": 76463296,
+      "size": 13298,
+      "md5": "6209d94446779f613ddb738566fd677d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4156,
+      "path": ".godot/imported/death.png-8b054322ce4bc3d08c417705267ab8ce.ctex",
+      "offset": 28446000,
+      "size": 66114,
+      "md5": "a0148ce9b9ce99d03da46851372a85bb",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4190,
+      "path": ".godot/imported/death.png-b37a525fec01656b549510c763368693.ctex",
+      "offset": 26919264,
+      "size": 65996,
+      "md5": "755cd2879c4ec370546a9653d7d4a3bb",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4215,
+      "path": ".godot/imported/death.png-d3e3bb68d7d79766218448bec44470d8.ctex",
+      "offset": 75972624,
+      "size": 39132,
+      "md5": "73867b47b10db60620b124d83b421e04",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4234,
+      "path": ".godot/imported/death.png-ec1dc835a2e9abfebec0d65095f87375.ctex",
+      "offset": 28057616,
+      "size": 21392,
+      "md5": "1e7d47ad05c191398f7f30fd60ecea50",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4328,
+      "path": ".godot/imported/dodge.png-014db882193621b2113f46d62d27a160.ctex",
+      "offset": 28512336,
+      "size": 20508,
+      "md5": "0f14525d24ad60bfcc8dd6fd32253445",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4331,
+      "path": ".godot/imported/dodge.png-0237b014386d2b30456bd243793d4287.ctex",
+      "offset": 28936224,
+      "size": 6322,
+      "md5": "fd4c7d5c13a6e0aab664056169122ea8",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4369,
+      "path": ".godot/imported/dodge.png-416e1d914ae163114e3036920e178163.ctex",
+      "offset": 28079216,
+      "size": 6352,
+      "md5": "8b067142847154c7565dad8c2cd6c91d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4382,
+      "path": ".godot/imported/dodge.png-5bfbd35fbb0bf4983974c29326d9c7a3.ctex",
+      "offset": 27693040,
+      "size": 20204,
+      "md5": "ba1ed551395f734e102d829cda55b06a",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4445,
+      "path": ".godot/imported/dodge.png-ec073a522c175241bde4554a47e77b6c.ctex",
+      "offset": 26985472,
+      "size": 20130,
+      "md5": "2467bc314a4532b929b3ad68224aee39",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4458,
+      "path": ".godot/imported/dodge.png-fe7c11cb420d0bbd5df51db96ebc93bb.ctex",
+      "offset": 27376832,
+      "size": 3962,
+      "md5": "f1ac4bcb6adc4f2651ac6c444cb4374a",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4649,
+      "path": ".godot/imported/fall.png-865876cd0de46618539417a15c43715f.ctex",
+      "offset": 28942768,
+      "size": 5726,
+      "md5": "9f099fc73054773f9a96a36d6e94f17e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4656,
+      "path": ".godot/imported/fall.png-94589d93c172a977e7a0a24e9ea97779.ctex",
+      "offset": 28085776,
+      "size": 8884,
+      "md5": "15560bc9ca43a8bad1349d128e40f329",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4666,
+      "path": ".godot/imported/fall.png-a41c15921237c71cc9d3c1debc5083c0.ctex",
+      "offset": 27381008,
+      "size": 6216,
+      "md5": "fbe7d26a58885db323d1788696785ac7",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4674,
+      "path": ".godot/imported/fall.png-b220708548aec1afb9dad70ecf918a95.ctex",
+      "offset": 27713456,
+      "size": 25994,
+      "md5": "903b8af6e8d2e4812aa581064e3ce35f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4691,
+      "path": ".godot/imported/fall.png-d92008230c25f528ff3efcc659dfe822.ctex",
+      "offset": 27005824,
+      "size": 34592,
+      "md5": "98dd62a6b27657ff189c22b975a73b13",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 4698,
+      "path": ".godot/imported/fall.png-e531ce995330dc59913feca00f2f2987.ctex",
+      "offset": 28533056,
+      "size": 27138,
+      "md5": "0f74ec1919b2454aaa46786f4878b6f8",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5118,
+      "path": ".godot/imported/hurt.png-1269279e4b9d69e23cba13602dd0bcb2.ctex",
+      "offset": 28094864,
+      "size": 11676,
+      "md5": "32329a3f8f1c34703784f0ad2e107bf9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5172,
+      "path": ".godot/imported/hurt.png-55733ef3fd00e96c76521af008ec5f9f.ctex",
+      "offset": 27387440,
+      "size": 11484,
+      "md5": "9267f9cee78e80a63dd1c40abba137fc",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5176,
+      "path": ".godot/imported/hurt.png-5b32259e16cc3226ec9eb6f4543d33bd.ctex",
+      "offset": 76476816,
+      "size": 18814,
+      "md5": "3de79ad1ba833b9192f587ae183bbadf",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5192,
+      "path": ".godot/imported/hurt.png-70f8511e62b66b75bfd1418793ed90ab.ctex",
+      "offset": 27040624,
+      "size": 40828,
+      "md5": "3d7bd9d9703bdb4d69b6e8ba83b7f99a",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5197,
+      "path": ".godot/imported/hurt.png-7ec784090b090b5541f4eae4d3f72e67.ctex",
+      "offset": 28560400,
+      "size": 38158,
+      "md5": "2673caffa3d8b5b5d9c512bb7772e770",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5240,
+      "path": ".godot/imported/hurt.png-c27631ccc011cb78b9580a05cd5bc0ee.ctex",
+      "offset": 76011968,
+      "size": 57408,
+      "md5": "69786e2736027e61d53bcd919f68b796",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5247,
+      "path": ".godot/imported/hurt.png-ceee80cb96409a855fe900a2fbe77953.ctex",
+      "offset": 27739664,
+      "size": 38390,
+      "md5": "e9f8ab1eed7da7333889ee68c0cbac33",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5249,
+      "path": ".godot/imported/hurt.png-cfd9be3724dd57df5c99990915d1084e.ctex",
+      "offset": 28948688,
+      "size": 11900,
+      "md5": "b6930da9ec4a5dc14dfa529aeb3a7342",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5308,
+      "path": ".godot/imported/idle.png-0535f20eee3bb18614fab7be289c3968.ctex",
+      "offset": 28960800,
+      "size": 19748,
+      "md5": "b4bb319d895f872bfa86d2b9aa7b6cff",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5332,
+      "path": ".godot/imported/idle.png-1c70901ea9541e14d3cff25ac9d6bb34.ctex",
+      "offset": 27081664,
+      "size": 55576,
+      "md5": "7c15ff8a3210984b23dfaa968a35df33",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5354,
+      "path": ".godot/imported/idle.png-30988c62c18d850ccdfecdfb7afeb32d.ctex",
+      "offset": 28598768,
+      "size": 66658,
+      "md5": "77351b19a1d36e26e2dd3471bd3c2489",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5360,
+      "path": ".godot/imported/idle.png-42a4a3c94dbf8efb08f78a27dc8d11ff.ctex",
+      "offset": 76495824,
+      "size": 38982,
+      "md5": "655796c0b0f13d239a52d9d8ae9ccf40",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5362,
+      "path": ".godot/imported/idle.png-4757a42b7b1c85e0fabeda8bccb0be8f.ctex",
+      "offset": 28106752,
+      "size": 17802,
+      "md5": "66b40e9f224320c23457c27c267d88a2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5383,
+      "path": ".godot/imported/idle.png-5b1ca92e90d317da4c93295258ca6e64.ctex",
+      "offset": 27778272,
+      "size": 52554,
+      "md5": "524a46a747e82a66625367dba7e549b9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5390,
+      "path": ".godot/imported/idle.png-5e9af25bdb751b2dd0989ff02e2f9563.ctex",
+      "offset": 76069584,
+      "size": 109400,
+      "md5": "b628fbdbdc1c868dd49323e47cb29540",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5509,
+      "path": ".godot/imported/idle.png-f3ebe26add71344276a7903d794fce50.ctex",
+      "offset": 27399136,
+      "size": 15414,
+      "md5": "4cb7345fc0ee344bd5d4e0c1f9d52bca",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5596,
+      "path": ".godot/imported/jump.png-1c7600737577393fbb41e8de28be8ffb.ctex",
+      "offset": 28665648,
+      "size": 40950,
+      "md5": "60a347620e51a8fa6a9bb4d3d8e4c53f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5629,
+      "path": ".godot/imported/jump.png-4c7e392b9de7dff39259a93bf2a24948.ctex",
+      "offset": 27137440,
+      "size": 29024,
+      "md5": "0d13f156dea08adc9a96bcf98ab35844",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5632,
+      "path": ".godot/imported/jump.png-50f6d44e0a1f85c9dd8a9aec57643801.ctex",
+      "offset": 28980768,
+      "size": 12286,
+      "md5": "48c2dad51ffe8b39e8a8dc31cae1fdd0",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5647,
+      "path": ".godot/imported/jump.png-67dc33a1007c87103f35726c42c17188.ctex",
+      "offset": 28124768,
+      "size": 11248,
+      "md5": "67ac0f40e7a13b6bb95b27b8509b9b77",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5652,
+      "path": ".godot/imported/jump.png-75e374ec1dc7c2d7af4d9313afe872d3.ctex",
+      "offset": 27831024,
+      "size": 34696,
+      "md5": "67fe064e17e99043f99d9e8c3849ae64",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5680,
+      "path": ".godot/imported/jump.png-ac0f5fe79a27e2e1464ebfbfb7611027.ctex",
+      "offset": 27414752,
+      "size": 6206,
+      "md5": "b01f1ec695e80d2b37e71438346e24fc",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5793,
+      "path": ".godot/imported/land.png-0ccfba0fc99b05cd0263d8b890a6259f.ctex",
+      "offset": 27421168,
+      "size": 3710,
+      "md5": "6c915ce8616fddd09c1fa6ce97938e6a",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5804,
+      "path": ".godot/imported/land.png-27e75e06d35bf3fb89bf404502ad1261.ctex",
+      "offset": 28136208,
+      "size": 7194,
+      "md5": "53aa1e91093f64bcc21b8e1370bccb07",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5826,
+      "path": ".godot/imported/land.png-50779301351175a2788192ed2e001a71.ctex",
+      "offset": 27166672,
+      "size": 20970,
+      "md5": "ccfc5175956d531612ca078e77d79c32",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5854,
+      "path": ".godot/imported/land.png-8e281f5c35695e0b7a4b97aba60171fe.ctex",
+      "offset": 28993264,
+      "size": 6238,
+      "md5": "51dab4d39f0854f5da24ce692b92d3a0",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5883,
+      "path": ".godot/imported/land.png-c12b9bba4b5ebc0db0b4aa4846b6b2e3.ctex",
+      "offset": 28706816,
+      "size": 21736,
+      "md5": "5e708f7cf884cc7a6db69616db2564e1",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 5900,
+      "path": ".godot/imported/land.png-d98078bba949e9cb46fd38ec3581ce55.ctex",
+      "offset": 27865920,
+      "size": 22140,
+      "md5": "b37e7c3bed70f4120a0580bee982d14f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 6967,
+      "path": ".godot/imported/mat_uber_key.png-113012d536b20cd00fec364241859d29.ctex",
+      "offset": 191707888,
+      "size": 1770,
+      "md5": "428861f9b25cba8cce108dd146b1eed8",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 6968,
+      "path": ".godot/imported/mat_uber_key.png-12eef31631f38edef322967252fbf53d.ctex",
+      "offset": 178199968,
+      "size": 1742,
+      "md5": "6352c9d6d312a6d36fa2022003f924b9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7291,
+      "path": ".godot/imported/pouch_uber_key.png-2d76607089aad837bb4080c449433eb0.ctex",
+      "offset": 191798528,
+      "size": 1988,
+      "md5": "4342569374829b7d1ed69f7907328279",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7292,
+      "path": ".godot/imported/pouch_uber_key.png-cf20f51970a300cd6d17e5ecaade6e5a.ctex",
+      "offset": 178673664,
+      "size": 1802,
+      "md5": "accc20c5d441c5e86a7c7824a2a214b2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7301,
+      "path": ".godot/imported/pouch_urp_any.png-3fec09d427ae16525ab232f2435f3d98.ctex",
+      "offset": 178687168,
+      "size": 3650,
+      "md5": "fdae430c5d63020ea32df9be44a2f2b2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7302,
+      "path": ".godot/imported/pouch_urp_any.png-dd69b273bad2c79c80728a598740539e.ctex",
+      "offset": 191806672,
+      "size": 2034,
+      "md5": "3ad8f93eaa16a396b642b9cf9600e731",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7303,
+      "path": ".godot/imported/pouch_urp_belt.png-f4be33fbbfaa93ffadac2ee2d1f8ec8c.ctex",
+      "offset": 178691040,
+      "size": 3752,
+      "md5": "7379dab38a5b0e6062d889dd55ecc15d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7304,
+      "path": ".godot/imported/pouch_urp_belt.png-fc5eeb3f021f0921a964dd13f1e4976a.ctex",
+      "offset": 191808928,
+      "size": 2030,
+      "md5": "a074b60d461009ec870ec8bb43dbea40",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7305,
+      "path": ".godot/imported/pouch_urp_boots.png-8ede57023393cb73b2609a2103525503.ctex",
+      "offset": 178695008,
+      "size": 3886,
+      "md5": "a1877af85f37b8e8b7c5b58d2ac826a6",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7306,
+      "path": ".godot/imported/pouch_urp_boots.png-baef6a85a4a004ab91c016d3f1be8109.ctex",
+      "offset": 191811168,
+      "size": 2076,
+      "md5": "81b1d2eb7672fcd3bb970857fb0fa35a",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7307,
+      "path": ".godot/imported/pouch_urp_chest.png-5ac4cf3d3c996df0b4ae316faf1ff74e.ctex",
+      "offset": 178699104,
+      "size": 4918,
+      "md5": "77c366655a5fc8954f6c811028c91e15",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7308,
+      "path": ".godot/imported/pouch_urp_chest.png-ac156e3148f2b991a56ed2d58a471102.ctex",
+      "offset": 191813456,
+      "size": 2286,
+      "md5": "8ea052c28fb23ebccefe3f7b63188602",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7309,
+      "path": ".godot/imported/pouch_urp_gloves.png-7c57bea14b76a65855ea481661c52777.ctex",
+      "offset": 191815952,
+      "size": 2238,
+      "md5": "f0fb8c305ac0697009d2ce138a5c3714",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7310,
+      "path": ".godot/imported/pouch_urp_gloves.png-94891b1cc81530bf46d93cc341d34b9e.ctex",
+      "offset": 178704240,
+      "size": 4472,
+      "md5": "58c8ce919eb3da971b9f5ec65159d25d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7311,
+      "path": ".godot/imported/pouch_urp_helm.png-1cb6ab65b6f07ee68503d8d72fbe8ba6.ctex",
+      "offset": 178708928,
+      "size": 3650,
+      "md5": "fdae430c5d63020ea32df9be44a2f2b2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7312,
+      "path": ".godot/imported/pouch_urp_helm.png-d2fee8844de141601bdf96dcb8afe488.ctex",
+      "offset": 191818400,
+      "size": 2034,
+      "md5": "3ad8f93eaa16a396b642b9cf9600e731",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7313,
+      "path": ".godot/imported/pouch_urp_necklace.png-9c165ddb56650ac93d82205ce51bf651.ctex",
+      "offset": 191820656,
+      "size": 2318,
+      "md5": "28130fbb2be984b43f6b9601f16b8d22",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7314,
+      "path": ".godot/imported/pouch_urp_necklace.png-d10092c14986dc6d75879c3b0af1150e.ctex",
+      "offset": 178712800,
+      "size": 4856,
+      "md5": "44efdebc9a7327b7578106fa63bc6eae",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7315,
+      "path": ".godot/imported/pouch_urp_pants.png-831e8e23343933d7bb1f73728f0a89e5.ctex",
+      "offset": 191823184,
+      "size": 2234,
+      "md5": "c9b0437d7a4508d03a545347807eb09e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7316,
+      "path": ".godot/imported/pouch_urp_pants.png-d07f570c794169da53f8fd7922011209.ctex",
+      "offset": 178717872,
+      "size": 4680,
+      "md5": "39161281bd1c135aeaafc5b4b880ebdd",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7317,
+      "path": ".godot/imported/pouch_urp_ring.png-950799ef3913538e6004ec90dbde8736.ctex",
+      "offset": 191825632,
+      "size": 2268,
+      "md5": "7e022dd9c4f785850169c29af3c71fad",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7318,
+      "path": ".godot/imported/pouch_urp_ring.png-a3f8bc6557cb45e8f951c3157a9b5312.ctex",
+      "offset": 178722768,
+      "size": 4368,
+      "md5": "148724b0fe8cbc62f26ebccab28c7af7",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7319,
+      "path": ".godot/imported/pouch_urp_shoulders.png-5014d696f837b27dd8ce9b6d25d56f88.ctex",
+      "offset": 178727344,
+      "size": 4962,
+      "md5": "ff4714cb9b1fd439f51d943b3f7bbd62",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7320,
+      "path": ".godot/imported/pouch_urp_shoulders.png-a57da59238e8ad82210645564de5950a.ctex",
+      "offset": 191828112,
+      "size": 2282,
+      "md5": "42c2fb74381708d6d45c298da6c8a911",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7321,
+      "path": ".godot/imported/pouch_urp_weapon.png-2ddaa022153328576f2f083bf0b9ab62.ctex",
+      "offset": 191830608,
+      "size": 2030,
+      "md5": "24b88dce501621edfe6003958e7ed4b2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7322,
+      "path": ".godot/imported/pouch_urp_weapon.png-f7a6fed9cb207e0d739f2b0830537f1c.ctex",
+      "offset": 178732528,
+      "size": 3680,
+      "md5": "31d818fdd5bd8d9ac1141d89156b2ca9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7472,
+      "path": ".godot/imported/run.png-24449c37dea3a5b8473d813aaf81d273.ctex",
+      "offset": 28728768,
+      "size": 53042,
+      "md5": "dfee4840f28b7960a34c834752b683ed",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7475,
+      "path": ".godot/imported/run.png-28fe3f81d2f835779c53fa423c21e992.ctex",
+      "offset": 27187840,
+      "size": 68490,
+      "md5": "26a47eeb931b9868fc993bcc308584b3",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7551,
+      "path": ".godot/imported/run.png-88a98d6307aad5851f12bb082ec0ddd8.ctex",
+      "offset": 27888272,
+      "size": 57292,
+      "md5": "a6626a7e0f9c61b23dd30b2d0c311120",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7568,
+      "path": ".godot/imported/run.png-a0bb4b46b246c92f7753752c59e50def.ctex",
+      "offset": 76179200,
+      "size": 122184,
+      "md5": "e6b45779e5cceb445aa11402a2184e8f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7596,
+      "path": ".godot/imported/run.png-c2c8b4f00aee3b54ca02954516399809.ctex",
+      "offset": 76535024,
+      "size": 42588,
+      "md5": "12491d06dc8aa35d3ee16c950a48ce1d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7603,
+      "path": ".godot/imported/run.png-d2d206e6303e5b04f99b2da9f1a42294.ctex",
+      "offset": 28999712,
+      "size": 17316,
+      "md5": "fd2d7b566e4b4f3c97055f5d47d4c8e5",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7629,
+      "path": ".godot/imported/run.png-f4368b5742d027fb304d3b434cdee594.ctex",
+      "offset": 27425088,
+      "size": 17948,
+      "md5": "8c739207778d7aba6381f76cf82d57a4",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7640,
+      "path": ".godot/imported/run.png-ff93aef92caac6a4e3ee6c22d1886dcd.ctex",
+      "offset": 28143616,
+      "size": 16918,
+      "md5": "8ad8554a2eb4d003eb6ac13314231885",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7720,
+      "path": ".godot/imported/shift_far.png-1469d028d406b78aa6ec617f5202741f.ctex",
+      "offset": 464672,
+      "size": 1412,
+      "md5": "0a40378898f315c87f61b0b8fd3a4caf",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7721,
+      "path": ".godot/imported/shift_ground.png-8b09d90cd1a1c1bf0e3003f28f6a690a.ctex",
+      "offset": 466304,
+      "size": 258,
+      "md5": "acc9861604fed3c8d5cfab190accd299",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7722,
+      "path": ".godot/imported/shift_mid.png-1f4252546157b78f35ae92c49f3d1f58.ctex",
+      "offset": 466784,
+      "size": 1400,
+      "md5": "0fa882f4b32e89cbffc83b75ee473530",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7723,
+      "path": ".godot/imported/shift_mirror.png-5a9e662e1cc9fa677bd056f3ef68708d.ctex",
+      "offset": 468400,
+      "size": 201812,
+      "md5": "c4bcf8c5205a063e34844b94dc5dc87e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 7724,
+      "path": ".godot/imported/shift_sky.png-a83ebf5c8ff25f73df1343c22281a4d8.ctex",
+      "offset": 670432,
+      "size": 2624,
+      "md5": "41c6bd69cab0c3ac0b48f62803f548af",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 8402,
+      "path": ".godot/imported/tool_axe.png-8a1eedfb114a5a035b52e38a38c02a3c.ctex",
+      "offset": 185566224,
+      "size": 268,
+      "md5": "c8dff8ac2c0a23c01726d10907eddfcb",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 8403,
+      "path": ".godot/imported/tool_pick.png-dbeb99c05138f8ea6ae13c6310c9e4ec.ctex",
+      "offset": 185566704,
+      "size": 272,
+      "md5": "893c9860a083afe8ad6f418337bf0c34",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 8404,
+      "path": ".godot/imported/tool_rod.png-6f78067138ccb57c8f86b952931d0eae.ctex",
+      "offset": 185567184,
+      "size": 274,
+      "md5": "9345ee4bfd07113f170e7bb5874db37f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 8548,
+      "path": ".godot/imported/ult_thunderhound.png-5500ba844f1a66518fefff4e0cb1e784.ctex",
+      "offset": 172968352,
+      "size": 4804,
+      "md5": "0914b4999e887c0118cd2a212cc64f0e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 8549,
+      "path": ".godot/imported/ult_thunderhound.png-9631315dd292658e87f991f10502c6c3.ctex",
+      "offset": 190854560,
+      "size": 1414,
+      "md5": "e0d0443c36236f92fd023506ec6ffe7c",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 8965,
+      "path": ".godot/imported/walk.png-054cb35e50ae59deae8bf53d53a6853e.ctex",
+      "offset": 27256528,
+      "size": 54454,
+      "md5": "cca16f496b9bbc3737c41bd10c3d1f7e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 8967,
+      "path": ".godot/imported/walk.png-074eeff42b8f8797555e2ffcb6a63355.ctex",
+      "offset": 28782016,
+      "size": 65744,
+      "md5": "9b88fb97f64f5fcf09a05e4b965fd8d5",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 8980,
+      "path": ".godot/imported/walk.png-159ffff4cf823157dce58a27c7dee0ab.ctex",
+      "offset": 28160736,
+      "size": 18744,
+      "md5": "bd9f19ce36a19bb3392f8eabc945fad0",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9001,
+      "path": ".godot/imported/walk.png-2e87b5ae0836f3175e713b38df4bf58c.ctex",
+      "offset": 76577808,
+      "size": 42588,
+      "md5": "12491d06dc8aa35d3ee16c950a48ce1d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9035,
+      "path": ".godot/imported/walk.png-6047e06591c573b51b4a51c2aa2e7ea9.ctex",
+      "offset": 27945760,
+      "size": 59040,
+      "md5": "0b22f79867ed3496fd3e2e3dcefcce4b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9054,
+      "path": ".godot/imported/walk.png-78bb374738e90958932fce4b5d345a99.ctex",
+      "offset": 76301584,
+      "size": 122184,
+      "md5": "e6b45779e5cceb445aa11402a2184e8f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9055,
+      "path": ".godot/imported/walk.png-79be20195822cc89170cac7b5a84769d.ctex",
+      "offset": 29017232,
+      "size": 21162,
+      "md5": "967e9f0a776a1b09be54d9fde397d6b6",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9070,
+      "path": ".godot/imported/walk.png-8cdcb9b66e06310d6639a2329b996e2a.ctex",
+      "offset": 27443232,
+      "size": 15580,
+      "md5": "29d3dde330454a2bc874d0e6459ec053",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9933,
+      "path": ".godot/uid_cache.bin",
+      "offset": 357820384,
+      "size": 541284,
+      "md5": "b8ba743c86a8b710265a058588c8ec38",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 9969,
+      "path": "assets/bg/shift_far.png.import",
+      "offset": 466096,
+      "size": 197,
+      "md5": "4e000ab9f95e0a94bbce1191cd25ff76",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9970,
+      "path": "assets/bg/shift_ground.png.import",
+      "offset": 466576,
+      "size": 201,
+      "md5": "b1df4e8274cada81282e3204688626e3",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9971,
+      "path": "assets/bg/shift_mid.png.import",
+      "offset": 468192,
+      "size": 198,
+      "md5": "51a5bbbd87e697f8844e4e26bf5c2b7b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9972,
+      "path": "assets/bg/shift_mirror.png.import",
+      "offset": 670224,
+      "size": 200,
+      "md5": "96f9bc224cb4aae65585acb1a8ee3ec3",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 9973,
+      "path": "assets/bg/shift_sky.png.import",
+      "offset": 673056,
+      "size": 198,
+      "md5": "ec9eaf5bc2eeddfe29fbb3ed765bef47",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10052,
+      "path": "assets/bosses/ss_assassin/attack1.png.import",
+      "offset": 27323024,
+      "size": 195,
+      "md5": "164e11c0f8c9c153d2d73f7c5c278fe9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10053,
+      "path": "assets/bosses/ss_assassin/attack2.png.import",
+      "offset": 27337840,
+      "size": 195,
+      "md5": "610c14666b62037df157ad705685deaa",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10054,
+      "path": "assets/bosses/ss_assassin/attack3.png.import",
+      "offset": 27358912,
+      "size": 195,
+      "md5": "7770aa6cb9d72fc1ba7d45a50b30ef7d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10055,
+      "path": "assets/bosses/ss_assassin/death.png.import",
+      "offset": 27376624,
+      "size": 194,
+      "md5": "f7716c2d33fa23a23dd832839fd4f8ed",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10056,
+      "path": "assets/bosses/ss_assassin/dodge.png.import",
+      "offset": 27380800,
+      "size": 194,
+      "md5": "a5005733bcc6f515fa2f7d7cc89855e9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10057,
+      "path": "assets/bosses/ss_assassin/fall.png.import",
+      "offset": 27387232,
+      "size": 193,
+      "md5": "4fa76887460ce8dccd2c72fec95deaa6",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10058,
+      "path": "assets/bosses/ss_assassin/hd/attack1.png.import",
+      "offset": 26782832,
+      "size": 196,
+      "md5": "bbb79aab41d782e852a7a4ab37af80e9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10059,
+      "path": "assets/bosses/ss_assassin/hd/attack2.png.import",
+      "offset": 26838864,
+      "size": 196,
+      "md5": "8f5475fdbd4be7d197f00491afdd42cf",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10060,
+      "path": "assets/bosses/ss_assassin/hd/attack3.png.import",
+      "offset": 26919056,
+      "size": 196,
+      "md5": "f8f2b783d9c1f240c09701116ab0941d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10061,
+      "path": "assets/bosses/ss_assassin/hd/death.png.import",
+      "offset": 26985264,
+      "size": 194,
+      "md5": "cc28e50fa20042a516c6de07d543cd45",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10062,
+      "path": "assets/bosses/ss_assassin/hd/dodge.png.import",
+      "offset": 27005616,
+      "size": 194,
+      "md5": "7fda8cf92d5c934758b2ed22dc95277b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10063,
+      "path": "assets/bosses/ss_assassin/hd/fall.png.import",
+      "offset": 27040416,
+      "size": 193,
+      "md5": "4c708f3417ed503ee7f06dfb33d08d71",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10064,
+      "path": "assets/bosses/ss_assassin/hd/hurt.png.import",
+      "offset": 27081456,
+      "size": 193,
+      "md5": "d483c1c2223e772fa6e830548f7b7018",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10065,
+      "path": "assets/bosses/ss_assassin/hd/idle.png.import",
+      "offset": 27137248,
+      "size": 192,
+      "md5": "4e33fcf7c5d7baf895d09705dfdf6424",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10066,
+      "path": "assets/bosses/ss_assassin/hd/jump.png.import",
+      "offset": 27166464,
+      "size": 193,
+      "md5": "59048b7e3bfc005e1ab494febfadab32",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10067,
+      "path": "assets/bosses/ss_assassin/hd/land.png.import",
+      "offset": 27187648,
+      "size": 192,
+      "md5": "e312f315f4395a9c892ebe6af7443506",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10068,
+      "path": "assets/bosses/ss_assassin/hd/run.png.import",
+      "offset": 27256336,
+      "size": 192,
+      "md5": "46c352be24badb88974b6052217066b4",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10069,
+      "path": "assets/bosses/ss_assassin/hd/walk.png.import",
+      "offset": 27310992,
+      "size": 193,
+      "md5": "c9c5e27ad7b093f19aa535f367aaa0c2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10070,
+      "path": "assets/bosses/ss_assassin/hurt.png.import",
+      "offset": 27398928,
+      "size": 193,
+      "md5": "5c64ed36a348e4cd4c474540a1e0c7b5",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10071,
+      "path": "assets/bosses/ss_assassin/idle.png.import",
+      "offset": 27414560,
+      "size": 192,
+      "md5": "1c94a807c436cecd4aee0c116b499bbc",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10072,
+      "path": "assets/bosses/ss_assassin/jump.png.import",
+      "offset": 27420960,
+      "size": 193,
+      "md5": "40abc63392eb60b43b8e65efdba946a6",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10073,
+      "path": "assets/bosses/ss_assassin/land.png.import",
+      "offset": 27424880,
+      "size": 193,
+      "md5": "392f75e9365d6e62f420768759297ffc",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10074,
+      "path": "assets/bosses/ss_assassin/run.png.import",
+      "offset": 27443040,
+      "size": 192,
+      "md5": "f5b2214485e7e8f1df0b44d2abb26f12",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10075,
+      "path": "assets/bosses/ss_assassin/walk.png.import",
+      "offset": 27458816,
+      "size": 193,
+      "md5": "de7f2c834bf7fc3df569ae609dc717de",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10076,
+      "path": "assets/bosses/ss_knight/attack1.png.import",
+      "offset": 28021520,
+      "size": 196,
+      "md5": "382e2f375b89c9b738c3b3c2f17ab3f9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10077,
+      "path": "assets/bosses/ss_knight/attack2.png.import",
+      "offset": 28033488,
+      "size": 196,
+      "md5": "28c71121577b2515b2abbdda74abdb1d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10078,
+      "path": "assets/bosses/ss_knight/attack3.png.import",
+      "offset": 28057408,
+      "size": 196,
+      "md5": "fa4dc51c57bba198b1d58fef70599733",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10079,
+      "path": "assets/bosses/ss_knight/death.png.import",
+      "offset": 28079008,
+      "size": 193,
+      "md5": "69712133421de7b794aaffeaa0f906f1",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10080,
+      "path": "assets/bosses/ss_knight/dodge.png.import",
+      "offset": 28085568,
+      "size": 194,
+      "md5": "c9f27deb9c88116e107312910ec85aea",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10081,
+      "path": "assets/bosses/ss_knight/fall.png.import",
+      "offset": 28094672,
+      "size": 192,
+      "md5": "3c6d52be3bfc71ae2a7e4dd9ff2c287e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10082,
+      "path": "assets/bosses/ss_knight/hd/attack1.png.import",
+      "offset": 27510992,
+      "size": 196,
+      "md5": "7f2f042b94b892d8fcb561bc44f15e72",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10083,
+      "path": "assets/bosses/ss_knight/hd/attack2.png.import",
+      "offset": 27548880,
+      "size": 196,
+      "md5": "fe344aa3f503ad025f529a4a1ffd15dc",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10084,
+      "path": "assets/bosses/ss_knight/hd/attack3.png.import",
+      "offset": 27626272,
+      "size": 196,
+      "md5": "c844d13b9108888f991f2b6cd3dd43dd",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10085,
+      "path": "assets/bosses/ss_knight/hd/death.png.import",
+      "offset": 27692832,
+      "size": 194,
+      "md5": "a0dd1627b75bbea55afbfd113e75152f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10086,
+      "path": "assets/bosses/ss_knight/hd/dodge.png.import",
+      "offset": 27713248,
+      "size": 193,
+      "md5": "b9ad33419e80f5ce9942af7c7e80ed4b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10087,
+      "path": "assets/bosses/ss_knight/hd/fall.png.import",
+      "offset": 27739456,
+      "size": 193,
+      "md5": "07cfe45e2520de6dafd7299fa7d3e74b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10088,
+      "path": "assets/bosses/ss_knight/hd/hurt.png.import",
+      "offset": 27778064,
+      "size": 193,
+      "md5": "e37a6f921016ad20f6b2bc294749816f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10089,
+      "path": "assets/bosses/ss_knight/hd/idle.png.import",
+      "offset": 27830832,
+      "size": 192,
+      "md5": "aacd5138294c603ad1bbfead0aaf48b0",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10090,
+      "path": "assets/bosses/ss_knight/hd/jump.png.import",
+      "offset": 27865728,
+      "size": 192,
+      "md5": "4dd128be6ceb67a49cae8832d5b666f6",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10091,
+      "path": "assets/bosses/ss_knight/hd/land.png.import",
+      "offset": 27888064,
+      "size": 193,
+      "md5": "09c8ca2dbd6d68d065fa026a7afba721",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10092,
+      "path": "assets/bosses/ss_knight/hd/run.png.import",
+      "offset": 27945568,
+      "size": 192,
+      "md5": "d4b38f3282a0ff3460be12a75a0fdcc9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10093,
+      "path": "assets/bosses/ss_knight/hd/walk.png.import",
+      "offset": 28004800,
+      "size": 193,
+      "md5": "84a7170905e7c5ad859a781f94d29236",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10094,
+      "path": "assets/bosses/ss_knight/hurt.png.import",
+      "offset": 28106544,
+      "size": 193,
+      "md5": "1c338aff1dae3b33b71af554da3ed99d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10095,
+      "path": "assets/bosses/ss_knight/idle.png.import",
+      "offset": 28124560,
+      "size": 193,
+      "md5": "e6f412a9f6734e2f7fa6f716282a62aa",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10096,
+      "path": "assets/bosses/ss_knight/jump.png.import",
+      "offset": 28136016,
+      "size": 192,
+      "md5": "c51b40972e86abf863a3a1b6a73a3611",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10097,
+      "path": "assets/bosses/ss_knight/land.png.import",
+      "offset": 28143408,
+      "size": 193,
+      "md5": "1dd2e2b07fa882baa9690d77f39e9f29",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10098,
+      "path": "assets/bosses/ss_knight/run.png.import",
+      "offset": 28160544,
+      "size": 191,
+      "md5": "c2f106cfe79a3dce7d52f3e988b35486",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10099,
+      "path": "assets/bosses/ss_knight/walk.png.import",
+      "offset": 28179488,
+      "size": 193,
+      "md5": "d75254b7a06e0ea54dd8e1aeccf7e68d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10100,
+      "path": "assets/bosses/ss_mage/attack1.png.import",
+      "offset": 28865504,
+      "size": 196,
+      "md5": "c78b50626ca404e5d8d17d9845f38b82",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10101,
+      "path": "assets/bosses/ss_mage/attack2.png.import",
+      "offset": 28886352,
+      "size": 195,
+      "md5": "9d56bed2be27bb510eb05c64c41adb39",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10102,
+      "path": "assets/bosses/ss_mage/attack3.png.import",
+      "offset": 28915136,
+      "size": 194,
+      "md5": "c5f6768e42b80cfbda70f425218bfdfe",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10103,
+      "path": "assets/bosses/ss_mage/death.png.import",
+      "offset": 28936016,
+      "size": 193,
+      "md5": "7334ecbdc3d56cce8541ba4a2cb2655b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10104,
+      "path": "assets/bosses/ss_mage/dodge.png.import",
+      "offset": 28942560,
+      "size": 194,
+      "md5": "9005e8cfff3f27efc188b9550d10612d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10105,
+      "path": "assets/bosses/ss_mage/fall.png.import",
+      "offset": 28948496,
+      "size": 192,
+      "md5": "e0f43a6ad8314e6dbf842886b9ff5608",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10106,
+      "path": "assets/bosses/ss_mage/hd/attack1.png.import",
+      "offset": 28250320,
+      "size": 196,
+      "md5": "a3c45fea7e5fb3fb904d889ecb1b0a0c",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10107,
+      "path": "assets/bosses/ss_mage/hd/attack2.png.import",
+      "offset": 28332528,
+      "size": 195,
+      "md5": "ef6c5a891b483c6fceb98611c7c9b58b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10108,
+      "path": "assets/bosses/ss_mage/hd/attack3.png.import",
+      "offset": 28445792,
+      "size": 196,
+      "md5": "a2a713a8341ab2fc58ea2e1c2d0d155e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10109,
+      "path": "assets/bosses/ss_mage/hd/death.png.import",
+      "offset": 28512128,
+      "size": 193,
+      "md5": "44cd0f80eef9f69c2765069cd4a64bdb",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10110,
+      "path": "assets/bosses/ss_mage/hd/dodge.png.import",
+      "offset": 28532848,
+      "size": 194,
+      "md5": "8ccf25ea534b04f4b081a813e7536ca2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10111,
+      "path": "assets/bosses/ss_mage/hd/fall.png.import",
+      "offset": 28560208,
+      "size": 192,
+      "md5": "0cf4bad30ec0343cd025cb794fc26009",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10112,
+      "path": "assets/bosses/ss_mage/hd/hurt.png.import",
+      "offset": 28598560,
+      "size": 193,
+      "md5": "ead3e8cf7fffd2930133b9dccd74d1bf",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10113,
+      "path": "assets/bosses/ss_mage/hd/idle.png.import",
+      "offset": 28665440,
+      "size": 193,
+      "md5": "2ff52f1c10eefe66806ef6012593a011",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10114,
+      "path": "assets/bosses/ss_mage/hd/jump.png.import",
+      "offset": 28706608,
+      "size": 193,
+      "md5": "7bf4391236c53ddede9d2569e6376a01",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10115,
+      "path": "assets/bosses/ss_mage/hd/land.png.import",
+      "offset": 28728560,
+      "size": 193,
+      "md5": "9ef2b601179d08d37f654f88cc3abb04",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10116,
+      "path": "assets/bosses/ss_mage/hd/run.png.import",
+      "offset": 28781824,
+      "size": 191,
+      "md5": "7d008eaf315c3064da6cb948d50be164",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10117,
+      "path": "assets/bosses/ss_mage/hd/walk.png.import",
+      "offset": 28847760,
+      "size": 193,
+      "md5": "140f37b573e6a9c57d65947dddcba150",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10118,
+      "path": "assets/bosses/ss_mage/hurt.png.import",
+      "offset": 28960592,
+      "size": 193,
+      "md5": "700a6c783a83e6f7b70a32965618a371",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10119,
+      "path": "assets/bosses/ss_mage/idle.png.import",
+      "offset": 28980560,
+      "size": 193,
+      "md5": "03463076dc8781665ca5128bc79d5231",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10120,
+      "path": "assets/bosses/ss_mage/jump.png.import",
+      "offset": 28993056,
+      "size": 193,
+      "md5": "f6e0b75de9947eaa58817b5649db3abd",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10121,
+      "path": "assets/bosses/ss_mage/land.png.import",
+      "offset": 28999504,
+      "size": 193,
+      "md5": "0b21079c5e6389ed2722914efc37fec5",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10122,
+      "path": "assets/bosses/ss_mage/run.png.import",
+      "offset": 29017040,
+      "size": 191,
+      "md5": "b72cb2a13b47deaaad8108b167a3f10d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10123,
+      "path": "assets/bosses/ss_mage/walk.png.import",
+      "offset": 29038400,
+      "size": 193,
+      "md5": "6e1acdc800389fe51c62a1c4b582d4e4",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10703,
+      "path": "assets/enemies/hellhound_ult/attack.png.import",
+      "offset": 76463088,
+      "size": 194,
+      "md5": "4291ca11efb50b4c166cc56fbb48c86c",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10704,
+      "path": "assets/enemies/hellhound_ult/death.png.import",
+      "offset": 76476608,
+      "size": 194,
+      "md5": "269699a2a98f301730df96aec52f0cd5",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10705,
+      "path": "assets/enemies/hellhound_ult/hd/attack.png.import",
+      "offset": 75972416,
+      "size": 194,
+      "md5": "365d14f7bd1d3cd3407936be4baea997",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10706,
+      "path": "assets/enemies/hellhound_ult/hd/death.png.import",
+      "offset": 76011760,
+      "size": 194,
+      "md5": "b89f6ef20a86cbcf62eb7e32bba2ae5a",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10707,
+      "path": "assets/enemies/hellhound_ult/hd/hurt.png.import",
+      "offset": 76069376,
+      "size": 193,
+      "md5": "eed0247f4c17ed6598f3628267cab815",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10708,
+      "path": "assets/enemies/hellhound_ult/hd/idle.png.import",
+      "offset": 76178992,
+      "size": 193,
+      "md5": "cde5ee05069818dfd3debaad0d930f69",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10709,
+      "path": "assets/enemies/hellhound_ult/hd/run.png.import",
+      "offset": 76301392,
+      "size": 191,
+      "md5": "4520d744af2748ba1c54eb021b83fda9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10710,
+      "path": "assets/enemies/hellhound_ult/hd/walk.png.import",
+      "offset": 76423776,
+      "size": 192,
+      "md5": "4e32e43a8bc462201122b6d1066dc53b",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10711,
+      "path": "assets/enemies/hellhound_ult/hurt.png.import",
+      "offset": 76495632,
+      "size": 192,
+      "md5": "8363151b081309be79a82896f89d97ac",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10712,
+      "path": "assets/enemies/hellhound_ult/idle.png.import",
+      "offset": 76534816,
+      "size": 193,
+      "md5": "811e6084f2b6f6ca4d470bfd6855cb75",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10713,
+      "path": "assets/enemies/hellhound_ult/run.png.import",
+      "offset": 76577616,
+      "size": 191,
+      "md5": "6e47900daece1a72b836e8e722e5f442",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 10714,
+      "path": "assets/enemies/hellhound_ult/walk.png.import",
+      "offset": 76620400,
+      "size": 192,
+      "md5": "807cb15c4073a590c3bfa8d611fd4900",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13565,
+      "path": "assets/hd/icons/minion/ult_thunderhound.png.import",
+      "offset": 172973168,
+      "size": 205,
+      "md5": "447fa356101c7900ec63398cdd86c564",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13834,
+      "path": "assets/hd/icons/ui/mat_uber_key.png.import",
+      "offset": 178201712,
+      "size": 200,
+      "md5": "2778888d35d47bf33b726b02bfc930fb",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13877,
+      "path": "assets/hd/icons/ui/pouch_uber_key.png.import",
+      "offset": 178675472,
+      "size": 203,
+      "md5": "a6bca409a41c191e6727996840ebbc04",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13882,
+      "path": "assets/hd/icons/ui/pouch_urp_any.png.import",
+      "offset": 178690832,
+      "size": 201,
+      "md5": "1b1f7d35890d0f5a352ec5ef3a0f2e04",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13883,
+      "path": "assets/hd/icons/ui/pouch_urp_belt.png.import",
+      "offset": 178694800,
+      "size": 203,
+      "md5": "2fb2a6a523184259d3588c697a4c4ee6",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13884,
+      "path": "assets/hd/icons/ui/pouch_urp_boots.png.import",
+      "offset": 178698896,
+      "size": 203,
+      "md5": "6197489cf81d8c8cd66b70318e757b18",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13885,
+      "path": "assets/hd/icons/ui/pouch_urp_chest.png.import",
+      "offset": 178704032,
+      "size": 204,
+      "md5": "8f2ea5adf7ea23e79e2f62501af9705f",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13886,
+      "path": "assets/hd/icons/ui/pouch_urp_gloves.png.import",
+      "offset": 178708720,
+      "size": 205,
+      "md5": "c24afa147dc6ffd15709fcc863464375",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13887,
+      "path": "assets/hd/icons/ui/pouch_urp_helm.png.import",
+      "offset": 178712592,
+      "size": 203,
+      "md5": "cfc108e38d7ff4e639e18b75383ee9f0",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13888,
+      "path": "assets/hd/icons/ui/pouch_urp_necklace.png.import",
+      "offset": 178717664,
+      "size": 206,
+      "md5": "f8d6be00eb0b4f1df1a5f5834faf1253",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13889,
+      "path": "assets/hd/icons/ui/pouch_urp_pants.png.import",
+      "offset": 178722560,
+      "size": 204,
+      "md5": "9fcaef59157d956feb3e1a58caa184dd",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13890,
+      "path": "assets/hd/icons/ui/pouch_urp_ring.png.import",
+      "offset": 178727136,
+      "size": 203,
+      "md5": "ba9ca1c6f76513f167c291776044c30d",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13891,
+      "path": "assets/hd/icons/ui/pouch_urp_shoulders.png.import",
+      "offset": 178732320,
+      "size": 208,
+      "md5": "8cdb971e9211e94f5e6c9b863827d007",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 13892,
+      "path": "assets/hd/icons/ui/pouch_urp_weapon.png.import",
+      "offset": 178736208,
+      "size": 205,
+      "md5": "ec8fa6aeaea6e276b1e258a67663be41",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 14730,
+      "path": "assets/held/tool_axe.png.import",
+      "offset": 185566496,
+      "size": 197,
+      "md5": "f12aac3c4b2880b7d5af4903dc506d44",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 14731,
+      "path": "assets/held/tool_pick.png.import",
+      "offset": 185566976,
+      "size": 197,
+      "md5": "1e2bdb145313c2bd984d6e342d5e4744",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 14732,
+      "path": "assets/held/tool_rod.png.import",
+      "offset": 185567472,
+      "size": 197,
+      "md5": "2437681bd6d3b8c8fc9930b2bc8e3633",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 16832,
+      "path": "assets/icons/minion/ult_thunderhound.png.import",
+      "offset": 190855984,
+      "size": 205,
+      "md5": "2ccaae21944c89ee5dea15142648f85c",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17107,
+      "path": "assets/icons/ui/mat_uber_key.png.import",
+      "offset": 191709664,
+      "size": 201,
+      "md5": "ffb1e74ed66c86071d5c6c4c3dea99c6",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17151,
+      "path": "assets/icons/ui/pouch_uber_key.png.import",
+      "offset": 191800528,
+      "size": 203,
+      "md5": "675ff99b1f33d3b3d30eddbf62df01d9",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17156,
+      "path": "assets/icons/ui/pouch_urp_any.png.import",
+      "offset": 191808720,
+      "size": 202,
+      "md5": "91fc6caa4afcc7d1d5354e61476ce218",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17157,
+      "path": "assets/icons/ui/pouch_urp_belt.png.import",
+      "offset": 191810960,
+      "size": 202,
+      "md5": "78075394f1b5a95bb81cdc3e6c97ad59",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17158,
+      "path": "assets/icons/ui/pouch_urp_boots.png.import",
+      "offset": 191813248,
+      "size": 204,
+      "md5": "d7292de8158d229be6fd46f1f853c7c2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17159,
+      "path": "assets/icons/ui/pouch_urp_chest.png.import",
+      "offset": 191815744,
+      "size": 204,
+      "md5": "8cc0e36a35b113c5113065452c1dc922",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17160,
+      "path": "assets/icons/ui/pouch_urp_gloves.png.import",
+      "offset": 191818192,
+      "size": 205,
+      "md5": "2f6721d4e176f4b38eda6ca3a3a4447e",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17161,
+      "path": "assets/icons/ui/pouch_urp_helm.png.import",
+      "offset": 191820448,
+      "size": 202,
+      "md5": "fca24e222cb176384d73333445f0a4cb",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17162,
+      "path": "assets/icons/ui/pouch_urp_necklace.png.import",
+      "offset": 191822976,
+      "size": 207,
+      "md5": "f3150fdc86d94bd7a85c7e10dbda3543",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17163,
+      "path": "assets/icons/ui/pouch_urp_pants.png.import",
+      "offset": 191825424,
+      "size": 203,
+      "md5": "f6578e012afd0e08be19d9839ec2ecdb",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17164,
+      "path": "assets/icons/ui/pouch_urp_ring.png.import",
+      "offset": 191827904,
+      "size": 203,
+      "md5": "719cf614f7fd4d01d4d6e6c1c1b9a11a",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17165,
+      "path": "assets/icons/ui/pouch_urp_shoulders.png.import",
+      "offset": 191830400,
+      "size": 208,
+      "md5": "10f4e8b19aae6d0a88af7f50875cb5c2",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 17166,
+      "path": "assets/icons/ui/pouch_urp_weapon.png.import",
+      "offset": 191832640,
+      "size": 205,
+      "md5": "b227f7c929c1c09c304aa37f1826c8af",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 19878,
+      "path": "core/bless_data.gdc",
+      "offset": 329590000,
+      "size": 27347,
+      "md5": "d1929622a7abe85e1fd6d01d92a8589a",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19882,
+      "path": "core/cube_data.gdc",
+      "offset": 329618960,
+      "size": 5720,
+      "md5": "8de1463c6c1e77b03738e07bd6fa9080",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19884,
+      "path": "core/defs.gdc",
+      "offset": 329624688,
+      "size": 39570,
+      "md5": "15c584b3f11fe3ece9e28536c5c1b0eb",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19886,
+      "path": "core/desk_data.gdc",
+      "offset": 329664272,
+      "size": 24345,
+      "md5": "cc0060e0c4cb0e2d97816758286ef383",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19890,
+      "path": "core/endless_data.gdc",
+      "offset": 329697328,
+      "size": 5164,
+      "md5": "e379f8741193290309cc3a0735dd597a",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19892,
+      "path": "core/forge_data.gdc",
+      "offset": 329702496,
+      "size": 13068,
+      "md5": "556294b4e0b23fd1d21a1489ee79610d",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19896,
+      "path": "core/items.gdc",
+      "offset": 329719440,
+      "size": 41574,
+      "md5": "be01eb43777237208c1becd983e35a63",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19898,
+      "path": "core/kit_data.gdc",
+      "offset": 329761024,
+      "size": 606743,
+      "md5": "3acb563e8899e69e260d2977e556ca4e",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19900,
+      "path": "core/kon_data.gdc",
+      "offset": 330367776,
+      "size": 34336,
+      "md5": "d9c45454b5a795c66d5ed40e18598661",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19904,
+      "path": "core/loot_filter.gdc",
+      "offset": 330409472,
+      "size": 13811,
+      "md5": "3e5b72521dcd592d8cd2ad9e0b497ba9",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19906,
+      "path": "core/minion_data.gdc",
+      "offset": 330423296,
+      "size": 17027,
+      "md5": "2d30ac3a4f5d0d69325d044764e107f7",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19920,
+      "path": "core/sim.gdc",
+      "offset": 330498224,
+      "size": 383827,
+      "md5": "cb3b262034052fc66b0af44a0d74529d",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19928,
+      "path": "core/uber_data.gdc",
+      "offset": 331382192,
+      "size": 1768,
+      "md5": "0b49694f8ca78b0a9689ba8ebcad3f33",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19934,
+      "path": "game/actor.gdc",
+      "offset": 331536816,
+      "size": 29169,
+      "md5": "6e87f9be8db328d3b6ffe377b5e5166c",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19939,
+      "path": "game/art.gdc",
+      "offset": 331608512,
+      "size": 11601,
+      "md5": "951e377b25976da7db3ec8fb14117157",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19944,
+      "path": "game/combat_log.gdc",
+      "offset": 331635008,
+      "size": 12110,
+      "md5": "11bc9db82d65bb7e06cd87e259214e9c",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19948,
+      "path": "game/cube_view.gdc",
+      "offset": 331650320,
+      "size": 49295,
+      "md5": "5189712f4bb5a786b6f4a0688a6401c9",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19960,
+      "path": "game/guide_data.gdc",
+      "offset": 331772528,
+      "size": 36946,
+      "md5": "3d51d241cdccd042c1b9a97241f51e00",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19964,
+      "path": "game/held_data.gdc",
+      "offset": 331827712,
+      "size": 11792,
+      "md5": "393489edf7ef7baae1524e0d60a7e90a",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19966,
+      "path": "game/hud.gdc",
+      "offset": 331839504,
+      "size": 116817,
+      "md5": "658f0740113d67db4ca988df8a43df32",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19968,
+      "path": "game/i18n.gdc",
+      "offset": 331956336,
+      "size": 127286,
+      "md5": "89fbdb5fc2614aa96f0ac61a9fd88d71",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19976,
+      "path": "game/log_view.gdc",
+      "offset": 332103568,
+      "size": 20196,
+      "md5": "4b87255aed8282a609ebed347e732924",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19978,
+      "path": "game/loot_filter_view.gdc",
+      "offset": 332123776,
+      "size": 33492,
+      "md5": "e9c851eff296a9c8fd65df15fcf9ccb2",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19980,
+      "path": "game/main.gdc",
+      "offset": 332157280,
+      "size": 89106,
+      "md5": "8ca5e5fd5e8a6d3c49e0e9e6d4b4afeb",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19987,
+      "path": "game/menu.gdc",
+      "offset": 332308320,
+      "size": 643323,
+      "md5": "09f24f07dd1326ef2cbd6d143af6e862",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20001,
+      "path": "game/patch_notes.gdc",
+      "offset": 332996032,
+      "size": 12254,
+      "md5": "aa22e3e9e4ff81eadaff598a627aa960",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20018,
+      "path": "game/shift_fx.gd.remap",
+      "offset": 357733696,
+      "size": 40,
+      "md5": "229cc234f2aaf20fecc1533904868271",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 20019,
+      "path": "game/shift_fx.gdc",
+      "offset": 333131232,
+      "size": 5053,
+      "md5": "627df8fb882afc89a6025b37d3b77bae",
+      "flags": 0,
+      "change": "added"
+    },
+    {
+      "index": 20051,
+      "path": "game/stage_map.gdc",
+      "offset": 333326992,
+      "size": 50901,
+      "md5": "476938165eed35c0d5874d05a7dd735a",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20065,
+      "path": "game/trade_view.gdc",
+      "offset": 333448016,
+      "size": 81497,
+      "md5": "bb5c6a5d12408bffc4462bbb7554cf31",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20075,
+      "path": "game/ui_theme.gdc",
+      "offset": 333586256,
+      "size": 32251,
+      "md5": "6637eba9ef6e0634b9584e793608cd3b",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20079,
+      "path": "game/world.gdc",
+      "offset": 333622944,
+      "size": 179703,
+      "md5": "12c4845762a69964b95cfc859a46c918",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20086,
+      "path": "lang/de.json",
+      "offset": 333813856,
+      "size": 874832,
+      "md5": "4e4bec1d3c48cf6b9d4864ce310be508",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20087,
+      "path": "lang/en_src.json",
+      "offset": 334688688,
+      "size": 666521,
+      "md5": "2ec23773a7ca9be97a2257def5884d98",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20088,
+      "path": "lang/es-419.json",
+      "offset": 335355216,
+      "size": 879412,
+      "md5": "19d904c60febe9ba5ec79d8e97a9d963",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20089,
+      "path": "lang/es.json",
+      "offset": 336234640,
+      "size": 879274,
+      "md5": "aff47f39cca290ee86a076cb44870216",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20090,
+      "path": "lang/fr.json",
+      "offset": 337113920,
+      "size": 899292,
+      "md5": "0faff3cfab6172e5fef35665cc949041",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20091,
+      "path": "lang/id.json",
+      "offset": 338013216,
+      "size": 851405,
+      "md5": "c7514c15b13b58a241065e0e4afbf3b4",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20092,
+      "path": "lang/ja.json",
+      "offset": 338864624,
+      "size": 934723,
+      "md5": "4676f09a0f1f2e92e7705d4ea4a03888",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20093,
+      "path": "lang/ko.json",
+      "offset": 339799360,
+      "size": 901954,
+      "md5": "b0ed853484883f72281a25fe7bacaac1",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20094,
+      "path": "lang/pl.json",
+      "offset": 340701328,
+      "size": 870140,
+      "md5": "2f542b1c67fa09b87004f2ed90ceab69",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20095,
+      "path": "lang/pt-BR.json",
+      "offset": 341571472,
+      "size": 862239,
+      "md5": "b97dca881a34b9ef882de838d9b25ca0",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20096,
+      "path": "lang/ru.json",
+      "offset": 342433712,
+      "size": 1159757,
+      "md5": "0539a80382ffab082af41a4d6a61f243",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20097,
+      "path": "lang/th.json",
+      "offset": 343593472,
+      "size": 1407278,
+      "md5": "fa4230e7081791ed951a97ece26bfe28",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20098,
+      "path": "lang/tr.json",
+      "offset": 345000752,
+      "size": 859409,
+      "md5": "4b761ef30341cf56d2b79d504dda751d",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20099,
+      "path": "lang/vi.json",
+      "offset": 345860176,
+      "size": 927763,
+      "md5": "050ad6bb28fedb0d632db4bead6d9e5c",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20100,
+      "path": "lang/zh-CN.json",
+      "offset": 346787952,
+      "size": 804496,
+      "md5": "77300ac630b0f6c30b0a64ea03a54e74",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20101,
+      "path": "lang/zh-TW.json",
+      "offset": 347592448,
+      "size": 804529,
+      "md5": "f6f0a2fe64187a87da609b9e5ac20ef0",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20103,
+      "path": "steam/itemdefs.json",
+      "offset": 348554464,
+      "size": 9175841,
+      "md5": "7f47400d2dac5e682a3ad989f040c41b",
+      "flags": 0,
+      "change": "changed"
+    }
+  ],
+  "removed": []
+}

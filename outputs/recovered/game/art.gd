@@ -4,6 +4,7 @@ extends RefCounted
 
 const ACTOR_SCALE: = 1.0
 const BOSS_MAX_HEIGHT: = 132.0
+const SHIFT_SCALE: = 1.45
 
 
 
@@ -49,6 +50,16 @@ const THEMES: = {
 		], 
 		"ground": "uber_ground", "under": Color("0a0410"), 
 	}, 
+
+	"shift": {
+		"layers": [
+			{"tex": "shift_sky", "par": 0.02, "bottom": 40, "scale": 2.0}, 
+			{"tex": "shift_far", "par": 0.12, "bottom": 26, "scale": 2.0, "lights": [[28, 22], [84, 33], [140, 22], [196, 33]]}, 
+			{"tex": "shift_mirror", "par": 0.003, "bottom": 16, "scale": 2.0, "once": 0.5, "frames": 24, "fps": 6.0, "core_y": 58}, 
+			{"tex": "shift_mid", "par": 0.4, "bottom": 12, "scale": 2.0, "lights": [[132, 43], [10, 43]], "flame": true}, 
+		], 
+		"ground": "shift_ground", "under": Color("06030e"), 
+	}, 
 }
 
 
@@ -64,6 +75,7 @@ const ZONE_ART: = {
 	"keep": {"theme": "town", "tint": Color(0.5, 0.62, 0.54)}, 
 	"void": {"theme": "caves", "tint": Color(0.3, 0.26, 0.42)}, 
 	"uber": {"theme": "uber", "tint": Color(1, 1, 1)}, 
+	"shift": {"theme": "shift", "tint": Color(1, 1, 1)}, 
 }
 
 static var _frames: = {}
@@ -309,6 +321,9 @@ static func actor_db(key: String) -> Dictionary:
 	if OWN_ACTORS.has(key):
 		return OWN_ACTORS[key]
 
+	if key.begins_with("bosses/ss_"):
+		return AnimDB.ACTORS["chars/" + key.get_file().trim_prefix("ss_")]
+
 	if not AnimDB.ACTORS.has(key) and key.begins_with("skins/"):
 		return AnimDB.ACTORS["chars/" + key.get_file()]
 	return AnimDB.ACTORS[key]
@@ -353,7 +368,7 @@ static func frames(key: String) -> SpriteFrames:
 
 
 static func actor_key(e: Dictionary) -> String:
-	if e.has("ub") and UberData.BOSSES.has(str(e["ub"])):
+	if e.has("ub") and UberData.BOSSES.has(str(e["ub"])) and str(UberData.BOSSES[str(e["ub"])].get("kind", "")) != "shift":
 		return str(UberData.BOSSES[str(e["ub"])]["sprite"])
 	return str(Defs.MOBS[str(e["t"])]["sprite"])
 
@@ -375,5 +390,7 @@ static func mob_scale(e: Dictionary) -> float:
 		sc *= 1.1
 	if e.has("tr"):
 		sc *= float(Defs.CHAMP_SIZE_PCT) / 100.0
-	var box: Array = AnimDB.ACTORS[key]["_box"]
+	var box: Array = actor_db(key)["_box"]
+	if Defs.MOBS[str(e["t"])].has("nobest"):
+		return sc * SHIFT_SCALE
 	return minf(sc, BOSS_MAX_HEIGHT / (float(box[3]) - float(box[1])))

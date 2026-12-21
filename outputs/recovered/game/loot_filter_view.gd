@@ -196,6 +196,10 @@ static func summary(r: Dictionary) -> String:
 		parts.append(L.t("lf_sum_shiny") if int(r["sh"]) == 1 else L.t("lf_sum_notshiny"))
 	if int(r.get("pl", -1)) >= 0:
 		parts.append(L.t("lf_sum_plus") if int(r["pl"]) == 1 else L.t("lf_sum_notplus"))
+	if int(r.get("ue", -1)) >= 0:
+		parts.append(L.t("lf_sum_ue") if int(r["ue"]) == 1 else L.t("lf_sum_notue"))
+	if int(r.get("tn", 0)) > 0:
+		parts.append(L.t("lf_sum_tn", [int(r["tn"]), int(r.get("tt", 1))]))
 	if int(r.get("u0", 0)) > 0 or int(r.get("u1", 0)) > 0:
 		parts.append("+%d–+%d" % [int(r["u0"]), int(r["u1"])] if int(r.get("u0", 0)) > 0 and int(r.get("u1", 0)) > 0 else ("+%d+" % int(r["u0"]) if int(r.get("u0", 0)) > 0 else "≤ +%d" % int(r["u1"])))
 	match int(r["so"]):
@@ -539,15 +543,15 @@ class Editor extends Control:
 			var cw: float = (w - 146.0) / 9.0 if ri > 0 else 110.0
 			for ci in row.size():
 				var sl: String = str(row[ci])
-				_chip(Rect2(130 + ci * cw, y + ri * 28, cw - 4, 24), LootFilterView.slot_label(sl), Color("e9b85a"), str(r["sl"]) == sl, "slot", sl, 11)
-		y += 3 * 28 + 10
+				_chip(Rect2(130 + ci * cw, y + ri * 27, cw - 4, 24), LootFilterView.slot_label(sl), Color("e9b85a"), str(r["sl"]) == sl, "slot", sl, 11)
+		y += 3 * 27 + 6
 
 		_label(y, "lf_rarity")
 		_chip(Rect2(130, y, 96, 24), L.t("lf_any"), Color("c9c2b4"), int(r["rm"]) == 0, "rar_any", null, 11)
 		var rw: float = (w - 16.0 - 230.0) / LootFilter.RAR_BITS
 		for b in LootFilter.RAR_BITS:
 			_chip(Rect2(230 + b * rw, y, rw - 4, 24), L.t(LootFilterView.RAR_NAMES[b]), UITheme.RARITY[b], (int(r["rm"]) & (1 << b)) != 0, "rar", b, 11)
-		y += 34
+		y += 30
 
 		_label(y, "lf_il")
 		for k in 2:
@@ -564,7 +568,7 @@ class Editor extends Control:
 				le.text = str(int(r[key])) if int(r[key]) > 0 else ""
 			_chip(Rect2(x0 + 172, y, 26, 24), "+", Color("c9c2b4"), false, "il", [key, 1], 13)
 			_chip(Rect2(x0 + 200, y, 26, 24), "»", Color("c9c2b4"), false, "il", [key, 10], 13)
-		y += 34
+		y += 30
 
 		_label(y, "lf_sock")
 		var so_opts: Array = [[-1, L.t("lf_any")], [0, L.t("lf_none")], [1, "1+"], [2, "2+"], [3, "3+"]]
@@ -591,8 +595,24 @@ class Editor extends Control:
 			UITheme.draw_fit(self, UITheme.font_bold, Vector2(ux + 71, y + 17), ("+%d" % uv) if uv > 0 else L.t("lf_off"), HORIZONTAL_ALIGNMENT_CENTER, 44, 12, Color.WHITE if uv > 0 else UITheme.TEXT_DIM)
 			_chip(Rect2(ux + 118, y, 26, 24), "+", Color("ff8a5a"), false, "upr", [ukey, 1], 13)
 		y += 26
-		UITheme.draw_fit(self, UITheme.font_body, Vector2(130, y + 13), L.t("lf_plus_note"), HORIZONTAL_ALIGNMENT_LEFT, w - 146, 11, UITheme.TEXT_DIM)
-		y += 36
+
+		var pnote: String = L.t("lf_plus_note")
+		if int(r.get("sh", -1)) == 1 and int(r.get("pl", -1)) == 1:
+			pnote = L.t("lf_both_note")
+		UITheme.draw_fit(self, UITheme.font_body, Vector2(130, y + 11), pnote, HORIZONTAL_ALIGNMENT_LEFT, w - 146, 11, UITheme.GOLD if pnote != L.t("lf_plus_note") else UITheme.TEXT_DIM)
+		y += 20
+
+		_label(y, "lf_ue")
+		for i5 in 3:
+			_chip(Rect2(130 + i5 * 56, y, 52, 24), L.t(str(tri[i5][1])), UITheme.UBER_RARE, int(r.get("ue", -1)) == int(tri[i5][0]), "ue", int(tri[i5][0]), 11)
+		UITheme.draw_fit(self, UITheme.caps_font(), Vector2(306, y + 17), L.t("lf_tn").to_upper(), HORIZONTAL_ALIGNMENT_LEFT, 92, 11, UITheme.GOLD)
+		var tn_opts: Array = [0, 1, 2, 3, 4]
+		for i6 in tn_opts.size():
+			_chip(Rect2(400 + i6 * 34, y, 31, 24), L.t("lf_off") if i6 == 0 else "%d+" % int(tn_opts[i6]), Color("e9b85a"), int(r.get("tn", 0)) == int(tn_opts[i6]), "tn", int(tn_opts[i6]), 11)
+		for i7 in 3:
+			var ttc: Color = Color(str(LootFilterView.TIER_COLS[i7]))
+			_chip(Rect2(574 + i7 * 32, y, 29, 24), "T%d" % i7, ttc, int(r.get("tt", 1)) == i7, "tt", i7, 11)
+		y += 32
 
 		_label(y, "lf_values")
 		var st: Array = r["st"]
@@ -841,9 +861,20 @@ class Editor extends Control:
 				r["sh"] = int(v)
 			"pl":
 				r["pl"] = int(v)
+				if int(v) >= 0:
+					r["u0"] = 0
+					r["u1"] = 0
 			"upr":
 				var uk: String = str(v[0])
 				r[uk] = clampi(int(r.get(uk, 0)) + int(v[1]), 0, LootFilter.UP_MAX)
+				if int(r.get("u0", 0)) > 0 or int(r.get("u1", 0)) > 0:
+					r["pl"] = -1
+			"ue":
+				r["ue"] = int(v)
+			"tn":
+				r["tn"] = int(v)
+			"tt":
+				r["tt"] = int(v)
 			"tpick":
 				var tk2: Array = r.get("ki", [])
 				if str(v) in tk2:

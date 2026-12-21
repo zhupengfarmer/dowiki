@@ -1418,6 +1418,8 @@ var _stand_box: Panel
 var standing: = {}
 signal standing_pick
 var _boss_box: Control
+var _aegis_bar: Bar
+var _aegis_t: Label
 var _boss_name: Label
 var _boss_bar: Bar
 var _loot: LootBtn
@@ -1686,6 +1688,20 @@ func _ready() -> void :
 	_boss_bar.position = Vector2(0, 22)
 	_boss_bar.size = Vector2(380, 16)
 	_boss_box.add_child(_boss_bar)
+	_aegis_bar = Bar.new()
+	_aegis_bar.sheen = true
+	_aegis_bar.sheen_every = 1.6
+	_aegis_bar.fill = Color("8a5cff")
+	_aegis_bar.position = Vector2(30, 42)
+	_aegis_bar.size = Vector2(320, 14)
+	_aegis_bar.hide()
+	_boss_box.add_child(_aegis_bar)
+	_aegis_t = UITheme.outline(UITheme.label("", 14, Color("e2ccff"), true), 4)
+	_aegis_t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aegis_t.position = Vector2(0, 58)
+	_aegis_t.size = Vector2(380, 18)
+	_aegis_t.hide()
+	_boss_box.add_child(_aegis_t)
 	_boss_box.hide()
 
 
@@ -2319,6 +2335,8 @@ func apply_events(events: Array) -> void :
 			"stone":
 				toast(L.t("stone_found", [L.t("stone_gleam", [L.stone_name(str(ev["id"]))]) if int(ev.get("gq", 0)) > 0 else L.stone_name(str(ev["id"]))]), 
 					UITheme.GOLD if int(ev.get("gq", 0)) > 0 else UITheme.TEXT)
+			"ukey_out":
+				toast(L.t("msg_ukey_out"), UITheme.UBER_RARE.lightened(0.2))
 			"phoenix":
 				toast(L.t("msg_phoenix"), UITheme.ELITE)
 			"elixir":
@@ -2382,7 +2400,11 @@ func apply_events(events: Array) -> void :
 			"kon":
 				toast(L.t("msg_kon", [L.x(str(KonData.ITEMS[str(ev["id"])]["name"]))]), UITheme.KON, HINT_MS)
 			"pouch":
-				toast(L.t("msg_pouch", [L.t("pouch_" + str(ev["id"]))]), UITheme.RARITY[clampi(int(ev.get("rar", 2)), 0, UITheme.RARITY.size() - 1)], HINT_MS)
+				var pmk: Dictionary = Items.make_pouch(str(ev["id"]))
+				toast(L.t("msg_pouch", [L.item_name(pmk)]), UITheme.item_color(pmk) if Items.is_ultimate(pmk) else UITheme.RARITY[clampi(int(ev.get("rar", 2)), 0, UITheme.RARITY.size() - 1)], HINT_MS)
+			"uprint":
+				var upi: Variant = sim.find_item(int(ev.get("id", -1)))
+				toast(L.t("msg_uprint", [L.item_name(upi) if upi != null else L.t("rar_uber_rare")]), UITheme.UBER_RARE, HINT_MS)
 			"pouch_sum":
 				toast(L.t("pouch_sum_title", [int(ev.get("n", 0))]), UITheme.GOLD)
 			"pouch_open":
@@ -2616,8 +2638,8 @@ func refresh() -> void :
 	if endless:
 
 		var en: int = int(st["endless"])
-		_zone.text = L.t("endless")
-		_zone.add_theme_color_override("font_color", UITheme.ENDLESS)
+		_zone.text = L.t("uber_endless") if EndlessData.is_uber(en) else L.t("endless")
+		_zone.add_theme_color_override("font_color", UITheme.endless_col(en))
 		_wave.text = L.t("endless_done", [en]) if cleared else L.t("endless_wave", [en, wave, waves])
 		_stage.text = "E-%d" % en
 		_inf.visible = not sim.endless_mods().is_empty()
@@ -2647,7 +2669,7 @@ func refresh() -> void :
 			mod_tips.append("%s: %s" % [L.t("curse_" + sim.endless_curse()), L.t("curse_tip", [_curse_text(sim)])])
 		_inf.text = " · ".join(PackedStringArray(mod_names))
 		_inf.position = Vector2(12.0 + wave_we + 12.0, 29.0)
-		_inf.add_theme_color_override("font_color", UITheme.ENDLESS)
+		_inf.add_theme_color_override("font_color", UITheme.endless_col(int(st.get("endless", 0))))
 		_inf.tooltip_text = L.t("endless_mods_tip") + "\n" + "\n".join(PackedStringArray(mod_tips))
 	elif _inf.visible:
 		var wave_w: float = UITheme.font_body.get_string_size(_wave.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
@@ -2847,7 +2869,7 @@ func refresh() -> void :
 	var top: Dictionary = {}
 	var top_rank: = 0
 	for e: Dictionary in st["enemies"]:
-		if int(e["hp"]) <= 0:
+		if int(e["hp"]) <= 0 or e.get("dorm", false):
 			continue
 
 		var rank: int = 3 if e["boss"] else (2 if e.get("mini", false) else (1 if e.get("cb", false) else 0))
@@ -2867,6 +2889,16 @@ func refresh() -> void :
 		_boss_name.add_theme_color_override("font_color", UITheme.GOLD if top_rank == 3 and not top.get("cb", false) else bar_col.lightened(0.35))
 		_boss_bar.fill = bar_col
 		_boss_bar.set_value(float(top["hp"]) / float(top["mhp"]), "%s / %s" % [L.short(int(top["hp"])), L.short(int(top["mhp"]))])
+
+	var aegis: bool = top_rank > 0 and int(top.get("ssh", 0)) > 0
+	_aegis_bar.visible = aegis
+	_aegis_t.visible = aegis
+	if aegis:
+		var left: float = sim.shift_aegis_left()
+		_aegis_bar.fill = Color("8a5cff") if left > 15.0 else Color("ff4a6a")
+		_aegis_bar.set_value(float(top["ssh"]) / float(maxi(1, int(top.get("sshm", 1)))), "%s / %s" % [L.short(int(top["ssh"])), L.short(int(top.get("sshm", 1)))])
+		_aegis_t.text = L.t("ss_aegis_bar", [ceili(left)])
+		_aegis_t.add_theme_color_override("font_color", Color("e2ccff") if left > 15.0 else Color("ff7a8a"))
 
 
 

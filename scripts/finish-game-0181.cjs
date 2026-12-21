@@ -1,0 +1,44 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=require('./env.cjs').setup(),site=path.join(root,'outputs/攻略站'),version='1.24.0',game='0.53.181';
+function saveJSON(file,data){fs.writeFileSync(path.join(root,file),JSON.stringify(data,null,2)+'\n');}
+for(const file of ['package.json','outputs/攻略站统计服务/package.json']){const p=JSON.parse(fs.readFileSync(path.join(root,file)));p.version=version;saveJSON(file,p);}
+const lock=JSON.parse(fs.readFileSync(path.join(root,'package-lock.json')));lock.version=version;lock.packages[''].version=version;saveJSON('package-lock.json',lock);
+const versions=JSON.parse(fs.readFileSync(path.join(root,'VERSIONS.json')));Object.assign(versions,{siteVersion:version,gameVersion:game,engineVersion:version});saveJSON('VERSIONS.json',versions);
+const replace=(s,a,b)=>{if(!s.includes(a))throw Error('Missing anchor '+a);return s.replace(a,b);};
+for(const locale of ['','en']){
+ const en=locale==='en',dir=path.join(site,locale),T=(z,e)=>en?e:z;
+ const source=path.join(dir,'site.js');let s=fs.readFileSync(source,'utf8');
+ if(!s.includes('/* SHAPESHIFTER_0181 */')){
+  s=s.replace(/^function endgameLinks\(\).*$/m,line=>line.replace(/1[–—-]2000/g,'1–6000').replace('每日原初纹章 · 阶段首领战','每日挑战 · 变形者钥匙战').replace('Daily Primal Sigil · phased boss fight','Daily challenge · Shapeshifter key fight'));
+  s=s.replace(/^function endlessPage\(\).*$/m,line=>line.replaceAll('1–2000','1–6000').replaceAll('2,000','6,000').replace('max="2000"','max="6000"').replace('[1,50,70,71,150,300,301,700,1400,2000]','[1,500,2000,4000,4001,4500,5000,5500,6000]').replace('1／50／150／700／1400 层起，分别带 1／2／3／4／5 条词缀。','1／50／150／700／1400／2000 层起，分别带 1／2／3／4／5／6 条词缀。').replace('From layers 1 / 50 / 150 / 700 / 1400, gain 1 / 2 / 3 / 4 / 5 modifiers.','From stages 1 / 50 / 150 / 700 / 1400 / 2000, gain 1 / 2 / 3 / 4 / 5 / 6 modifiers.'));
+  s=s.replace(/^async function updateEndgameLayer\(\).*$/m,line=>line.replace('Math.min(2000,','Math.min(6000,').replace('layer===2000','layer===6000'));
+  s=s.replace(/^function uberPage\(\).*$/m,line=>line.replace('血月通关后的每日首领挑战。当前开放至尊虚空吞噬者。','血月通关后挑战至尊虚空吞噬者与变形者；入场和奖励分别计算。').replace('入场钥匙\',\'不消耗','虚空吞噬者钥匙\',\'不消耗').replace('每日成功次数\',\'每账号 1 次','虚空吞噬者每日\',\'每账号 1 次').replace('当前开放至尊虚空吞噬者','当前开放至尊虚空吞噬者与变形者').replace(/;\}$/,'+shapeshifterPanel();}'));
+  const helper=`
+/* SHAPESHIFTER_0181 */
+function shapeshifterPanel(){const u=D.endgame.shapeshifter;if(!u)return '';return '<section id="shapeshifter" class="endgame-boss"><div class="endgame-boss-art">'+img(E['enemy:ss_knight'].image,u.bossName)+'</div><div><span class="eyebrow">SHAPESHIFTER</span><h2>'+esc(u.bossName)+'</h2><p>'+esc(u.entryFacts[0])+'</p><div class="tile-row">'+['ss_knight','ss_mage','ss_assassin'].map(id=>pill('enemy:'+id)).join('')+'</div></div></section>'+panel(${JSON.stringify(T('变形者 · 阶段与破盾','Shapeshifter · phases and barrier'))},'<div class="endgame-phases">'+u.phases.map((p,i)=>'<article><span>0'+(i+1)+'</span><div><h3>'+esc(p.title)+'</h3><p>'+esc(p.text)+'</p><div class="tile-row">'+p.skills.map(id=>pill('ability:'+id)).join('')+'</div></div></article>').join('')+'</div>')+panel(${JSON.stringify(T('变形者与四守卫 · 初始面板','Shapeshifter and guardians · initial panels'))},endgameTable(${JSON.stringify(T(['敌人','类型','等级','生命','面板攻击','面板经验','护甲','魔抗','闪避'],['Enemy','Type','Level','Life','Panel attack','Panel XP','Armor','Magic resistance','Dodge']))},endgameMonsterRows(u.enemies)))+panel(${JSON.stringify(T('变形者 · 通关与奖励','Shapeshifter · victory and rewards'))},endgameList(u.combatFacts));}
+`;
+  s=replace(s,'function endlessPage(){',helper+'\nfunction endlessPage(){');
+  // Special-boss forms have no campaign appearances. Render their verified panel directly.
+  const anchor=" const form=$('[data-monster-form]');if(!form)return;const e=E[form.dataset.monsterId],m=e.monsterData,mode=$('#monsterMode').value,stage=$('#monsterStage'),variants=$('#monsterVariant'),cor=$('#monsterCorrupt'),target=$('#monsterPanelValues');";
+  if(s.includes(anchor))s=s.replace(anchor,anchor+`
+ if(e.key.startsWith('ss_')){const u=m.uber.find(x=>x.id==='shapeshifter'),v=u?.forms?.find(x=>x.mob===e.key)||u?.enemies.find(x=>x.mob===e.key);if(v){form.querySelectorAll('label').forEach(x=>x.hidden=true);target.innerHTML=endgameTable(${JSON.stringify(T(['敌人','类型','等级','最大生命','面板攻击','面板经验','护甲','魔抗','闪避'],['Enemy','Type','Level','Maximum Life','Panel attack','Panel XP','Armor','Magic resistance','Dodge']))},endgameMonsterRows([v]))+'<p class="note-inline">'+${JSON.stringify(T('同一首领共享生命池；法师返场护盾 150,000,000,000,000，60 秒内击破。首领仅承受结算伤害的 19%，面板攻击不代入玩家抗性。','The forms share one Life pool. The returning Mage has a 150,000,000,000,000 barrier; break it within 60 seconds. The boss takes 19% of resolved damage. Panel attack excludes hero resistance.'))}+'</p>'+link('world/uber#shapeshifter',${JSON.stringify(T('查看变形者完整机制 →','View full Shapeshifter mechanics →'))},'button');return;}}
+`);
+ }
+ // Forms exist only in this Uber encounter and have no campaign variant to select.
+ if(!s.includes('/* FORM_PANEL_0181 */'))s=s.replace("const first=m.encounters[0],initial=",`/* FORM_PANEL_0181 */if(e.key.startsWith('ss_')){const u=m.uber.find(x=>x.id==='shapeshifter'),v=u.forms.find(x=>x.mob===e.key);return panel(${JSON.stringify(T('变形者 · 形态面板','Shapeshifter · form panel'))},endgameTable(${JSON.stringify(T(['敌人','类型','等级','最大生命','面板攻击','面板经验','护甲','魔抗','闪避'],['Enemy','Type','Level','Maximum Life','Panel attack','Panel XP','Armor','Magic resistance','Dodge']))},endgameMonsterRows([v]))+'<p class="note-inline">'+${JSON.stringify(T('三形态共享生命池。19% 承伤倍率也作用于法师返场护盾；面板攻击尚未计算角色防御。','The three forms share one Life pool. The 19% damage-taken factor also applies to the returning Mage barrier. Panel attack excludes hero defenses.'))}+'</p>'+link('world/uber#shapeshifter',${JSON.stringify(T('查看变形者完整机制 →','View full Shapeshifter mechanics →'))},'button'));}const first=m.encounters[0],initial=`);
+ s=s.replaceAll('1–4000层','1–6000层').replaceAll('正在载入4000层','正在载入6000层').replaceAll('4000 Endless stages','6000 Endless stages').replaceAll('1–4000 layers','1–6000 layers');
+ // English output contains escaped attribute quotes; maintain it explicitly as well.
+ if(en){s=s.replaceAll('max=\\"2000\\"','max=\\"6000\\"').replaceAll('Daily Primal Sigil · Phased boss encounter','Daily challenge · Shapeshifter key fight').replaceAll('Daily boss challenge after Bloodmoon. Uber Void Devourer is currently available.','Challenge the Uber Void Devourer and Shapeshifter after Bloodmoon; each has separate entry costs and rewards.').replace('statTag("Entry key","No cost")+statTag("Daily successful clears","1 per account")','statTag("Void Devourer key","No cost")+statTag("Void Devourer daily clears","1 per account")').replaceAll('Starting at layers 1 / 50 / 150 / 700 / 1400, layers have 1 / 2 / 3 / 4 / 5 modifiers respectively.','Starting at layers 1 / 50 / 150 / 700 / 1400 / 2000, layers have 1 / 2 / 3 / 4 / 5 / 6 modifiers respectively.').replaceAll('"sf_type"','"Type"').replaceAll('"prof_lvl"','"Level"').replaceAll('"ft_cd"','"Cooldown"');}
+ s=s.replaceAll('support-widget.js?v=1.23.0','support-widget.js?v='+version);new vm.Script(s);fs.writeFileSync(source,s);
+}
+for(const rel of fs.readdirSync(site,{recursive:true}).filter(f=>f.endsWith('.html'))){
+ const p=path.join(site,rel),en=rel.startsWith('en'+path.sep);let h=fs.readFileSync(p,'utf8').replace(/\?v=1\.[\d.]+/g,'?v='+version);
+ if(/world[\\/]endless[\\/]index\.html$/.test(rel))h=h.replace(/(<meta name="description" content=")[^"]*/,(_,a)=>a+(en?'Endless stages 1–6000, Uber Endless growth, monster panels and Uber Rare drops.':'无尽 1–6000 层、至尊无尽成长、怪物面板与至尊稀有掉落。'));
+ const route=h.match(/data-route="([^"]*)"/)?.[1];if(route!==undefined){h=h.replace(/<link rel="alternate"[^>]*>/g,'');const links=en?'<link rel="alternate" hreflang="en" href="'+(route?route+'/':'./')+'"><link rel="alternate" hreflang="zh-CN" href="../'+(route?route+'/':'')+'">':'<link rel="alternate" hreflang="zh-CN" href="'+(route?route+'/':'./')+'"><link rel="alternate" hreflang="en" href="en/'+(route?route+'/':'')+'">';h=h.replace('</head>',links+'</head>');}
+ fs.writeFileSync(p,h);
+}
+const routes=fs.readdirSync(site,{recursive:true}).filter(f=>f==='index.html'||f.endsWith(path.sep+'index.html')).map(f=>path.dirname(f).split(path.sep).join('/')).map(r=>r==='.'?'':r+'/');
+fs.writeFileSync(path.join(site,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>https://dungekon.baizhigame.cn/'+r+'</loc></url>').join('')+'</urlset>');
+const smoke=path.join(root,'scripts/test.cjs');fs.writeFileSync(smoke,fs.readFileSync(smoke,'utf8').replace("includes('?v=1.23.0')","includes('?v='+verification.siteVersion)"));
+console.log({siteVersion:version,gameVersion:game,pages:routes.length});

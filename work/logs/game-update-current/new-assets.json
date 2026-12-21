@@ -1,0 +1,445 @@
+{
+  "pck": "F:/steam/steamapps/common/Dungekon Online/DungekonOnline.pck",
+  "packageSha256": "f8ddc55c6b79cb9830018171656edcc256a3f64d50d6fecd655cffa995ae38ef",
+  "count": 17,
+  "assets": {
+    "minion/ult_thunderhound": "assets/update-0181-minion-ult_thunderhound.png",
+    "ui/mat_uber_key": "assets/update-0181-ui-mat_uber_key.png",
+    "ui/pouch_uber_key": "assets/update-0181-ui-pouch_uber_key.png",
+    "ui/pouch_urp_any": "assets/update-0181-ui-pouch_urp_any.png",
+    "ui/pouch_urp_helm": "assets/update-0181-ui-pouch_urp_helm.png",
+    "ui/pouch_urp_shoulders": "assets/update-0181-ui-pouch_urp_shoulders.png",
+    "ui/pouch_urp_chest": "assets/update-0181-ui-pouch_urp_chest.png",
+    "ui/pouch_urp_gloves": "assets/update-0181-ui-pouch_urp_gloves.png",
+    "ui/pouch_urp_belt": "assets/update-0181-ui-pouch_urp_belt.png",
+    "ui/pouch_urp_pants": "assets/update-0181-ui-pouch_urp_pants.png",
+    "ui/pouch_urp_boots": "assets/update-0181-ui-pouch_urp_boots.png",
+    "ui/pouch_urp_necklace": "assets/update-0181-ui-pouch_urp_necklace.png",
+    "ui/pouch_urp_ring": "assets/update-0181-ui-pouch_urp_ring.png",
+    "ui/pouch_urp_weapon": "assets/update-0181-ui-pouch_urp_weapon.png",
+    "bosses/ss_knight/idle": "assets/update-0181-bosses-ss_knight-idle.png",
+    "bosses/ss_mage/idle": "assets/update-0181-bosses-ss_mage-idle.png",
+    "bosses/ss_assassin/idle": "assets/update-0181-bosses-ss_assassin-idle.png"
+  },
+  "files": [
+    {
+      "key": "minion/ult_thunderhound",
+      "file": "assets/update-0181-minion-ult_thunderhound.png",
+      "source": "res://assets/hd/icons/minion/ult_thunderhound.png",
+      "sourceImport": "assets/hd/icons/minion/ult_thunderhound.png.import",
+      "texture": ".godot/imported/ult_thunderhound.png-5500ba844f1a66518fefff4e0cb1e784.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 4748
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 6100,
+      "sha256": "cc031e381d08c01712d3ce4e07e010e978af7422fa7899052dbaf5935e95fafd"
+    },
+    {
+      "key": "ui/mat_uber_key",
+      "file": "assets/update-0181-ui-mat_uber_key.png",
+      "source": "res://assets/hd/icons/ui/mat_uber_key.png",
+      "sourceImport": "assets/hd/icons/ui/mat_uber_key.png.import",
+      "texture": ".godot/imported/mat_uber_key.png-12eef31631f38edef322967252fbf53d.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 1686
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 2359,
+      "sha256": "ab8e22ac57efbaf8efbdcce0f33824ec8642c2e0e91fa22b2c26256413ce4bbd"
+    },
+    {
+      "key": "ui/pouch_uber_key",
+      "file": "assets/update-0181-ui-pouch_uber_key.png",
+      "source": "res://assets/hd/icons/ui/pouch_uber_key.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_uber_key.png.import",
+      "texture": ".godot/imported/pouch_uber_key.png-cf20f51970a300cd6d17e5ecaade6e5a.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 1746
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 2447,
+      "sha256": "d9e9446b121a35578f05dab69dffcfc70d3acca50fad6ae7bd6f61baa0f5883d"
+    },
+    {
+      "key": "ui/pouch_urp_any",
+      "file": "assets/update-0181-ui-pouch_urp_any.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_any.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_any.png.import",
+      "texture": ".godot/imported/pouch_urp_any.png-3fec09d427ae16525ab232f2435f3d98.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 3594
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 4290,
+      "sha256": "068e77f94314ad87bfd6b1eff0d46a10a30da8c3cb35a960e3082625b70d8f4c"
+    },
+    {
+      "key": "ui/pouch_urp_helm",
+      "file": "assets/update-0181-ui-pouch_urp_helm.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_helm.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_helm.png.import",
+      "texture": ".godot/imported/pouch_urp_helm.png-1cb6ab65b6f07ee68503d8d72fbe8ba6.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 3594
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 4290,
+      "sha256": "068e77f94314ad87bfd6b1eff0d46a10a30da8c3cb35a960e3082625b70d8f4c"
+    },
+    {
+      "key": "ui/pouch_urp_shoulders",
+      "file": "assets/update-0181-ui-pouch_urp_shoulders.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_shoulders.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_shoulders.png.import",
+      "texture": ".godot/imported/pouch_urp_shoulders.png-5014d696f837b27dd8ce9b6d25d56f88.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 4906
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 5287,
+      "sha256": "e921b7281770f9a801d96dd94d463bf5418d2bda4b31e0792cd02c5231a81ced"
+    },
+    {
+      "key": "ui/pouch_urp_chest",
+      "file": "assets/update-0181-ui-pouch_urp_chest.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_chest.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_chest.png.import",
+      "texture": ".godot/imported/pouch_urp_chest.png-5ac4cf3d3c996df0b4ae316faf1ff74e.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 4862
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 5349,
+      "sha256": "bedb7787704110c08f614b26357c40f11a860b858f6af8bb7497cc34467c486a"
+    },
+    {
+      "key": "ui/pouch_urp_gloves",
+      "file": "assets/update-0181-ui-pouch_urp_gloves.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_gloves.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_gloves.png.import",
+      "texture": ".godot/imported/pouch_urp_gloves.png-94891b1cc81530bf46d93cc341d34b9e.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 4416
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 4937,
+      "sha256": "2e987d6b780204ed291eb16411f2cee5b85ecc225b9aa2e7008fe618ab9b6092"
+    },
+    {
+      "key": "ui/pouch_urp_belt",
+      "file": "assets/update-0181-ui-pouch_urp_belt.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_belt.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_belt.png.import",
+      "texture": ".godot/imported/pouch_urp_belt.png-f4be33fbbfaa93ffadac2ee2d1f8ec8c.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 3696
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 4347,
+      "sha256": "05b6e6031426b080dcc47f084d3ee35888a6d9584b4ab0921bee1a86df9eb9e9"
+    },
+    {
+      "key": "ui/pouch_urp_pants",
+      "file": "assets/update-0181-ui-pouch_urp_pants.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_pants.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_pants.png.import",
+      "texture": ".godot/imported/pouch_urp_pants.png-d07f570c794169da53f8fd7922011209.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 4624
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 5618,
+      "sha256": "3acf858a0e796ca67971e8aea110f0e0350d8774e2a108251e54ba6dedab5999"
+    },
+    {
+      "key": "ui/pouch_urp_boots",
+      "file": "assets/update-0181-ui-pouch_urp_boots.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_boots.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_boots.png.import",
+      "texture": ".godot/imported/pouch_urp_boots.png-8ede57023393cb73b2609a2103525503.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 3830
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 4730,
+      "sha256": "5ccf7df53e0a953fc07ebf38b628fed9b366e848449338c5213a50d670e79635"
+    },
+    {
+      "key": "ui/pouch_urp_necklace",
+      "file": "assets/update-0181-ui-pouch_urp_necklace.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_necklace.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_necklace.png.import",
+      "texture": ".godot/imported/pouch_urp_necklace.png-d10092c14986dc6d75879c3b0af1150e.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 4800
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 5220,
+      "sha256": "953d2d6c20b86cf209d6678e9b173bafc91faaa222e25300e9f372942d5826e4"
+    },
+    {
+      "key": "ui/pouch_urp_ring",
+      "file": "assets/update-0181-ui-pouch_urp_ring.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_ring.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_ring.png.import",
+      "texture": ".godot/imported/pouch_urp_ring.png-a3f8bc6557cb45e8f951c3157a9b5312.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 4312
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 4925,
+      "sha256": "24a3e12b6c895cac3fdc7c788f24e595c9ae793a0180de58de4a4c3b83a4292d"
+    },
+    {
+      "key": "ui/pouch_urp_weapon",
+      "file": "assets/update-0181-ui-pouch_urp_weapon.png",
+      "source": "res://assets/hd/icons/ui/pouch_urp_weapon.png",
+      "sourceImport": "assets/hd/icons/ui/pouch_urp_weapon.png.import",
+      "texture": ".godot/imported/pouch_urp_weapon.png-f7a6fed9cb207e0d739f2b0830537f1c.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 3624
+      },
+      "original": {
+        "width": 68,
+        "height": 68
+      },
+      "frame": null,
+      "crop": null,
+      "width": 68,
+      "height": 68,
+      "bytes": 4264,
+      "sha256": "0718d87a6b04ecd7e69bc88c877748c4a9510aba4e6040e834852bb8b3883d0d"
+    },
+    {
+      "key": "bosses/ss_knight/idle",
+      "file": "assets/update-0181-bosses-ss_knight-idle.png",
+      "source": "res://assets/bosses/ss_knight/hd/idle.png",
+      "sourceImport": "assets/bosses/ss_knight/hd/idle.png.import",
+      "texture": ".godot/imported/idle.png-5b1ca92e90d317da4c93295258ca6e64.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 52498
+      },
+      "original": {
+        "width": 1440,
+        "height": 224
+      },
+      "frame": {
+        "index": 0,
+        "width": 288,
+        "height": 224,
+        "metadata": {
+          "count": 5,
+          "width": 144,
+          "height": 112,
+          "source": "outputs/recovered/game/anim_db.gd"
+        }
+      },
+      "crop": {
+        "left": 87,
+        "top": 45,
+        "width": 99,
+        "height": 165
+      },
+      "width": 181,
+      "height": 181,
+      "bytes": 11835,
+      "sha256": "d95753a0b8923d5535d33666b00a2c13c19e3717187dd9c852cac99d8304218e"
+    },
+    {
+      "key": "bosses/ss_mage/idle",
+      "file": "assets/update-0181-bosses-ss_mage-idle.png",
+      "source": "res://assets/bosses/ss_mage/hd/idle.png",
+      "sourceImport": "assets/bosses/ss_mage/hd/idle.png.import",
+      "texture": ".godot/imported/idle.png-30988c62c18d850ccdfecdfb7afeb32d.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 66602
+      },
+      "original": {
+        "width": 1440,
+        "height": 224
+      },
+      "frame": {
+        "index": 0,
+        "width": 288,
+        "height": 224,
+        "metadata": {
+          "count": 5,
+          "width": 144,
+          "height": 112,
+          "source": "outputs/recovered/game/anim_db.gd"
+        }
+      },
+      "crop": {
+        "left": 97,
+        "top": 47,
+        "width": 111,
+        "height": 165
+      },
+      "width": 181,
+      "height": 181,
+      "bytes": 15144,
+      "sha256": "c6b659ed2405a677adf9dace05e26f5115a70bae50e9958d6541e35147fc0c5b"
+    },
+    {
+      "key": "bosses/ss_assassin/idle",
+      "file": "assets/update-0181-bosses-ss_assassin-idle.png",
+      "source": "res://assets/bosses/ss_assassin/hd/idle.png",
+      "sourceImport": "assets/bosses/ss_assassin/hd/idle.png.import",
+      "texture": ".godot/imported/idle.png-1c70901ea9541e14d3cff25ac9d6bb34.ctex",
+      "embedded": {
+        "format": "webp",
+        "offset": 56,
+        "length": 55520
+      },
+      "original": {
+        "width": 1440,
+        "height": 224
+      },
+      "frame": {
+        "index": 0,
+        "width": 288,
+        "height": 224,
+        "metadata": {
+          "count": 5,
+          "width": 144,
+          "height": 112,
+          "source": "outputs/recovered/game/anim_db.gd"
+        }
+      },
+      "crop": {
+        "left": 81,
+        "top": 45,
+        "width": 99,
+        "height": 165
+      },
+      "width": 181,
+      "height": 181,
+      "bytes": 12003,
+      "sha256": "45374dd465c035c3321a447c2636241bcc3e0dfa0022604fb18d887e8bb0e8e6"
+    }
+  ]
+}

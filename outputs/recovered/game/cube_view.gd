@@ -50,6 +50,8 @@ var _roll: CubeBtn
 var _up: CubeBtn
 var _info_btn: RoundBtn
 var _reset_btn: ResetBtn
+var _page_seen: = -1
+var _pages: PageTabs
 var _info: InfoOverlay
 var _odds: OddsRow
 var _list_head: Label
@@ -148,6 +150,11 @@ func _ready() -> void :
 	_info_btn.size = Vector2(28, 28)
 	_info_btn.pressed.connect(_on_info)
 	add_child(_info_btn)
+	_pages = PageTabs.new()
+	_pages.position = Vector2(46, 10)
+	_pages.size = Vector2(108, 28)
+	_pages.view = self
+	add_child(_pages)
 	_reset_btn = ResetBtn.new()
 	_reset_btn.position = Vector2(LEFT_W - 12 - 146, 10)
 	_reset_btn.size = Vector2(146, 28)
@@ -216,6 +223,8 @@ func _mk_btn(pos: Vector2, sz: Vector2, main: bool) -> Button:
 func _process(delta: float) -> void :
 	if not is_visible_in_tree() or sim == null:
 		return
+	if _pages != null:
+		_pages.sync(sim)
 	if _wait_c >= 0:
 		_wait_t += delta
 		var c_now: int = int(sim.cube().get("c", 0))
@@ -432,6 +441,17 @@ func refresh() -> void :
 		return
 	if _ascend != null:
 		return
+	if sim.cube_page() != _page_seen:
+
+		var first: bool = _page_seen < 0
+		_page_seen = sim.cube_page()
+		_sig = ""
+		if sim.cube_ult() != ult_on:
+			ult_on = sim.cube_ult()
+			_rebuild()
+			return
+		if not first:
+			sel = maxi(1, sim.cube_level())
 	if sim.cube_ult() != ult_on:
 
 		if sim.cube_ult() and is_visible_in_tree():
@@ -462,7 +482,7 @@ func refresh() -> void :
 	var lv: int = int(c["lv"])
 	var mx: int = CubeData.ULT_STAGES if sim.cube_ult() else CubeData.STAGES
 	sel = clampi(sel, 31 if sim.cube_ult() else 1, mx)
-	var sig: String = "%d|%d|%d|%d|%d|%s|%s|%d" % [lv, int(c.get("c", 0)), sel, sim.mat(CubeData.MAT), int(sim.st["hero"]["gold"]), str(rolling()), L.lang, sim.mat(CubeData.ULT_MAT)]
+	var sig: String = "%d|%d|%d|%d|%d|%s|%s|%d|%d" % [lv, int(c.get("c", 0)), sel, sim.mat(CubeData.MAT), int(sim.st["hero"]["gold"]), str(rolling()), L.lang, sim.mat(CubeData.ULT_MAT), sim.cube_page()]
 	_track.entries = c["s"]
 	_track.lv = lv
 	_track.sel = sel
@@ -1224,6 +1244,88 @@ class OddsRow:
 		if note != "":
 			UITheme.draw_fit(self, UITheme.font_body, Vector2(x + 4, 15), note, HORIZONTAL_ALIGNMENT_LEFT, size.x - x - 4, 11, UITheme.TEXT_DIM)
 
+
+
+
+
+class PageTabs:
+	extends Control
+	var view: CubeView
+	var _cur: = -1
+	var _wait: = -1
+	var _hot: = -1
+
+	func _init() -> void :
+		mouse_filter = Control.MOUSE_FILTER_STOP
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+
+	func sync(s: Sim) -> void :
+		var c: int = s.cube_page()
+		var w: int = s.cube_page_wait()
+		if c != _cur or w != _wait:
+			_cur = c
+			_wait = w
+			queue_redraw()
+
+	func _at(p: Vector2) -> int:
+		var tw: float = size.x / CubeData.PAGES
+		return clampi(int(p.x / tw), 0, CubeData.PAGES - 1)
+
+	func _gui_input(ev: InputEvent) -> void :
+		if ev is InputEventMouseMotion:
+			var h: int = _at((ev as InputEventMouseMotion).position)
+			if h != _hot:
+				_hot = h
+				queue_redraw()
+		elif ev is InputEventMouseButton and (ev as InputEventMouseButton).pressed and (ev as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			var i: int = _at((ev as InputEventMouseButton).position)
+			if view == null or view.sim == null or i == view.sim.cube_page():
+				return
+			if view.rolling():
+				return
+			if view.sim.cube_page_wait() > 0:
+				Sfx.play("error")
+				if view.err_fn.is_valid():
+					view.err_fn.call("cube_page_cd")
+				return
+			Sfx.play("click")
+			accept_event()
+
+			var vv: CubeView = view
+			var ask: String = L.t("cube_page_ask", [i + 1, view.sim.cube_page() + 1, i + 1, CubeData.PAGE_CD_S])
+			if vv.ask_fn.is_valid():
+				vv.ask_fn.call(ask, L.t("cube_page_ok", [i + 1]), func() -> void :
+					if vv.sim != null and vv.sim.cube_page_wait() <= 0 and not vv.rolling():
+						vv.send_fn.call({"a": "cube_page", "n": i + 1}))
+			else:
+				vv.send_fn.call({"a": "cube_page", "n": i + 1})
+
+	func _notification(what: int) -> void :
+		if what == NOTIFICATION_MOUSE_EXIT:
+			_hot = -1
+			queue_redraw()
+
+	func _get_tooltip(_at_pos: Vector2) -> String:
+		if view == null or view.sim == null:
+			return ""
+		var t: String = L.t("cube_page_tip", [CubeData.PAGES, CubeData.PAGE_CD_S])
+		if view.sim.cube_page_wait() > 0:
+			t += "\n" + L.t("cube_page_wait", [view.sim.cube_page_wait()])
+		return t
+
+	func _draw() -> void :
+		var tw: float = size.x / CubeData.PAGES
+		var col: Color = CubeView.col()
+		for i in CubeData.PAGES:
+			var r: = Rect2(i * tw + 1, 0, tw - 2, size.y)
+			var on: bool = i == _cur
+			var hot: bool = i == _hot and not on
+			draw_style_box(UITheme.box(Color(col, 0.32) if on else Color(0.06, 0.035, 0.1, 0.92), Color(col.lightened(0.3), 1.0 if on else (0.7 if hot else 0.4)), 2 if on else 1, 6), r)
+			var txt: String = str(i + 1)
+			UITheme.draw_fit(self, UITheme.font_title, Vector2(r.position.x, r.position.y + r.size.y * 0.5 + 6), txt, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 16, col.lightened(0.6) if on else Color(UITheme.TEXT, 0.75 if hot else 0.5))
+		if _wait > 0:
+			var f: float = clampf(float(_wait) / float(CubeData.PAGE_CD_S), 0.0, 1.0)
+			draw_rect(Rect2(2, size.y - 3, (size.x - 4) * f, 2), Color(col.lightened(0.4), 0.85))
 
 
 class RoundBtn:

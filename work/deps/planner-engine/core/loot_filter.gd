@@ -26,13 +26,17 @@ extends RefCounted
 
 
 
+
+
+
+
 const MAX_RULES: = 150
 const MAX_STATS: = 6
 const RULE_CODE_MAX: = 1600
 const TRADE_PICK_MAX: = 60
 const UP_MAX: = 20
 const KON_PICK_MAX: = 30
-const IL_MAX: = 4000
+const IL_MAX: = Defs.SELL_KEEP_IL_MAX
 const CODE_MAX: = 16000
 const CODE_PREFIX: = "DKF1."
 const ACT_KEEP: = 0
@@ -41,7 +45,8 @@ const ACT_SALV: = 2
 const ARMOR: Array[String] = ["helm", "shoulders", "chest", "gloves", "belt", "pants", "boots"]
 const JEWELRY: Array[String] = ["necklace", "ring"]
 const RAR_BITS: = 3
-const CODE_FIELDS: = 16
+const CODE_FIELDS: = 19
+const CODE_FIELDS_16: = 16
 const CODE_FIELDS_14: = 14
 const CODE_FIELDS_13: = 13
 const K_GEAR: = 0
@@ -60,7 +65,7 @@ static func empty() -> Dictionary:
 
 
 static func new_rule() -> Dictionary:
-	return {"on": true, "a": ACT_KEEP, "sl": "", "rm": 0, "i0": 0, "i1": 0, "so": -1, "st": [], "n": 0, "k": 0, "ki": [], "sh": -1, "pl": -1, "u0": 0, "u1": 0}
+	return {"on": true, "a": ACT_KEEP, "sl": "", "rm": 0, "i0": 0, "i1": 0, "so": -1, "st": [], "n": 0, "k": 0, "ki": [], "sh": -1, "pl": -1, "u0": 0, "u1": 0, "ue": -1, "tn": 0, "tt": 1}
 
 
 static func slot_ok(sl: String) -> bool:
@@ -109,6 +114,12 @@ static func clean_rule(r: Variant) -> Variant:
 	o["pl"] = clampi(int(r.get("pl", -1)), -1, 1)
 	o["u0"] = clampi(int(r.get("u0", 0)), 0, UP_MAX)
 	o["u1"] = clampi(int(r.get("u1", 0)), 0, UP_MAX)
+	o["ue"] = clampi(int(r.get("ue", -1)), -1, 1)
+	o["tn"] = clampi(int(r.get("tn", 0)), 0, 6)
+	o["tt"] = clampi(int(r.get("tt", 1)), 0, ForgeData.TIERS)
+
+	if int(o["u0"]) > 0 or int(o["u1"]) > 0:
+		o["pl"] = -1
 	o["k"] = clampi(int(r.get("k", 0)), 0, 3)
 	if int(o["k"]) >= K_SIGIL:
 
@@ -123,6 +134,9 @@ static func clean_rule(r: Variant) -> Variant:
 		o["pl"] = -1
 		o["u0"] = 0
 		o["u1"] = 0
+		o["ue"] = -1
+		o["tn"] = 0
+		o["tt"] = 1
 		o["st"] = []
 		o["n"] = 0
 
@@ -151,6 +165,9 @@ static func clean_rule(r: Variant) -> Variant:
 		o["i1"] = 0
 		o["so"] = -1
 		o["sh"] = -1
+		o["ue"] = -1
+		o["tn"] = 0
+		o["tt"] = 1
 		o["st"] = []
 		o["n"] = 0
 		var ki: Array = []
@@ -246,7 +263,18 @@ static func stat_hits(item: Dictionary, st: Array) -> int:
 
 
 static func is_gear(item: Dictionary) -> bool:
-	return Defs.ITEM_POOLS.has(str(item.get("slot", "")).trim_suffix("2")) and not Items.is_fixed(item) and not Items.is_kon(item)
+	return Defs.ITEM_POOLS.has(str(item.get("slot", "")).trim_suffix("2")) and not Items.is_fixed(item) and not Items.is_kon(item)\
+	and not Items.is_uber_rare(item)
+
+
+
+static func tier_count(item: Dictionary, top: int) -> int:
+	var n: = 0
+	for key: String in item.get("affixes", []) + item.get("sec", []):
+		var t: int = ForgeData.tier(item, key)
+		if t >= 0 and t <= top:
+			n += 1
+	return n
 
 
 
@@ -326,6 +354,11 @@ static func matches(r: Dictionary, item: Dictionary) -> bool:
 		return false
 	if int(r.get("u1", 0)) > 0 and upl > int(r["u1"]):
 		return false
+	var ue: int = int(r.get("ue", -1))
+	if ue >= 0 and bool(item.get("ue", false)) != (ue == 1):
+		return false
+	if int(r.get("tn", 0)) > 0 and tier_count(item, int(r.get("tt", 1))) < int(r["tn"]):
+		return false
 	var so: int = int(r["so"])
 	if so >= 0:
 		var n_so: int = Items.sockets(item).size()
@@ -366,9 +399,9 @@ static func rule_code(r: Dictionary) -> String:
 	var sts: PackedStringArray = []
 	for w: Array in r["st"]:
 		sts.append("%s:%d" % [str(w[0]), int(w[1])])
-	return "%d;%s;%d;%d;%d;%d;%d;%d;%s;%d;%s;%d;%d;%d;%d;4" % [int(r["a"]), str(r["sl"]), int(r["rm"]), int(r["i0"]), int(r["i1"]), int(r["so"]), 
+	return "%d;%s;%d;%d;%d;%d;%d;%d;%s;%d;%s;%d;%d;%d;%d;%d;%d;%d;5" % [int(r["a"]), str(r["sl"]), int(r["rm"]), int(r["i0"]), int(r["i1"]), int(r["so"]), 
 		int(r["n"]), 1 if bool(r["on"]) else 0, ",".join(sts), int(r.get("k", 0)), "+".join(PackedStringArray(r.get("ki", []))), int(r.get("sh", -1)), 
-		int(r.get("pl", -1)), int(r.get("u0", 0)), int(r.get("u1", 0))]
+		int(r.get("pl", -1)), int(r.get("u0", 0)), int(r.get("u1", 0)), int(r.get("ue", -1)), int(r.get("tn", 0)), int(r.get("tt", 1))]
 
 
 static func _int_ok(s: String) -> bool:
@@ -397,11 +430,15 @@ static func parse_rule(code: String) -> Variant:
 		if p[13] != "3":
 			return null
 		p = PackedStringArray(Array(p.slice(0, 13)) + ["0", "0", "4"])
+	if p.size() == CODE_FIELDS_16:
+		if p[15] != "4":
+			return null
+		p = PackedStringArray(Array(p.slice(0, 15)) + ["-1", "0", "1", "5"])
 	if p.size() != CODE_FIELDS:
 		return null
-	if p[15] != "4":
+	if p[18] != "5":
 		return null
-	for i: int in [0, 2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14]:
+	for i: int in [0, 2, 3, 4, 5, 6, 7, 9, 11, 12, 13, 14, 15, 16, 17]:
 		if not _int_ok(p[i]):
 			return null
 	var ki_in: Array = []
@@ -416,7 +453,8 @@ static func parse_rule(code: String) -> Variant:
 				return null
 			st.append([kv[0], int(kv[1])])
 	return clean_rule({"a": int(p[0]), "sl": p[1], "rm": int(p[2]), "i0": int(p[3]), "i1": int(p[4]), "so": int(p[5]), 
-		"n": int(p[6]), "on": p[7] == "1", "st": st, "k": int(p[9]), "ki": ki_in, "sh": int(p[11]), "pl": int(p[12]), "u0": int(p[13]), "u1": int(p[14])})
+		"n": int(p[6]), "on": p[7] == "1", "st": st, "k": int(p[9]), "ki": ki_in, "sh": int(p[11]), "pl": int(p[12]), "u0": int(p[13]), "u1": int(p[14]), 
+		"ue": int(p[15]), "tn": int(p[16]), "tt": int(p[17])})
 
 
 

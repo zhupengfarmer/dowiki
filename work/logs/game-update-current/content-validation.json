@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "checks": 156583,
+  "gameVersion": "0.53.181",
+  "siteVersion": "1.24.0",
+  "results": [
+    {
+      "locale": "zh-CN",
+      "entries": 3534,
+      "newEntries": 68,
+      "endlessLayers": 6000
+    },
+    {
+      "locale": "en",
+      "entries": 3534,
+      "newEntries": 68,
+      "endlessLayers": 6000
+    }
+  ]
+}

@@ -86,7 +86,7 @@ const GEAR_DROP_PCT: = 75
 const RARE_DROP_PCT: = 65
 
 const BULK_BTN_MAX_RAR: = 2
-const SELL_KEEP_IL_MAX: = 4000
+const SELL_KEEP_IL_MAX: = 8000
 const SELL_KEEP_STATS_MAX: = 8
 const SELL_KEEP_RULES_MAX: = 10
 const DEATHS_BEFORE_RETREAT: = 0
@@ -304,7 +304,7 @@ const STEAM_APPID: = 5639130
 
 
 
-const BUILD: = "0.53.180"
+const BUILD: = "0.53.181"
 
 
 const TERMS_VER: = 3
@@ -362,7 +362,9 @@ const PET_MAX_STARS: = 5
 const PET_STAR_POWER_BP: = 1000
 const PET_STAR_HASTE_BP: = 500
 const PET_STAR_AREA_BP: = 1000
-const ALL_MATS: Array[String] = ["ash", "small_taz", "dawnflame", "bloodroot", "moonpetal", "duskcap", "pet_stone", "tool_reroll", "tool_unbind", "cube_taz", "ult_cube"]
+const ALL_MATS: Array[String] = ["ash", "small_taz", "dawnflame", "bloodroot", "moonpetal", "duskcap", "pet_stone", "tool_reroll", "tool_unbind", "cube_taz", "ult_cube", "uber_key"]
+
+const BOUND_MATS: Array[String] = ["uber_key"]
 
 
 const TOOLS: Array[String] = ["tool_reroll", "tool_unbind"]

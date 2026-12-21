@@ -11,6 +11,47 @@ extends RefCounted
 
 const PATCHES: Array = [
 	{
+		"ver": "0.53.181", 
+		"head": "Uber Endless", 
+		"art": "ui/splash/elementalist", 
+		"cards": [
+			{"cat": "new", "img": "icons/ui/dock_bestiary", "title": "Uber Endless", "lines": [
+				"Endless now goes up to Endless-6000. From Endless-4001 on it turns into Uber Endless: the monsters glow purple, hit a little harder and keep growing.", 
+				"Rare gear from Uber Endless is Uberforged, the new top tier. It's self-found only and can't go to the Trading House.", 
+			]}, 
+			{"cat": "new", "img": "icons/ui/pouch_urp_any", "title": "Uber Rares", "lines": [
+				"The rarest gear in the game. It drops as a locked Print in Uber Endless and from the Shapeshifter, and the Print can be sold on the Steam Market.", 
+				"Activate the Print to get the item: always Shiny, with a fixed 4th suffix that holds a Sigil effect for its slot or a Charm effect from Legendary to Ultimate.", 
+				"You can still bind a Sigil into it. It can never go to the Trading House, but you can sell or salvage it like any Rare.", 
+			]}, 
+			{"cat": "new", "img": "icons/ui/pouch_uber_key", "title": "The Shapeshifter", "lines": [
+				"The new Uber boss is open: three phases, four shadow bosses and a shield you have to break within 60 seconds.", 
+				"You need an Uber Key to go in. It drops in Uber Endless and is only used up when you win.", 
+				"Every win drops an Ultimate Gold Pouch and an Ultimate Flame Taz Pouch, and 1 in 10 times an Uber Rare Print. He has his own World First list.", 
+			]}, 
+			{"cat": "new", "img": "pet:ult_thunderhound", "title": "Ultimate Thunderhound", "lines": [
+				"A fourth Ultimate Pet: the Ultimate Thunderhound.", 
+				"In Endless 1 to 4000 your hero deals double damage. Anywhere else, including Uber Endless, it does nothing.", 
+				"It drops in Endless from stage 500 on, like the other Ultimate Pets, and only trades on the Steam Market.", 
+			]}, 
+			{"cat": "new", "img": "icons/ui/mat_cube_taz", "title": "Cube pages", "lines": [
+				"Every hero now has up to 3 Cube pages, all free. Build a different Cube on each and switch with 1 2 3 at the top, once a minute.", 
+			]}, 
+			{"cat": "balance", "img": "icons/bless/leech", "title": "Life Leech and big numbers", "lines": [
+				"Every Life Leech now heals up to 1000 Life per hit instead of 500.", 
+				"Leechfinger Gloves and their Sigil no longer make potions heal less.", 
+				"Crafting on Uberforged items and Uber Rares costs three times as much, T0 too (90 Flame Taz instead of 30).", 
+				"Very big hits no longer turn into 1 or into negative numbers, and the DPS on the character sheet no longer goes negative. Numbers keep going with Qa and Qi.", 
+			]}, 
+			{"cat": "qol", "img": "icons/ui/dock_inv", "title": "Loot Filter and Stash", "lines": [
+				"The loot filter now goes up to item level 8,000 and has two new options: Uberforged, and a number of values at a tier (for example 3 values at T1 or better).", 
+				"Hover an item in the loot window to see which rule kept it.", 
+				"The Pouch pocket in your stash has Open all and To backpack.", 
+				"The tooltip of Shiny gear now says what Shiny does: values reach T1 and can be raised to T0. The ranges per tier are the same.", 
+			]}, 
+		]
+	}, 
+	{
 		"ver": "0.53.180", 
 		"head": "Balance Patch", 
 		"art": "ui/splash/elementalist", 

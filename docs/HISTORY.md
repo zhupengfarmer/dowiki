@@ -2,6 +2,8 @@
 
 迁移前记录保留原名。历史验收仅说明当时验证结果，不替代后续变更检查。
 
+- [2026-12-21 · 0.53.181 / Wiki v1.24.0](maintenance/2026-12-21-game-0181.md)
+
 - [attributes-combat-mechanics.md](../outputs/attributes-combat-mechanics.md)
 - [combat-findings.md](../outputs/combat-findings.md)
 - [item-findings.md](../outputs/item-findings.md)

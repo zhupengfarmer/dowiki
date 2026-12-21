@@ -41,6 +41,8 @@ var _lock_hover: = -1
 var _air: UiFx.Motes
 var _air_zone: = ""
 var uber_mode: = false
+var ub_sel: = ""
+var _ub_tabs: = {}
 var endless_mode: = false
 var en_pick: = 1
 var _en: Control
@@ -977,6 +979,21 @@ func _draw_hero() -> void :
 
 
 
+
+func ub_id() -> String:
+	if ub_sel != "" and UberData.shown(ub_sel):
+		return ub_sel
+	return str(UberData.ORDER[0])
+
+
+func _ub_shown() -> Array:
+	var out: Array = []
+	for uid: String in UberData.ORDER:
+		if UberData.shown(uid):
+			out.append(uid)
+	return out
+
+
 func _build_uber() -> void :
 	_ub = Control.new()
 	_ub.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1010,7 +1027,7 @@ func _build_uber() -> void :
 	_ub_fight.focus_mode = Control.FOCUS_NONE
 	_ub_fight.add_theme_font_override("font", UITheme.font_title)
 	_ub_fight.add_theme_font_size_override("font_size", 16)
-	_ub_fight.pressed.connect( func() -> void : uber_clicked.emit(str(UberData.ORDER[0])))
+	_ub_fight.pressed.connect( func() -> void : uber_clicked.emit(ub_id()))
 	_ub.add_child(_ub_fight)
 	_ub_reward = UITheme.label("", 13, UITheme.RARITY[Defs.Rarity.DIVINE])
 	_ub_reward.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1032,8 +1049,22 @@ func _build_uber() -> void :
 	_ub_wf_btn.add_theme_stylebox_override("pressed", UITheme.box(Color(0.26, 0.06, 0.06, 0.96), WF_RED, 2, 4, 8, 4))
 	_ub_wf_btn.pressed.connect( func() -> void :
 		Sfx.play("click")
-		open_world_first(UberData.ORDER[0]))
+		open_world_first(ub_id()))
 	_ub.add_child(_ub_wf_btn)
+	for uid: String in UberData.ORDER:
+		var tb: = Button.new()
+		tb.focus_mode = Control.FOCUS_NONE
+		tb.toggle_mode = true
+		tb.add_theme_font_override("font", UITheme.font_title)
+		tb.add_theme_font_size_override("font_size", 13)
+		tb.pressed.connect( func() -> void :
+			Sfx.play("click")
+			ub_sel = uid
+			_refresh_uber()
+			queue_redraw())
+		tb.visible = false
+		_ub.add_child(tb)
+		_ub_tabs[uid] = tb
 	_build_wf()
 	_ub.hide()
 
@@ -1184,6 +1215,14 @@ func _layout_uber() -> void :
 	_ub_wf_btn.tooltip_text = ""
 	_ub_wf_btn.size = Vector2(150, 32)
 	_ub_wf_btn.position = Vector2(area.size.x - 150 - 14, 12)
+	var tx: float = area.size.x - 150 - 14
+	for i in range(UberData.ORDER.size() - 1, -1, -1):
+		var tb: Button = _ub_tabs[UberData.ORDER[i]]
+		if not tb.visible:
+			continue
+		tx -= 150 + 8
+		tb.size = Vector2(150, 32)
+		tb.position = Vector2(tx, 12)
 
 	_wf.position = Vector2(18, 10)
 	_wf.size = Vector2(area.size.x - 36, area.size.y - 20)
@@ -1211,7 +1250,9 @@ func _refresh_uber() -> void :
 	var on: = uber_mode
 	_uber_btn.text = L.t("uber")
 
-	var any_open: bool = sim != null and sim.uber_open(str(UberData.ORDER[0]))
+	var any_open: = false
+	for oid: String in _ub_shown():
+		any_open = any_open or (sim != null and sim.uber_open(oid))
 	_uber_btn.tooltip_text = "" if any_open else L.t("uber_tab_tip_locked")
 	var col: Color = UITheme.UBER
 	for cname: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -1227,9 +1268,20 @@ func _refresh_uber() -> void :
 	_keys.visible = not on and not endless_mode
 	if not on:
 		return
-	var id: String = UberData.ORDER[0]
+	var id: String = ub_id()
 	var open: bool = sim.uber_open(id)
 	var here: bool = sim.is_uber() and str(sim.st["uber"]) == id
+	var shown: Array = _ub_shown()
+	for tid: String in _ub_tabs:
+		var tb: Button = _ub_tabs[tid]
+		tb.visible = shown.size() > 1 and tid in shown and sim.uber_open(tid)
+		tb.button_pressed = tid == id
+		tb.text = L.t("uber_" + tid)
+		var tc: Color = UITheme.UBER if tid == id else UITheme.TEXT_DIM
+		for cname: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			tb.add_theme_color_override(cname, tc)
+		for sname: String in ["normal", "hover", "pressed"]:
+			tb.add_theme_stylebox_override(sname, UITheme.box(Color(UITheme.UBER, 0.16) if tid == id else UITheme.BG_SLOT, UITheme.UBER if tid == id else UITheme.BORDER, 1, 3, 6, 4))
 	_title.text = L.t("uber")
 	_title.add_theme_color_override("font_color", UITheme.UBER)
 	_title.add_theme_font_size_override("font_size", 21)
@@ -1241,7 +1293,10 @@ func _refresh_uber() -> void :
 	_ub_name.text = L.t("uber_" + id)
 	_ub_desc.text = L.t("uber_%s_d" % id)
 	var mech: Array = []
-	for mk: String in ["uber_mech_shell", "uber_mech_hunger", "uber_mech_rage"]:
+	var mkeys: Array = ["uber_mech_shell", "uber_mech_hunger", "uber_mech_rage"]
+	if str(UberData.BOSSES[id].get("kind", "")) == "shift":
+		mkeys = ["uber_ss_mech_forms", "uber_ss_mech_champs", "uber_ss_mech_aegis", "uber_ss_mech_final"]
+	for mk: String in mkeys:
 		var t: String = L.t(mk)
 		var cut: int = t.find(":")
 		if cut < 0:
@@ -1266,6 +1321,15 @@ func _refresh_uber() -> void :
 	_ub_fight.disabled = today or (here and str(sim.st["phase"]) in ["travel", "fight"])
 	_ub_fight.text = L.t("uber_today") if today else (L.t("uber_here") if _ub_fight.disabled else L.t("uber_fight"))
 	_ub_fight.tooltip_text = L.t("uber_reset", [_clock(sim.uber_reset_in())]) if today else ""
+
+	var ukey: String = str(UberData.BOSSES[id].get("key", ""))
+	if ukey != "" and not _ub_fight.disabled and sim.mat(ukey) < 1:
+		_ub_fight.disabled = true
+		_ub_fight.text = L.t("uber_key_need_btn")
+		_ub_fight.tooltip_text = L.t("err_need_uber_key")
+	if ukey != "":
+		_sub.text = L.t("zone_level_one", [Defs.MAX_LEVEL])
+		_sub.tooltip_text = ""
 	_ub_reward.text = L.t("uber_reward")
 	_ub_reward.visible = false
 	_layout_uber()
@@ -1273,6 +1337,8 @@ func _refresh_uber() -> void :
 
 
 func _uber_sub() -> String:
+	if str(UberData.BOSSES.get(ub_id(), {}).get("key", "")) != "":
+		return L.t("zone_level_one", [Defs.MAX_LEVEL])
 	return "%s  ·  %s" % [L.t("zone_level_one", [Defs.MAX_LEVEL]), L.t("uber_reset", [_clock(sim.uber_reset_in())])]
 
 
@@ -1285,16 +1351,16 @@ static func _clock(secs: int) -> String:
 func _draw_uber() -> void :
 	var area: = map_area()
 	var keep: = zone
-	zone = int(UberData.BOSSES[UberData.ORDER[0]]["at"][0])
+	zone = int(UberData.BOSSES[ub_id()]["at"][0])
 	_draw_backdrop(area)
 	zone = keep
 	draw_rect(area, Color(0.01, 0.02, 0.06, 0.55))
 	draw_rect(area, Color(UITheme.UBER, 0.06))
-	var id: String = UberData.ORDER[0]
+	var id: String = ub_id()
 	var key: String = str(UberData.BOSSES[id]["sprite"])
-	if not AnimDB.ACTORS.has(key):
+	if not AnimDB.ACTORS.has(key) and not key.begins_with("bosses/ss_"):
 		return
-	var box: Array = AnimDB.ACTORS[key]["_box"]
+	var box: Array = Art.actor_db(key)["_box"]
 	var at: Texture2D = _frame(key)
 
 	var base_tex: Texture2D = (at as AtlasTexture).atlas if at is AtlasTexture else at
@@ -1485,7 +1551,7 @@ func _refresh_endless() -> void :
 	endless_btn.alignment = HORIZONTAL_ALIGNMENT_RIGHT if not open else HORIZONTAL_ALIGNMENT_CENTER
 	endless_btn.tooltip_text = "" if open else L.t("endless_tab_tip_locked")
 	endless_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if open else Control.CURSOR_FORBIDDEN
-	var col: Color = UITheme.ENDLESS if open else Color(UITheme.TEXT_DIM, 0.55)
+	var col: Color = UITheme.endless_col(en_pick) if open else Color(UITheme.TEXT_DIM, 0.55)
 	for cname: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		endless_btn.add_theme_color_override(cname, col.lightened(0.15) if on else col)
 	for sname: String in ["normal", "hover", "pressed"]:
@@ -1494,8 +1560,9 @@ func _refresh_endless() -> void :
 	_en.visible = on
 	if not on:
 		return
-	_title.text = L.t("endless")
-	_title.add_theme_color_override("font_color", UITheme.ENDLESS)
+	_title.text = L.t("uber_endless") if EndlessData.is_uber(en_pick) else L.t("endless")
+	_title.add_theme_color_override("font_color", UITheme.endless_col(en_pick))
+	_en_stage.add_theme_color_override("font_color", UITheme.endless_col(en_pick))
 	_title.add_theme_font_size_override("font_size", 21)
 	var best: int = sim.endless_best()
 	en_pick = clampi(en_pick, 1, sim.endless_pick_max())
@@ -1516,7 +1583,7 @@ func _refresh_endless() -> void :
 	_en_leave.text = L.t("endless_leave")
 	_en_leave.tooltip_text = ""
 	if open:
-		_en_desc.text = L.t("endless_desc")
+		_en_desc.text = L.t("uber_endless_desc") if EndlessData.is_uber(en_pick) else L.t("endless_desc")
 		_en_power.text = L.t("endless_power", [EndlessData.hp_pct(en_pick), EndlessData.dmg_pct(en_pick)])
 		var names: Array = []
 		var tips: Array = []
@@ -1524,7 +1591,7 @@ func _refresh_endless() -> void :
 			names.append(L.t("trait_" + m))
 			tips.append("%s: %s" % [L.t("trait_" + m), L.t("trait_%s_tip" % m)])
 		_en_mods.text = "%s:  %s" % [L.t("endless_mods"), "  ·  ".join(PackedStringArray(names))]
-		_en_mods.add_theme_color_override("font_color", UITheme.ENDLESS.lightened(0.1))
+		_en_mods.add_theme_color_override("font_color", UITheme.endless_col(en_pick).lightened(0.1))
 		_en_mods.tooltip_text = L.t("endless_mods_tip") + "\n" + "\n".join(PackedStringArray(tips))
 		_en_loot.text = L.t("endless_loot")
 		_en_rec.text = L.t("endless_best", [best]) if best > 0 else L.t("endless_none")
@@ -1559,18 +1626,18 @@ func _draw_endless() -> void :
 	_draw_backdrop(area)
 	zone = keep
 	draw_rect(area, Color(0.03, 0.0, 0.02, 0.62))
-	draw_rect(area, Color(UITheme.ENDLESS, 0.07))
+	draw_rect(area, Color(UITheme.endless_col(en_pick), 0.07))
 	if not open:
 		var q_size: = int(minf(area.size.y * 0.55, 170.0))
 		var qc: = Vector2(area.position.x + area.size.x * 0.5, area.position.y + area.size.y * 0.46)
 		var pulse_q: float = 0.5 + 0.5 * sin(_time * 1.4)
 		for r in 5:
-			draw_circle(qc, q_size * (0.36 + r * 0.09), Color(UITheme.ENDLESS, 0.025 + 0.012 * pulse_q))
+			draw_circle(qc, q_size * (0.36 + r * 0.09), Color(UITheme.endless_col(en_pick), 0.025 + 0.012 * pulse_q))
 		var f: Font = UITheme.font_title
 		var qs: Vector2 = f.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, q_size)
 		var base: = Vector2(qc.x - qs.x * 0.5, qc.y + (f.get_ascent(q_size) - f.get_descent(q_size)) * 0.5)
 		UITheme.draw_fit_outline(self, f, base, "?", HORIZONTAL_ALIGNMENT_LEFT, -1, q_size, 10, Color(0, 0, 0, 0.7))
-		UITheme.draw_fit(self, f, base, "?", HORIZONTAL_ALIGNMENT_LEFT, -1, q_size, Color(UITheme.ENDLESS, 0.85 + 0.15 * pulse_q))
+		UITheme.draw_fit(self, f, base, "?", HORIZONTAL_ALIGNMENT_LEFT, -1, q_size, Color(UITheme.endless_col(en_pick), 0.85 + 0.15 * pulse_q))
 		return
 
 	var bx: float = area.position.x + 26.0
@@ -1594,13 +1661,13 @@ func _draw_endless() -> void :
 	var best_f: float = clampf(float(sim.endless_best()) / float(EndlessData.MAX), 0.0, 1.0)
 	draw_rect(Rect2(pr.position, Vector2(pr.size.x * best_f, pr.size.y)), Color(UITheme.GOLD, 0.7))
 	var pick_x: float = pr.position.x + pr.size.x * clampf(float(en_pick) / float(EndlessData.MAX), 0.0, 1.0)
-	draw_rect(Rect2(pick_x - 1.5, pr.position.y - 4, 3, pr.size.y + 8), UITheme.ENDLESS.lightened(0.2))
-	draw_rect(pr.grow(0.5), Color(UITheme.ENDLESS, 0.35), false, 1.0)
+	draw_rect(Rect2(pick_x - 1.5, pr.position.y - 4, 3, pr.size.y + 8), UITheme.endless_col(en_pick).lightened(0.2))
+	draw_rect(pr.grow(0.5), Color(UITheme.endless_col(en_pick), 0.35), false, 1.0)
 	UITheme.draw_fit(self, UITheme.font_body, Vector2(pr.position.x, pr.end.y + 16), L.t("endless_progress", [sim.endless_best(), EndlessData.MAX]), HORIZONTAL_ALIGNMENT_LEFT, pr.size.x, 11, UITheme.TEXT_DIM)
 
 	var pcx: float = area.position.x + area.size.x * EN_CX
 	var plate: = Rect2(pcx - 175, area.end.y - EN_PICK_UP - 10, 350, 104)
-	draw_style_box(UITheme.box(Color(0.03, 0.0, 0.02, 0.72), Color(UITheme.ENDLESS, 0.45), 1, 8), plate)
+	draw_style_box(UITheme.box(Color(0.03, 0.0, 0.02, 0.72), Color(UITheme.endless_col(en_pick), 0.45), 1, 8), plate)
 
 	var boss_id: String = Defs.stage_boss(int(zd[0]), Defs.DEPTHS_PER_ZONE)
 	var key: String = str(Defs.MOBS[boss_id]["sprite"])
@@ -1617,7 +1684,7 @@ func _draw_endless() -> void :
 		var cx: float = pcx
 		var pulse: float = 0.5 + 0.5 * sin(_time * 1.6)
 		for r in 6:
-			draw_circle(Vector2(cx, bottom - dst_size.y * 0.45), dst_size.x * (0.3 + r * 0.07), Color(UITheme.ENDLESS, 0.03 + 0.02 * pulse))
+			draw_circle(Vector2(cx, bottom - dst_size.y * 0.45), dst_size.x * (0.3 + r * 0.07), Color(UITheme.endless_col(en_pick), 0.03 + 0.02 * pulse))
 		draw_set_transform(Vector2(cx, bottom - 1.0), 0.0, Vector2(1.0, 0.18))
 		draw_circle(Vector2.ZERO, dst_size.x * 0.45, Color(0, 0, 0, 0.5))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

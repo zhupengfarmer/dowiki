@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "gameVersion": "0.53.181",
+  "cases": [
+    {
+      "name": "legacy-level-default",
+      "total": 847.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "explicit-il-700",
+      "total": 847.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "uberforged-no-stat-multiplier",
+      "total": 847.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "il-7600",
+      "total": 48101,
+      "hit": 46170,
+      "hound": false
+    },
+    {
+      "name": "uber-rare-seven-affixes",
+      "total": 86273.75,
+      "hit": 46170,
+      "hound": false
+    },
+    {
+      "name": "bound-rule",
+      "total": 1102.25,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "fixed-rule",
+      "total": 1102.25,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "duplicate-fixed-and-bound-rule",
+      "total": 1102.25,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "independent-fixed-and-bound-rules",
+      "total": 1433.59375,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "worn-charm",
+      "total": 1086.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "fixed-charm",
+      "total": 1086.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "duplicate-fixed-and-worn-charm",
+      "total": 1086.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "sigil-mods-bound",
+      "total": 1814.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "sigil-mods-fixed",
+      "total": 1492.21875,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "sigil-mods-stacked",
+      "total": 2230.6875,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "cube-charm",
+      "total": 6299.4375,
+      "hit": 5253,
+      "hound": false
+    },
+    {
+      "name": "duplicate-cube-fixed-worn-charm",
+      "total": 6403.0625,
+      "hit": 5253,
+      "hound": false
+    },
+    {
+      "name": "hound-0",
+      "total": 847.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "hound-1",
+      "total": 1016.78125,
+      "hit": 982,
+      "hound": true
+    },
+    {
+      "name": "hound-4000",
+      "total": 1016.78125,
+      "hit": 982,
+      "hound": true
+    },
+    {
+      "name": "hound-4001",
+      "total": 507.90625,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "hound-6000",
+      "total": 507.90625,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "control-0",
+      "total": 847.8125,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "control-1",
+      "total": 507.90625,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "control-4000",
+      "total": 507.90625,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "control-4001",
+      "total": 507.90625,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "control-6000",
+      "total": 507.90625,
+      "hit": 982,
+      "hound": false
+    },
+    {
+      "name": "range-0",
+      "total": 487174.84375,
+      "hit": 143773,
+      "hound": false
+    },
+    {
+      "name": "range-2",
+      "total": 635078.59375,
+      "hit": 187422,
+      "hound": false
+    }
+  ],
+  "checks": [
+    "Old DK1 and omitted IL retain character-level values",
+    "Explicit IL7600 and capped stats use native Items formulas",
+    "Uberforged has no invented stat multiplier",
+    "Seven affixes plus independent fixed effect and bound sigil",
+    "Fixed and bound rule deduplication",
+    "Fixed, worn and Cube charm deduplication",
+    "Sigil fixed mods stack while rule effects deduplicate",
+    "Ultimate Hound at floors 0,1,4000,4001,6000",
+    "T0, T1 and enhancement ranges match native Items.stat_of"
+  ]
+}

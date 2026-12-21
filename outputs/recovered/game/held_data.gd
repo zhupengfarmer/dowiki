@@ -3,6 +3,9 @@ extends RefCounted
 
 
 const GRIP: = {
+	"tool_axe": Vector2(5.0, 26.0), 
+	"tool_pick": Vector2(5.0, 26.0), 
+	"tool_rod": Vector2(5.0, 40.0), 
 	"bow_1": Vector2(18.8, 19.8), 
 	"bow_10": Vector2(16.6, 19.8), 
 	"bow_11": Vector2(16.9, 18.9), 

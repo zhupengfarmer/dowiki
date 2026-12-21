@@ -13,3 +13,7 @@
 outputs/recovered/** -text
 work/deps/planner-engine/core/** -text
 work/deps/planner-engine/game/** -text
+# Recovered source bytes (including original trailing spaces) are hash evidence.
+outputs/recovered/** whitespace=-blank-at-eol,-blank-at-eof
+work/deps/planner-engine/core/** whitespace=-blank-at-eol,-blank-at-eof
+work/deps/planner-engine/game/** whitespace=-blank-at-eol,-blank-at-eof

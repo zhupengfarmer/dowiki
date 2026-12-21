@@ -1988,7 +1988,7 @@ class Lister extends Control:
 		for i in Defs.ALL_MATS.size():
 			var rid: String = Defs.ALL_MATS[i]
 			var have: int = v.sim.mat(rid)
-			if have > 0:
+			if have > 0 and not (rid in Defs.BOUND_MATS):
 				var st: Dictionary = Items.make_res(rid, have)
 				st["id"] = -100 - i
 				st["pm"] = have

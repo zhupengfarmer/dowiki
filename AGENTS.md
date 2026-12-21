@@ -2,7 +2,7 @@
 
 本仓库 `https://github.com/zhupengfarmer/dowiki` 是 Wiki 的维护主线。以后在 Git 分支中修改、测试、提交并推送，禁止只改旧的非 Git 工作目录。旧目录 `E:/codex/workspace/地下城` 仅保留作迁移备份；不要删除用户原文件。
 
-- 网站当前基线 v1.23.0，游戏 0.53.180。发布版本以 `package.json`、`work/portal/updates.json` 和部署记录交叉确认。
+- 网站当前代码基线 v1.24.0，游戏 0.53.181；线上状态以部署记录确认。发布版本以 `package.json`、`work/portal/updates.json` 和部署记录交叉确认。
 - `outputs/攻略站/` 是完整、已上线的中英文站点快照，纳入版本控制；`work/portal/` 保存生成器、页面组件、翻译、维护和测试脚本。两者都需要维护。
 - 历史脚本包含一次性版本迁移，禁止按文件顺序全部运行。`build.cjs`、旧 `sync-updates.cjs` 和旧全量构建不能直接覆盖当前页面。当前增量脚本可能依赖未提交的历史基线；先阅读 `docs/MAINTENANCE.md`。
 - 公开网页只放结论、数据和攻略。计算过程、原始脚本、验收报告保存在仓库与私有服务器目录，不能放进站点文档根目录。

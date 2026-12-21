@@ -158,6 +158,10 @@ const MOBS: Dictionary = {
 	"slime": {"name": "Slime", "src": "Stumplin", "sprite": "enemies/slime", "hp": 120, "dmg": 13, "atk_ms": 1493, "aspd": 670, "move": 125, "crit_bp": 1000, "critdmg_bp": 15000, "dodge_bp": 0, "hd_hp": 0, "hd_dmg": 0, "size": 4, "sp": 10, "abil": ["EnemyBasicAttack"], "phases": [], "ranged": false, "dt": "physical", "scale": 100, "tint": "ffffff", "fly": 0, "lead": 0, "key_ppm": 0}, 
 	"void_stalker": {"name": "Void Stalker", "src": "VolcanoCinderlash", "sprite": "enemies/lizardman", "hp": 200, "dmg": 18, "atk_ms": 1333, "aspd": 750, "move": 150, "crit_bp": 1000, "critdmg_bp": 15000, "dodge_bp": 0, "hd_hp": 0, "hd_dmg": 0, "size": 10, "sp": 10, "abil": ["EnemyBasicAttackLongerRangeFIre"], "phases": [], "ranged": true, "dt": "fire", "scale": 100, "tint": "b08aff", "fly": 0, "lead": 0, "key_ppm": 0}, 
 	"void_devourer": {"name": "Void Devourer", "src": "VolcanoDemonLord", "sprite": "bosses/void_devourer", "hp": 10000, "dmg": 35, "atk_ms": 1333, "aspd": 750, "move": 160, "crit_bp": 1500, "critdmg_bp": 20000, "dodge_bp": 0, "hd_hp": 11000, "hd_dmg": 38, "size": 16, "sp": 10, "abil": ["EnemyBasicAttack", "VolcanoDemonLordWingSlam"], "phases": [[70, ["EnemyBasicAttack", "VolcanoDemonLordWingSlam"]], [35, ["EnemyBasicAttack", "VolcanoDemonLordFireLaser"]], [0, ["EnemyBasicAttack", "VolcanoDemonLordWingSlam", "VolcanoDemonLordFlyingLaser"]]], "ranged": false, "dt": "physical", "scale": 100, "tint": "ffffff", "fly": 0, "lead": 2, "drop": "band_of_the_drowned", "key_ppm": 0}, 
+
+	"ss_knight": {"name": "Shadow Knight", "src": "ShadowKnight", "sprite": "bosses/ss_knight", "hp": 10000, "dmg": 35, "atk_ms": 1200, "aspd": 800, "move": 180, "crit_bp": 1500, "critdmg_bp": 20000, "dodge_bp": 0, "hd_hp": 11000, "hd_dmg": 38, "sp": 10, "phases": [], "scale": 100, "tint": "ffffff", "fly": 0, "lead": 2, "drop": "", "key_ppm": 0, "nobest": true, "size": 12, "abil": ["EnemyBasicAttack", "SsCleave", "SsLeap", "SsWarcry"], "ranged": false, "dt": "physical"}, 
+	"ss_mage": {"name": "Shadow Mage", "src": "ShadowMage", "sprite": "bosses/ss_mage", "hp": 10000, "dmg": 35, "atk_ms": 1200, "aspd": 800, "move": 180, "crit_bp": 1500, "critdmg_bp": 20000, "dodge_bp": 0, "hd_hp": 11000, "hd_dmg": 38, "sp": 10, "phases": [], "scale": 100, "tint": "ffffff", "fly": 0, "lead": 2, "drop": "", "key_ppm": 0, "nobest": true, "size": 10, "abil": ["SsBolt", "SsFrozenOrb", "SsMeteor", "SsArcStorm"], "ranged": true, "dt": "fire"}, 
+	"ss_assassin": {"name": "Shadow Assassin", "src": "ShadowAssassin", "sprite": "bosses/ss_assassin", "hp": 10000, "dmg": 35, "atk_ms": 1200, "aspd": 800, "move": 180, "crit_bp": 1500, "critdmg_bp": 20000, "dodge_bp": 0, "hd_hp": 11000, "hd_dmg": 38, "sp": 10, "phases": [], "scale": 100, "tint": "ffffff", "fly": 0, "lead": 2, "drop": "", "key_ppm": 0, "nobest": true, "size": 10, "abil": ["EnemyBasicAttack", "SsShadowStep", "SsVenomFan", "SsEclipse", "SsMirrorDance"], "ranged": false, "dt": "physical"}, 
 	"void_herald": {"name": "Void Herald", "src": "VolcanoDragon", "sprite": "enemies/gargoyle", "hp": 6000, "dmg": 30, "atk_ms": 1667, "aspd": 600, "move": 160, "crit_bp": 1500, "critdmg_bp": 20000, "dodge_bp": 0, "hd_hp": 7000, "hd_dmg": 34, "size": 16, "sp": 10, "abil": ["VolcanoDragonFireball", "VolcanoDragonMeteor"], "phases": [], "ranged": true, "dt": "fire", "scale": 170, "tint": "c8a0ff", "fly": 24, "lead": 1, "key_ppm": 1000000}, 
 	"void_bat": {"name": "Void Bat", "src": "VolcanoEmberBat", "sprite": "enemies/bat", "hp": 200, "dmg": 15, "atk_ms": 800, "aspd": 1250, "move": 190, "crit_bp": 1000, "critdmg_bp": 15000, "dodge_bp": 2000, "hd_hp": 0, "hd_dmg": 0, "size": 8, "sp": 10, "abil": ["EnemyBasicAttack"], "phases": [], "ranged": false, "dt": "physical", "scale": 120, "tint": "c8a0ff", "fly": 30, "lead": 0, "key_ppm": 0}, 
 	"void_ghoul": {"name": "Void Ghoul", "src": "VolcanoHellguard", "sprite": "enemies/ghoul", "hp": 350, "dmg": 20, "atk_ms": 1333, "aspd": 750, "move": 160, "crit_bp": 1000, "critdmg_bp": 15000, "dodge_bp": 0, "hd_hp": 0, "hd_dmg": 0, "size": 10, "sp": 10, "abil": ["EnemyBasicAttack"], "phases": [], "ranged": false, "dt": "physical", "scale": 100, "tint": "b08aff", "fly": 0, "lead": 0, "key_ppm": 0}, 
@@ -220,6 +224,18 @@ const EABIL: Dictionary = {
 	"VolcanoDragonFireball": {"name": "Molten Spit", "basic": true, "range": 90, "cd": 1000, "stand": 0, "proj": true, "fx": [["dmg", 1000, "fire", true, 0]]}, 
 	"VolcanoDragonMeteor": {"name": "Magma Burst", "basic": false, "range": 100, "cd": 8000, "stand": 0, "fx": [["dmg", 1100, "fire", false, 0], ["zone", 200, 5, 1000, 500, "fire"]]}, 
 	"WaspPoisonSpit": {"name": "Poison Spit", "basic": true, "range": 80, "cd": 1500, "stand": 0, "proj": true, "fx": [["st", "e_poison", 2000], ["dmg", 150, "poison", true, 0]]}, 
+
+	"SsCleave": {"name": "Shadow Cleave", "basic": false, "range": 22, "cd": 5000, "stand": 400, "fx": [["dmg", 1600, "physical", true, 0], ["st", "e_bleed", 10000]]}, 
+	"SsLeap": {"name": "Dread Leap", "basic": false, "range": 120, "cd": 9000, "stand": 500, "fx": [["dash"], ["dmg", 1400, "physical", true, 0], ["st", "e_stun", 3000]]}, 
+	"SsWarcry": {"name": "Shadow Warcry", "basic": false, "range": 40, "cd": 14000, "stand": 300, "fx": [["st", "frenzy", 10000]]}, 
+	"SsBolt": {"name": "Shadow Bolt", "basic": true, "range": 130, "cd": 1500, "stand": 0, "proj": true, "fx": [["dmg", 1000, "fire", true, 0]]}, 
+	"SsFrozenOrb": {"name": "Frozen Orb", "basic": false, "range": 130, "cd": 7000, "stand": 400, "proj": true, "fx": [["dmg", 1300, "cold", true, 0], ["st", "e_chill", 10000]]}, 
+	"SsMeteor": {"name": "Shadow Meteor", "basic": false, "range": 130, "cd": 10000, "stand": 600, "fx": [["dmg", 1200, "fire", false, 0], ["zone", 200, 4, 1000, 400, "fire"]]}, 
+	"SsArcStorm": {"name": "Arc Storm", "basic": false, "range": 130, "cd": 13000, "stand": 3000, "chan": [3000, 500], "fx": [["dmg", 380, "lightning", false, 0]]}, 
+	"SsShadowStep": {"name": "Shadow Step", "basic": false, "range": 140, "cd": 7000, "stand": 300, "fx": [["dash"], ["dmg", 1200, "physical", true, 0], ["st", "e_vuln", 10000]]}, 
+	"SsVenomFan": {"name": "Venom Fan", "basic": false, "range": 60, "cd": 6000, "stand": 300, "proj": true, "fx": [["dmg", 700, "poison", true, 0], ["st", "e_poison", 10000]]}, 
+	"SsEclipse": {"name": "Formless Eclipse", "basic": false, "range": 200, "cd": 16000, "stand": 2600, "chan": [2600, 2600], "fx": [["dmg", 3200, "arcane", false, 0], ["zone", 300, 4, 1000, 350, "arcane"]]}, 
+	"SsMirrorDance": {"name": "Mirror Dance", "basic": false, "range": 30, "cd": 20000, "stand": 4000, "chan": [4000, 400], "self": "immune", "fx": [["dmg", 450, "physical", true, 0]]}, 
 }
 
 
@@ -236,6 +252,7 @@ const ESTATUS: Dictionary = {
 	"scaleup": {"src": "EnemyAirWarlordScaleUp", "name": "Swelling Fury", "on": "self", "ms": 30000, "max": 5, "dmg_pct": 20}, 
 	"regen": {"src": "EnemyDefiledWyrmRegen", "name": "Everliving Blood", "on": "self", "ms": 12000, "max": 1, "regen_bp": 100}, 
 	"immune": {"src": "EnemyImmune", "name": "Untouchable", "on": "self", "ms": 6600, "max": 1, "immune": true}, 
+	"ss_aegis": {"src": "SsAegis", "name": "Aegis of Forms", "on": "self", "ms": 1000, "max": 1}, 
 }
 
 

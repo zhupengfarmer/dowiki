@@ -42447,7 +42447,7 @@ const TALENTS: = {
 	"as_bloodwyrm_4": {
 		"cls": "doomcaller", 
 		"name": "Bloodletting", 
-		"desc": "Your hits heal you for {value} of the damage. At most 500 Life per hit.", 
+		"desc": "Your hits heal you for {value} of the damage. At most 1000 Life per hit.", 
 		"max": 1, 
 		"req": 0, 
 		"cap": "", 
@@ -42464,7 +42464,7 @@ const TALENTS: = {
 					[
 						"heal_dmg", 
 						"$value", 
-						500
+						1000
 					]
 				], 
 				"if": [
@@ -43855,7 +43855,7 @@ const WYRM_AURAS: = {
 		"buff": "aura_blood", 
 		"icon": "S_wb_blood", 
 		"col": "c03060", 
-		"desc": "You deal {speed} more damage, plus {glowSpeed} for each Zeal, and your hits heal you for {leech} of the damage, plus {glowLeech} for each Zeal (at most 500 Life per hit). When it hands over it heals {release} of Max HP per Zeal.", 
+		"desc": "You deal {speed} more damage, plus {glowSpeed} for each Zeal, and your hits heal you for {leech} of the damage, plus {glowLeech} for each Zeal (at most 1000 Life per hit). When it hands over it heals {release} of Max HP per Zeal.", 
 		"tok": {
 			"speed": [
 				800, 

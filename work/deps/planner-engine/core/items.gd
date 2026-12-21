@@ -208,7 +208,7 @@ static func pick_unique(rng: DRng, rar: int, cls: String, slot: String, lvl: int
 
 
 static func generate(rng: DRng, ilvl: int, rar: int, hero_cls: String, slot: String = "", cls: String = "?", 
-		ancient_bp: int = Defs.ANCIENT_BP, own_bp: int = Defs.OWN_CLASS_BP, q: int = 0, top_il: int = 0, force_uq: String = "") -> Dictionary:
+		ancient_bp: int = Defs.ANCIENT_BP, own_bp: int = Defs.OWN_CLASS_BP, q: int = 0, top_il: int = 0, force_uq: String = "", il_exact: bool = false) -> Dictionary:
 	if WikiData.UNIQUES.has(force_uq):
 		rar = maxi(rar, int(WikiData.UNIQUES[force_uq]["rar"]))
 	var forced_slot: = slot
@@ -244,7 +244,7 @@ static func generate(rng: DRng, ilvl: int, rar: int, hero_cls: String, slot: Str
 
 	var ix: = 0
 	if top_il > 0:
-		ix = maxi(0, top_il - (0 if ancient else rng.range_i(0, Defs.DIFF_ITEM_LEVEL_SPREAD)) - ilvl * (Defs.ITEM_LEVELS_PER_LEVEL + q))
+		ix = maxi(0, top_il - (0 if ancient or il_exact else rng.range_i(0, Defs.DIFF_ITEM_LEVEL_SPREAD)) - ilvl * (Defs.ITEM_LEVELS_PER_LEVEL + q))
 	var item: = {"id": 0, "slot": slot, "ilvl": ilvl, "rar": rar, "cls": "" if jewelry else cls, "ancient": ancient, 
 		"up": 0, "lock": false, "stats": {}, "affixes": [], "sec": [], "base": "", "wtype": "", "nm": 0, "q": q}
 	if ix > 0:
@@ -804,8 +804,9 @@ static func is_pouch(item: Dictionary) -> bool:
 
 static func make_pouch(pid: String) -> Dictionary:
 	var d: Dictionary = ForgeData.POUCHES[pid]
+	var base: String = ("ui/pouch_urp_" + str(d["urp"])) if d.has("urp") else ("ui/pouch_" + pid)
 	return {"id": 0, "slot": "pouch", "pouch": pid, "ilvl": 1, "rar": int(d["rar"]), "cls": "", "ancient": false, "up": 0, 
-		"lock": false, "base": "ui/pouch_" + pid, "stats": {}, "affixes": [], "sec": [], "nm": 0}
+		"lock": false, "base": base, "stats": {}, "affixes": [], "sec": [], "nm": 0}
 
 
 static func pouch_info(item: Dictionary) -> Dictionary:
@@ -814,8 +815,83 @@ static func pouch_info(item: Dictionary) -> Dictionary:
 
 
 
+
+
+
+
+static func is_uber_rare(item: Dictionary) -> bool:
+	return bool(item.get("ur", false))
+
+
+static func is_uprint(item: Dictionary) -> bool:
+	return is_pouch(item) and bool(pouch_info(item).get("print", false))
+
+
+static func is_uber_key(item: Dictionary) -> bool:
+	return is_pouch(item) and str(item.get("pouch", "")) == "uber_key"
+
+
+
+static func uprint_il(step: int) -> int:
+	return Defs.stage_item_level(Defs.ZONE_COUNT, Defs.DEPTHS_PER_ZONE, EndlessData.DIFF) + EndlessData.il_bonus(step)
+
+
+
+static func roll_uber_fx(rng: DRng, slot: String, cls: String) -> String:
+	if rng.range_i(1, 100) <= ForgeData.UBER_FX_SIGIL_PCT:
+		var sids: Array = []
+		for sid: String in SigilData.ORDER:
+			var d: Dictionary = SigilData.SIGILS[sid]
+			var dc: Array = d.get("cls", [])
+			if str(d["slot"]) == slot and (dc.is_empty() or cls in dc):
+				sids.append(sid)
+		if not sids.is_empty():
+			return "s:" + str(sids[rng.range_i(0, sids.size() - 1)])
+	var tier: int = rng.weighted(ForgeData.UBER_CHARM_W)
+	var bids: Array = []
+	if tier == 3:
+		for ub: String in BlessData.ULT_ORDER:
+			var ucl: String = str(BlessData.BLESSINGS[ub].get("cls", ""))
+			if ucl == "" or ucl == cls:
+				bids.append(ub)
+	else:
+		for bid: String in BlessData.ORDER:
+			var bd: Dictionary = BlessData.BLESSINGS[bid]
+			if int(bd["rar"]) == Defs.Rarity.LEGENDARY + tier and not bd.get("ult", false) and (str(bd.get("cls", "")) == "" or str(bd.get("cls", "")) == cls):
+				bids.append(bid)
+	if bids.is_empty():
+		bids = BlessData.ULT_ORDER.duplicate()
+	return "b:" + str(bids[rng.range_i(0, bids.size() - 1)])
+
+
+
+static func make_uber_rare(rng: DRng, slot: String, step: int, cls: String) -> Dictionary:
+	var il: int = uprint_il(step)
+	var item: Dictionary = generate(rng, Defs.MAX_LEVEL, Defs.Rarity.RARE, cls, slot, cls, 0, 10000, 0, il, "", true)
+	item["sh"] = true
+	item["ur"] = true
+	item["ue"] = true
+	item["bd"] = true
+	item["ups"] = step
+	item["uf"] = roll_uber_fx(rng, slot, cls)
+	roll_sockets(rng, item)
+	return item
+
+
+
+static func uber_fx(item: Dictionary) -> Array:
+	var f: String = str(item.get("uf", ""))
+	if f.length() < 3 or f[1] != ":":
+		return []
+	return [f.substr(0, 1), f.substr(2)]
+
+
+
+
 static func is_ultimate(item: Dictionary) -> bool:
 	if bool(item.get("ult", false)):
+		return true
+	if is_uber_rare(item):
 		return true
 	if str(item.get("slot", "")) == "bless" and bool(BlessData.BLESSINGS.get(str(item.get("bl", "")), {}).get("ult", false)):
 		return true
@@ -1697,7 +1773,8 @@ static func bulk_ok(item: Dictionary) -> bool:
 		return false
 	if not Defs.ITEM_POOLS.has(str(item.get("slot", "")).trim_suffix("2")):
 		return true
-	return not ForgeData.is_shiny(item) and bound_sigil(item) == "" and int(item.get("up", 0)) == 0 and greater_count(item) == 0
+	return not ForgeData.is_shiny(item) and bound_sigil(item) == "" and int(item.get("up", 0)) == 0 and greater_count(item) == 0\
+	and not is_uber_rare(item)
 
 
 static func is_sigil(item: Dictionary) -> bool:

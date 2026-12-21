@@ -1,9 +1,11 @@
 {
   "name": "dowiki",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "private": true,
   "description": "Dungekon Wiki, bilingual guides and build planner",
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "devDependencies": {
     "acorn": "8.19.2",
     "jsqr": "1.4.0",

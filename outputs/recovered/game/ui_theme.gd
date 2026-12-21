@@ -31,6 +31,14 @@ const CORRUPT: = Color("f0445c")
 
 const DIFF: Array[Color] = [Color("e2b866"), Color("b58cff"), Color("ff6a4d")]
 const ENDLESS: = Color("ff3d6e")
+const UBER_ENDLESS: = Color("b45cff")
+const UBER_RARE: = Color("c04dff")
+const SHINY: = Color("ffd76a")
+
+
+
+static func endless_col(n: int) -> Color:
+	return UBER_ENDLESS if EndlessData.is_uber(n) else ENDLESS
 const STEAM: = Color("66c0f4")
 const STEAM_BG: = Color("16202d")
 
@@ -584,6 +592,8 @@ static func pet_col(mid: String) -> Color:
 static func item_color(item: Dictionary) -> Color:
 	if item.has("kon"):
 		return KON
+	if Items.is_uber_rare(item) or Items.is_uprint(item) or Items.is_uber_key(item):
+		return UBER_RARE
 	if Items.is_ultimate(item):
 		return ULT
 	return ABYSSAL if item.get("aby", false) else RARITY[clampi(Items.shown_rar(item), 0, RARITY.size() - 1)]

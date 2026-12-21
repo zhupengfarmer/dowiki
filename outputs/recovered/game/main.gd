@@ -2124,6 +2124,8 @@ func _net_begin(data: Dictionary) -> void :
 		if _net_user == "" and not itch:
 			steam = SteamSession.new(get_tree(), _steam_api())
 	elif FileAccess.file_exists("res://server/dk_server.gd") or FileAccess.file_exists("res://server/dk_server.gdc"):
+
+		UberData.TEST_ON = OS.is_debug_build() or OS.has_feature("dk_test")
 		transport = _local_server(data)
 		_net_user = str(_args.get("user", "local"))
 	net = NetClient.new(transport)

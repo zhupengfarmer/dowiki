@@ -1107,6 +1107,7 @@ var _stash_stabs: Array = []
 var _stash_ptabs: Array = []
 var _stash_buy_ptab: Button
 var _stash_open_btn: Button
+var _stash_take_btn: Button
 const POCKETS: Array[String] = ["charm", "sigil", "pouch"]
 const POCKET_COL: = {"charm": Color("b58cff"), "sigil": Color("ffb45a"), "pouch": Color("8fd46a")}
 
@@ -2024,6 +2025,13 @@ func _build_inventory() -> void :
 		groups[cur_group(mid0)].append(mid0)
 	groups["forge"].append("keys")
 	var rows: Array = [["trade", "forge", "herbs"]]
+
+	var n_tiles: = 0
+	for g0: String in rows[0]:
+		n_tiles += (groups[g0] as Array).size()
+	var cgap: = 10.0
+	var pitch: float = minf(CUR_TILE + 4.0, floorf((INV_W - 8.0 - cgap * (rows[0].size() - 1)) / maxf(1.0, float(n_tiles))))
+	var tile_px: float = minf(CUR_TILE, pitch - 3.0)
 	for ri in rows.size():
 		var gx: float = 4.0
 		var gy: float = 18.0 + ri * CUR_ROW
@@ -2036,15 +2044,15 @@ func _build_inventory() -> void :
 			var ids: Array = groups[g]
 			for k in ids.size():
 				var mid: String = ids[k]
-				var cell: = CurTile.new(CUR_TILE)
+				var cell: = CurTile.new(tile_px)
 				cell.rid = mid
 				cell.col = _cur_color(mid)
-				cell.position = Vector2(gx + k * (CUR_TILE + 4.0), gy + 15)
+				cell.position = Vector2(gx + k * pitch, gy + 15)
 				cell.tip_builder = func(r: String) -> Control: return _res_card(Items.make_res(r, maxi(1, sim.mat(r) if sim != null else 1)), "cur")
 				cell.picked.connect(_cur_pick)
 				_mat_bar.add_child(cell)
 				_mat_cells[mid] = cell
-			gx += ids.size() * (CUR_TILE + 4.0) + 14.0
+			gx += ids.size() * pitch + cgap
 
 
 
@@ -2262,7 +2270,7 @@ static func precious(item: Dictionary) -> bool:
 
 
 static func treasured(item: Dictionary) -> bool:
-	return not Items.is_fixed(item) and (int(item["rar"]) >= Defs.Rarity.MYTHIC or item.get("aby", false))
+	return not Items.is_fixed(item) and (int(item["rar"]) >= Defs.Rarity.MYTHIC or item.get("aby", false) or Items.is_uber_rare(item))
 
 
 
@@ -2442,7 +2450,10 @@ func _claim_card(item: Dictionary) -> Control:
 	var mid: String = str(item.get("mn", ""))
 	var have: int = sim.pet_stars(mid) if pet else 0
 	var title_key: String = "claim_title_pouch"
-	if pet:
+	var uprint: bool = Items.is_uprint(item)
+	if uprint:
+		title_key = "claim_title_uprint"
+	elif pet:
 		title_key = "claim_title_star" if have > 0 else "claim_title_pet"
 	elif Items.is_stone(item):
 		title_key = "claim_title_sup" if sup else "stone_redeem"
@@ -2463,7 +2474,7 @@ func _claim_card(item: Dictionary) -> Control:
 		pic.name = "ClaimPic"
 		pic.tex = Art.icon(item)
 		pic.socket = sup
-		pic.fc = UITheme.ULT if Items.is_ultimate(item) else UITheme.SUP_TEAL
+		pic.fc = UITheme.UBER_RARE if Items.is_uprint(item) or Items.is_uber_key(item) else (UITheme.ULT if Items.is_ultimate(item) else UITheme.SUP_TEAL)
 		pic.glow = Color((pic.fc if sup else col), 0.35)
 		pic.custom_minimum_size = Vector2(0, 58)
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2474,6 +2485,8 @@ func _claim_card(item: Dictionary) -> Control:
 		kind = L.t("minion_type", [pet_rar_name(mid)])
 	elif sup:
 		kind = "%s  ·  %s" % [L.t("stone_support_ult" if Items.is_ultimate(item) else "stone_support"), L.support_req(str(item["sg"]))]
+	elif uprint:
+		kind = L.t("uprint_type", [L.t("slot_" + str(Items.pouch_info(item)["urp"]))])
 	elif pouch:
 		kind = L.t("pouch_type", [L.rar_name(item)])
 	if kind != "":
@@ -2517,6 +2530,12 @@ func _claim_card(item: Dictionary) -> Control:
 			mb.add_child(_claim_label(L.t("claim_sup_goes", [L.ab(f) if Defs.ABILITIES.has(f) else f]), 12, UITheme.SUP_TEAL))
 		else:
 			mb.add_child(_claim_label(L.t("ask_stone_redeem", [L.item_name(item)]), 13, UITheme.TEXT))
+	elif uprint:
+		var upd: Dictionary = Items.pouch_info(item)
+		mb.add_child(_claim_label(L.t("uprint_becomes", [L.t("slot_" + str(upd["urp"])), L.t("cls_" + str(sim.st["hero"]["cls"]))]), 13, UITheme.TEXT))
+		mb.add_child(_claim_label(L.t("uprint_il", [L.num(Items.uprint_il(int(upd["b"]))), L.num(int(upd["b"]))]), 13, UITheme.UBER_RARE.lightened(0.25)))
+		mb.add_child(_claim_label(L.t("uprint_shiny"), 12, UITheme.SHINY))
+		mb.add_child(_claim_label(L.t("uprint_fx"), 12, TIP_BLUE))
 	elif pouch:
 		var pd: Dictionary = Items.pouch_info(item)
 		var mat: String = str(pd.get("mat", "small_taz"))
@@ -2556,7 +2575,7 @@ func _claim_card(item: Dictionary) -> Control:
 	lk.custom_minimum_size = Vector2(16, 18)
 	lk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wr.add_child(lk)
-	var wkey: String = "claim_bound_pouch" if pouch else ("claim_bound_steam" if Items.steam_tradable(item) else "claim_bound")
+	var wkey: String = "claim_bound_uprint" if uprint else ("claim_bound_pouch" if pouch else ("claim_bound_steam" if Items.steam_tradable(item) else "claim_bound"))
 	var wl: = UITheme.label(L.t(wkey), 12, Color("ffc2b8"))
 	wl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	wl.custom_minimum_size = Vector2(260, 0)
@@ -2596,6 +2615,11 @@ func _claim_here(item: Dictionary, alt: String, on_alt: Callable, from: String) 
 
 
 func _open_pouch(item: Dictionary, alt: String = "", on_alt: Callable = Callable(), from: String = "inv") -> void :
+	if Items.is_uprint(item):
+
+		var ud: = {"a": "uprint_open", "id": int(item["id"])}
+		_claim_win(from).ask_card(_claim_card(item), L.t("uprint_open"), L.t("ask_cancel"), func() -> void : _send(ud), L.t(alt) if alt != "" else "", on_alt)
+		return
 	var err: String = sim.pouch_error(item)
 	if err != "" and alt == "":
 		Sfx.play("error")
@@ -3038,7 +3062,7 @@ func _refresh_detail() -> void :
 	elif Items.is_pouch(item):
 		var po_id: int = item["id"]
 		var pe: String = sim.pouch_error(item)
-		var ob: = _detail_btn(L.t("pouch_open"))
+		var ob: = _detail_btn(L.t("uprint_open") if Items.is_uprint(item) else L.t("pouch_open"))
 		ob.disabled = pe != "" or item.get("lock", false)
 		ob.tooltip_text = L.t("err_" + pe) if pe != "" else ""
 		ob.pressed.connect( func() -> void :
@@ -3133,8 +3157,11 @@ func _show_item_actions(s: ItemSlot) -> void :
 	elif Items.is_pouch(item):
 		var pd: Dictionary = Items.pouch_info(item)
 		var perr: String = sim.pouch_error(item)
-		acts.append(["icons/ui/gold" if str(pd.get("mat", "")) == "gold" else "icons/ui/mat_" + str(pd.get("mat", "small_taz")), L.t("pouch_open"), "+" + L.short(int(pd.get("n", 0))), perr == "" and not locked, func() -> void : _open_pouch(item), 
-			L.t("err_" + perr) if perr != "" else (L.t("act_locked_tip") if locked else "")])
+		if Items.is_uprint(item):
+			acts.append(["icons/ui/pouch_uber_key", L.t("uprint_open"), "", not locked, func() -> void : _open_pouch(item), L.t("act_locked_tip") if locked else ""])
+		else:
+			acts.append(["icons/ui/gold" if str(pd.get("mat", "")) == "gold" else "icons/ui/mat_" + str(pd.get("mat", "small_taz")), L.t("pouch_open"), "+" + L.short(int(pd.get("n", 0))), perr == "" and not locked, func() -> void : _open_pouch(item), 
+				L.t("err_" + perr) if perr != "" else (L.t("act_locked_tip") if locked else "")])
 		acts.append(["icons/ui/loot_chest", L.t("act_stash"), "", sim.stash_room(item), func() -> void : _stash_item(id), ""])
 		acts.append(["lock", L.t("unlock") if locked else L.t("lock"), "L", true, func() -> void : _send({"a": "lock", "id": id}), ""])
 	elif Items.is_sigil(item):
@@ -4928,6 +4955,10 @@ func _item_card(item: Dictionary, cmp: Variant, ctx: String, equipped: bool, eff
 
 	var kind_text: String = L.t("w_" + str(item["wtype"])) if str(item.get("slot", "")) == "weapon" and str(item.get("wtype", "")) != "" else L.t("slot_" + str(item["slot"]))
 	info.add_child(UITheme.label("%s %s" % [rar_text, kind_text], 13, col.darkened(0.1)))
+	if Items.is_uber_rare(item):
+
+		info.add_child(_spacer(4))
+		info.add_child(UberChip.new(L.t("rar_uber_rare").to_upper()))
 	if ForgeData.is_shiny(item):
 		info.add_child(_spacer(4))
 		var chip: = ShinyGlint.new("chip", L.t("shiny").to_upper())
@@ -5082,6 +5113,7 @@ func _item_card(item: Dictionary, cmp: Variant, ctx: String, equipped: bool, eff
 
 	if Items.bound_sigil(item) != "":
 		_sigil_lines(box, Items.bound_sigil(item), true)
+	_uber_lines(box, item)
 	var unique: Dictionary = {} if Items.is_divine(item) or Items.bound_sigil(item) != "" else Sim.unique_of(item)
 	if not unique.is_empty():
 		box.add_child(_spacer(5))
@@ -6253,20 +6285,40 @@ func _build_stash() -> void :
 	_stash_open_btn.add_theme_stylebox_override("disabled", UITheme.box(UITheme.BG_SLOT, Color(1, 1, 1, 0.1), 1, 3, 2, 2))
 	_stash_open_btn.add_theme_color_override("font_color", Color("c8efb0"))
 	_stash_open_btn.focus_mode = Control.FOCUS_NONE
-	_stash_open_btn.position = Vector2(238, 226)
-	_stash_open_btn.size = Vector2(110, 26)
+	_stash_open_btn.position = Vector2(260, 226)
+	_stash_open_btn.size = Vector2(88, 26)
+	_stash_open_btn.clip_text = true
+	_stash_open_btn.tooltip_text = L.t("stash_open_pouches_tip")
 	_stash_open_btn.visible = false
 	_stash_open_btn.pressed.connect( func() -> void :
 		Sfx.play("click")
 		var npp: int = 0
 		for pp2: Dictionary in sim.st["stash"]:
-			if sim.stash_kind(pp2) == "pouch" and not pp2.get("lock", false):
+			if sim.stash_kind(pp2) == "pouch" and not pp2.get("lock", false) and not Items.is_uprint(pp2) and not Items.is_uber_key(pp2):
 				npp += 1
 		wins["stash"].ask(L.t("ask_open_pouches_st", [npp]) + "\n" + L.t("claim_bound_pouch"), L.t("stash_open_pouches"), L.t("ask_cancel"), func() -> void :
 			var got2: Array = _pouch_preview([sim.st["stash"]], true)
 			_send({"a": "pouch_open_all", "name": "stash"})
 			_pouch_sum_popup("stash", got2)))
 	chest.add_child(_stash_open_btn)
+
+	_stash_take_btn = Button.new()
+	_stash_take_btn.text = L.t("stash_take_pouches")
+	_stash_take_btn.tooltip_text = L.t("stash_take_pouches_tip")
+	_stash_take_btn.clip_text = true
+	_stash_take_btn.add_theme_font_size_override("font_size", 12)
+	_stash_take_btn.add_theme_stylebox_override("normal", UITheme.box(UITheme.BG_RAISED, UITheme.BORDER, 1, 3, 2, 2))
+	_stash_take_btn.add_theme_stylebox_override("hover", UITheme.box(UITheme.BG_RAISED.lightened(0.08), UITheme.BORDER_HI, 1, 3, 2, 2))
+	_stash_take_btn.add_theme_stylebox_override("pressed", UITheme.box(UITheme.BG_SLOT, UITheme.BORDER_HI, 1, 3, 2, 2))
+	_stash_take_btn.add_theme_stylebox_override("disabled", UITheme.box(UITheme.BG_SLOT, Color(1, 1, 1, 0.1), 1, 3, 2, 2))
+	_stash_take_btn.focus_mode = Control.FOCUS_NONE
+	_stash_take_btn.position = Vector2(168, 226)
+	_stash_take_btn.size = Vector2(88, 26)
+	_stash_take_btn.visible = false
+	_stash_take_btn.pressed.connect( func() -> void :
+		Sfx.play("click")
+		_send({"a": "unstash_pocket", "name": "pouch"}))
+	chest.add_child(_stash_take_btn)
 
 	var n_pages: int = maxi(Defs.STASH_FREE_PAGES, ShopData.BASE_PAGES + ShopData.PAGES_MAX)
 
@@ -6819,20 +6871,23 @@ func _refresh_stash() -> void :
 		_stash_charm_slots[n].set_dim(q != "" and cit != null and not stash_match(cit, q))
 	_stash_auto_sw.visible = on_pocket
 	_stash_auto_l.visible = on_pocket
-	_stash_open_btn.visible = false
+
+	_stash_open_btn.visible = on_pocket and _stash_sec == "pouch"
+	_stash_take_btn.visible = _stash_open_btn.visible
 	if _stash_open_btn.visible:
 		var any_p: = false
 		for pp: Dictionary in pouches:
-			if not pp.get("lock", false):
+			if not pp.get("lock", false) and not Items.is_uprint(pp) and not Items.is_uber_key(pp):
 				any_p = true
 				break
 		_stash_open_btn.disabled = not any_p
+		_stash_take_btn.disabled = pouches.is_empty() or sim.st["inv"].size() >= sim.inv_cap()
 	if on_pocket:
 		var aon: bool = sim.auto_stash_on(_stash_sec)
 		if _stash_auto_sw.on != aon:
 			_stash_auto_sw.on = aon
 		_stash_auto_l.text = L.t("stash_auto_" + _stash_sec)
-		_stash_auto_l.size.x = 166.0 if _stash_sec == "pouch" else 282.0
+		_stash_auto_l.size.x = 98.0 if _stash_sec == "pouch" else 282.0
 		_stash_auto_l.add_theme_color_override("font_color", UITheme.TEXT if aon else UITheme.TEXT_DIM)
 		_stash_auto_l.tooltip_text = L.t("stash_auto_tip")
 		_stash_auto_sw.tooltip_text = _stash_auto_l.tooltip_text
@@ -7328,7 +7383,12 @@ func detail_rows(tab_id: String) -> Array:
 			var resist: Array = []
 			for t: String in Defs.DMG_TYPES:
 
-				resist.append([L.stat_name("res_%s_bp" % t), L.t("st_capped", [L.pct(int(hs["res_%s_bp" % t])) + " %", L.pct(Defs.CAP_RES_BP) + " %"]), int(hs["res_%s_bp" % t]) == 0])
+
+				var rtxt: String = L.t("st_capped", [L.pct(int(hs["res_%s_bp" % t])) + " %", L.pct(Defs.CAP_RES_BP) + " %"])
+				var over: int = int(hs.get("res_%s_raw" % t, 0)) - Defs.CAP_RES_BP
+				if over > 0:
+					rtxt += "  +" + L.pct(over) + " %"
+				resist.append([L.stat_name("res_%s_bp" % t), rtxt, int(hs["res_%s_bp" % t]) == 0])
 
 			var rec: Array = [
 				plus.call("st_healrec", int(hs.get("heal_bp", 0))), 
@@ -8406,10 +8466,12 @@ class ZoneDrops:
 		_diff = 2
 		travel_btn.visible = false
 		if special == "uber":
-			var at: Array = UberData.BOSSES[UberData.ORDER[0]]["at"]
+			var at: Array = UberData.BOSSES[(map.ub_id() if map != null else str(UberData.ORDER[0]))]["at"]
 			_zone = int(at[0])
 			_stage = int(at[1])
 			_drops = sim.zone_drops(_zone, int(at[2]), "boss", _stage, _stage).filter( func(d: Dictionary) -> bool: return not (str(d["id"]) in ["key", "sig_legendary", "potion"]))
+			if str(UberData.BOSSES[(map.ub_id() if map != null else str(UberData.ORDER[0]))].get("key", "")) != "":
+				_drops = []
 		else:
 			var n: int = maxi(1, map.en_pick)
 			var zd: Array = EndlessData.zd(n)
@@ -8525,6 +8587,8 @@ class ZoneDrops:
 		match c:
 			"abyssal":
 				return UITheme.ABYSSAL
+			"uber":
+				return UITheme.UBER_RARE
 			"kon":
 				return UITheme.KON
 			"pouch":
@@ -8578,8 +8642,40 @@ class ZoneDrops:
 		return ""
 
 
+
+	func _draw_uber_key_reward(id: String) -> void :
+		var ud: Dictionary = UberData.BOSSES[id]
+		var pcol: Color = UITheme.UBER_RARE
+		UITheme.draw_fit(self, UITheme.font_title, Vector2(14, 26), L.t("uber_reward_win").to_upper(), HORIZONTAL_ALIGNMENT_LEFT, WD_LEFT - 20, 13, pcol)
+		var r: = Rect2(10, 40, WD_LEFT - 18, size.y - 50)
+		draw_style_box(UITheme.box(Color(pcol, 0.08), Color(pcol, 0.65), 1, 6), r)
+		var rows: Array = []
+		for lp: String in ud.get("loot", []):
+			rows.append(["icons/ui/pouch_" + lp, L.t("pouch_" + lp), "100 %", UITheme.ULT])
+		rows.append(["icons/ui/pouch_urp_any", L.t("wd_uprint"), "1 : %d" % int(ud.get("print_in", 10)), pcol])
+		var y: float = r.position.y + 10
+		for row: Array in rows:
+			var tex: Texture2D = Art.tex(str(row[0]))
+			if tex != null:
+				draw_texture_rect(tex, Rect2(r.position.x + 10, y, 30, 30), false)
+			UITheme.draw_fit(self, UITheme.font_bold, Vector2(r.position.x + 46, y + 14), str(row[1]), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 56, 12, (row[3] as Color).lightened(0.2))
+			UITheme.draw_fit(self, UITheme.font_body, Vector2(r.position.x + 46, y + 28), str(row[2]), HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 56, 11, UITheme.TEXT_DIM)
+			y += 38
+		var keys: int = sim.mat(str(ud["key"]))
+		var st_txt: String = L.t("uber_key_have", [keys]) if keys > 0 else L.t("uber_key_none")
+		var sc: Color = UITheme.GREEN if keys > 0 else UITheme.BAD
+		var sb: = Rect2(r.position.x + 12, r.end.y - 34, r.size.x - 24, 24)
+		draw_style_box(UITheme.box(Color(sc, 0.12), Color(sc, 0.55), 1, 4), sb)
+		var kt: Texture2D = Art.tex("icons/ui/mat_uber_key")
+		if kt != null:
+			draw_texture_rect(kt, Rect2(sb.position.x + 4, sb.position.y + 2, 20, 20), false)
+		UITheme.draw_fit(self, UITheme.font_bold, Vector2(sb.position.x + 28, sb.position.y + 17), st_txt, HORIZONTAL_ALIGNMENT_LEFT, sb.size.x - 32, 12, sc.lightened(0.2))
+
 	func _draw_uber_reward() -> void :
-		var id: String = UberData.ORDER[0]
+		var id: String = (map.ub_id() if map != null else str(UberData.ORDER[0]))
+		if str(UberData.BOSSES.get(id, {}).get("key", "")) != "":
+			_draw_uber_key_reward(id)
+			return
 		var pcol: Color = UITheme.RARITY[Defs.Rarity.DIVINE]
 		UITheme.draw_fit(self, UITheme.font_title, Vector2(14, 26), L.t("uber_reward_head").to_upper(), HORIZONTAL_ALIGNMENT_LEFT, WD_LEFT - 20, 13, UITheme.UBER)
 		var r: = Rect2(10, 40, WD_LEFT - 18, size.y - 50)
@@ -8616,7 +8712,7 @@ class ZoneDrops:
 			return
 		var dcol: Color = UITheme.DIFF[clampi(_diff, 0, 2)]
 		if special == "endless":
-			dcol = UITheme.ENDLESS
+			dcol = UITheme.endless_col(map.en_pick if map != null else 0)
 
 		draw_rect(Rect2(WD_LEFT, 10, 1, size.y - 20), Color(UITheme.BORDER_HI, 0.25))
 		if special == "uber":
@@ -8653,11 +8749,16 @@ class ZoneDrops:
 			UITheme.draw_fit(self, UITheme.font_body, Vector2(tx, r.position.y + 37), sub, HORIZONTAL_ALIGNMENT_LEFT, r.end.x - tx - 6, 12, UITheme.TEXT_DIM)
 
 		var head: String = L.t("wd_drops", [L.t("wd_kind_" + kind) if known(kind) else "???"])
+		var key_boss: bool = special == "uber" and map != null and str(UberData.BOSSES.get(map.ub_id(), {}).get("key", "")) != ""
 		if special == "uber":
 			head = L.t("uber_also")
+		if key_boss:
+			head = L.t("uber_key_nothing_h")
 		UITheme.draw_fit(self, UITheme.font_title, Vector2(WD_LEFT + 16, 26), head.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, UITheme.GOLD if special != "uber" else UITheme.UBER)
 		var note: String = "%s  ·  %s" % [L.t("map_stage", [_zone, _stage]), L.t("diff_" + str(Defs.DIFFICULTIES[_diff]["id"]))]
-		if special == "uber":
+		if key_boss:
+			note = ""
+		elif special == "uber":
 			note = L.t("uber_drop_note")
 		elif special == "endless":
 			note = L.t("endless_drop_note", [map.en_pick])
@@ -8666,6 +8767,12 @@ class ZoneDrops:
 		UITheme.draw_fit(self, UITheme.font_body, Vector2(nx, 26), note, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(dcol, 0.85) if special != "uber" else Color(UITheme.UBER, 0.85))
 		draw_line(Vector2(WD_LEFT + 14, 36), Vector2(size.x - 14, 36), Color(UITheme.BORDER_HI, 0.25), 1.0)
 		var g: = _grid_rect()
+		if key_boss:
+			var kmsg: String = L.t("uber_key_nothing")
+			var kc: = g.get_center()
+			var kw: float = UITheme.font_body.get_string_size(kmsg, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+			UITheme.draw_fit(self, UITheme.font_body, Vector2(kc.x - minf(kw, g.size.x - 20) * 0.5, kc.y), kmsg, HORIZONTAL_ALIGNMENT_LEFT, g.size.x - 20, 13, UITheme.TEXT_DIM)
+			return
 		if not known(kind):
 			var c: = g.get_center()
 			var qw2: float = UITheme.font_title.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, 54).x
@@ -8773,7 +8880,7 @@ func _refresh_world() -> void :
 	if _wdrops != null:
 		_wdrops.sim = sim
 
-		_wdrops.visible = ( not _map.uber_mode or sim.uber_open(str(UberData.ORDER[0]))) and ( not _map.endless_mode or sim.endless_open())
+		_wdrops.visible = ( not _map.uber_mode or sim.uber_open(_map.ub_id())) and ( not _map.endless_mode or sim.endless_open())
 
 
 
@@ -12805,6 +12912,8 @@ func _pouch_preview(lists: Array, pocket: bool) -> Array:
 		for it: Dictionary in li:
 			if not Items.is_pouch(it) or it.get("lock", false) or (pocket and sim.stash_kind(it) != "pouch"):
 				continue
+			if Items.is_uprint(it) or Items.is_uber_key(it):
+				continue
 			var pd: Dictionary = Items.pouch_info(it)
 			if pd.is_empty():
 				continue
@@ -15067,10 +15176,28 @@ func _pouch_card(item: Dictionary, ctx: String) -> Control:
 	kind.add_theme_constant_override("separation", -2)
 	kind.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	kind.add_child(UITheme.outline(UITheme.label(L.item_name(item), 16, rcol.lightened(0.1), true), 3, Color(0, 0, 0, 0.7)))
-	kind.add_child(UITheme.label(L.t("pouch_type", [L.rar_name(item)]), 12, UITheme.TEXT_DIM))
+	var is_up: bool = Items.is_uprint(item)
+	kind.add_child(UITheme.label(L.t("uprint_type", [L.t("slot_" + str(pd.get("urp", "")))]) if is_up else L.t("pouch_type", [L.rar_name(item)]), 12, UITheme.TEXT_DIM))
 	head.add_child(kind)
 	box.add_child(head)
 	box.add_child(_spacer(8))
+	if is_up:
+
+		box.add_child(UberChip.new(L.t("rar_uber_rare").to_upper()))
+		box.add_child(_spacer(6))
+		for ln: Array in [[L.t("uprint_il", [L.num(Items.uprint_il(int(pd["b"]))), L.num(int(pd["b"]))]), UITheme.UBER_RARE.lightened(0.3)], 
+				[L.t("uprint_shiny"), UITheme.SHINY], [L.t("uprint_fx"), TIP_BLUE], [L.t("uprint_how"), UITheme.TEXT]]:
+			var ul: = UITheme.label(str(ln[0]), 13, ln[1])
+			ul.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			ul.custom_minimum_size = Vector2(260, 0)
+			box.add_child(ul)
+			box.add_child(_spacer(3))
+		_tip_rule(box)
+		var ufoot: = HBoxContainer.new()
+		ufoot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ufoot.add_child(UITheme.label(L.t("uprint_steam_only"), 12, UITheme.STEAM.lightened(0.2)))
+		box.add_child(ufoot)
+		return card
 	var holds: = HBoxContainer.new()
 	holds.add_theme_constant_override("separation", 6)
 	holds.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -15081,10 +15208,10 @@ func _pouch_card(item: Dictionary, ctx: String) -> Control:
 	mi.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	mi.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holds.add_child(mi)
-	holds.add_child(UITheme.outline(UITheme.label(L.t("pouch_holds", [L.num(int(pd.get("n", 0))), L.t("mat_" + rid + "_pl") if L.has("mat_" + rid + "_pl") else L.t("mat_" + rid)]), 15, _cur_color(rid).lightened(0.15), true), 2, Color(0, 0, 0, 0.6)))
+	holds.add_child(UITheme.outline(UITheme.label(L.t("pouch_holds", [L.num(int(pd.get("n", 0))), L.t("mat_" + rid + "_pl") if L.has("mat_" + rid + "_pl") and int(pd.get("n", 0)) != 1 else L.t("mat_" + rid)]), 15, _cur_color(rid).lightened(0.15), true), 2, Color(0, 0, 0, 0.6)))
 	box.add_child(holds)
 	box.add_child(_spacer(6))
-	var dl: = UITheme.label(L.t("pouch_open_tip"), 13, UITheme.TEXT)
+	var dl: = UITheme.label(L.t("uber_key_tip") if Items.is_uber_key(item) else L.t("pouch_open_tip"), 13, UITheme.TEXT)
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dl.custom_minimum_size = Vector2(260, 0)
 	box.add_child(dl)
@@ -15095,7 +15222,7 @@ func _pouch_card(item: Dictionary, ctx: String) -> Control:
 	var gap: = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	foot.add_child(gap)
-	foot.add_child(UITheme.label(L.t("cur_tradable"), 12, UITheme.GREEN))
+	foot.add_child(UITheme.label(L.t("uprint_steam_only") if Items.is_ultimate(item) else L.t("cur_tradable"), 12, UITheme.STEAM.lightened(0.2) if Items.is_ultimate(item) else UITheme.GREEN))
 	box.add_child(foot)
 	var err: String = sim.pouch_error(item)
 	if ctx in ["inv", "loot", "stash"] and err != "":
@@ -15106,6 +15233,96 @@ func _pouch_card(item: Dictionary, ctx: String) -> Control:
 		box.add_child(hl)
 	return card
 
+
+
+
+func _uber_lines(box: Control, item: Dictionary) -> void :
+	if ForgeData.is_shiny(item) and Defs.ITEM_POOLS.has(str(item.get("slot", "")).trim_suffix("2")):
+
+		box.add_child(_spacer(4))
+		var shd: = UITheme.label(L.t("tip_shiny_d", [ForgeData.SHINY_T0_MAX]), 11, Color(UITheme.SHINY, 0.8))
+		shd.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		shd.custom_minimum_size = Vector2(232, 0)
+		shd.set_meta("shiny_d", true)
+		box.add_child(shd)
+	if int(item.get("lfk", 0)) > 0:
+		box.add_child(_spacer(3))
+		box.add_child(UITheme.label(L.t("tip_lf_kept", [int(item["lfk"])]), 11, Color("8fd46a")))
+	if item.get("ue", false) and not Items.is_uber_rare(item):
+		box.add_child(_spacer(4))
+		var ul0: = UITheme.label(L.t("tip_uberforged"), 12, Color(UITheme.UBER_RARE.lightened(0.3), 0.9))
+		ul0.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ul0.custom_minimum_size = Vector2(232, 0)
+		ul0.set_meta("uberforged", true)
+		box.add_child(ul0)
+	if item.get("ue", false) or Items.is_uber_rare(item):
+		box.add_child(_spacer(2))
+		var uc: = UITheme.label(L.t("tip_uber_craft"), 11, Color(UITheme.UBER_RARE.lightened(0.3), 0.75))
+		uc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		uc.custom_minimum_size = Vector2(232, 0)
+		box.add_child(uc)
+	if not Items.is_uber_rare(item):
+		return
+	var f: Array = Items.uber_fx(item)
+	if f.size() == 2:
+		box.add_child(_spacer(5))
+		var hd: = UITheme.label(L.t("tip_uber_fx").to_upper(), 12, UITheme.UBER_RARE.lightened(0.15))
+		hd.add_theme_font_override("font", UITheme.font_bold)
+		hd.set_meta("uber_fx", str(item["uf"]))
+		box.add_child(hd)
+		if str(f[0]) == "s":
+			_sigil_lines(box, str(f[1]), true)
+		elif BlessData.BLESSINGS.has(str(f[1])):
+			var bd: Dictionary = BlessData.BLESSINGS[str(f[1])]
+			var bcol: Color = UITheme.ULT if bd.get("ult", false) else UITheme.RARITY[clampi(int(bd["rar"]), 0, UITheme.RARITY.size() - 1)]
+			var nl: = UITheme.label(L.t("tip_uber_charm", [L.x(str(bd["name"]))]), 14, bcol.lightened(0.15))
+			nl.add_theme_font_override("font", UITheme.font_bold)
+			box.add_child(nl)
+			var dl: = UITheme.label(L.uq_desc(bd), 13, bcol.lightened(0.1))
+			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			dl.custom_minimum_size = Vector2(232, 0)
+			box.add_child(dl)
+			var bc: String = str(bd.get("cls", ""))
+			if bc != "" and bc != str(sim.st["hero"]["cls"]):
+				box.add_child(UITheme.label(L.t("tip_uber_charm_cls", [L.t("cls_" + bc)]), 12, UITheme.BAD))
+	box.add_child(_spacer(4))
+	var bl: = UITheme.label(L.t("tip_uber_bound"), 12, Color(UITheme.UBER_RARE.lightened(0.35), 0.9))
+	bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	bl.custom_minimum_size = Vector2(232, 0)
+	box.add_child(bl)
+
+
+
+class UberChip extends Control:
+	var text: = ""
+	var _t: = 0.0
+
+	func _init(txt: String = "") -> void :
+		text = txt
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		custom_minimum_size = Vector2(UITheme.font_bold.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 44, 20)
+		size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+	func _process(delta: float) -> void :
+		_t += delta
+		queue_redraw()
+
+	func _draw() -> void :
+		var w: float = size.x
+		var h: float = size.y
+		var c: Color = UITheme.UBER_RARE
+		var p: float = 0.5 + 0.5 * sin(_t * 2.4)
+		var pts: = PackedVector2Array([Vector2(10, 0), Vector2(w - 10, 0), Vector2(w, h * 0.5), Vector2(w - 10, h), Vector2(10, h), Vector2(0, h * 0.5)])
+		UITheme.poly(self, pts, Color(c.darkened(0.72), 0.95))
+		draw_polyline(pts + PackedVector2Array([pts[0]]), Color(c.lightened(0.2), 0.6 + 0.4 * p), 1.5, true)
+		for sx: float in [4.0, w - 4.0]:
+			var dir: float = 1.0 if sx < w * 0.5 else -1.0
+			for k in 3:
+				var y: float = h * (0.25 + 0.25 * k)
+				draw_line(Vector2(sx, y), Vector2(sx + dir * (4.0 + 2.0 * p), y), Color(c, 0.75), 1.0, true)
+		var tw: float = UITheme.font_bold.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+		UITheme.draw_fit_outline(self, UITheme.font_bold, Vector2((w - tw) * 0.5, h * 0.5 + 4.5), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 3, Color(0, 0, 0, 0.8))
+		UITheme.draw_fit(self, UITheme.font_bold, Vector2((w - tw) * 0.5, h * 0.5 + 4.5), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, c.lightened(0.45))
 
 
 func _sigil_lines(box: Control, sid: String, bound: bool) -> void :
@@ -18178,6 +18395,8 @@ func dev_run(line: String) -> String:
 				note = str(KonData.ITEMS[k_id]["name"])
 		"beast":
 			sends.append({"c": "beast"} if arg == "" else {"c": "beast", "on": arg == "on"})
+		"shift":
+			sends.append({"c": "shift"})
 		"life":
 			sends.append({"c": "life", "on": arg != "off"})
 		"abilities":

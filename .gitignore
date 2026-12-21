@@ -38,6 +38,21 @@ Thumbs.db
 /work/downloads/*
 !/work/downloads/planner/
 /work/logs/*
+!/work/logs/game-update-current/
+/work/logs/game-update-current/*
+!/work/logs/game-update-current/source-provenance.json
+!/work/logs/game-update-current/new-assets.json
+!/work/logs/game-update-current/new-entry-ids.json
+!/work/logs/game-update-current/monster-atlas.json
+!/work/logs/game-update-current/monster-validation.json
+!/work/logs/game-update-current/content-validation.json
+!/work/logs/game-update-current/planner-0181-validation.json
+!/work/logs/game-update-current/sweep-validation.json
+!/work/logs/game-update-current/browser-targets.json
+!/work/logs/game-update-current/table-diff.json
+!/work/logs/game-update-current/package-diff.json
+!/work/logs/game-update-current/endgame-analysis.md
+!/work/logs/game-update-current/items-analysis.md
 !/work/logs/game-update-20261218/
 !/work/logs/planner/
 !/work/logs/domain-do-20261219/
@@ -57,6 +72,7 @@ Thumbs.db
 *.pck
 *.pdb
 /outputs/dowiki-*.tar.gz.sha256
+/outputs/recovered/.autoconverted/
 
 # API/database backups never belong in a public repository
 **/wiki.env

@@ -15,9 +15,10 @@ const {setup}=require('./env.cjs'),root=setup(),children=require('./track-childr
   for(const route of ['/','/en/','/planner/','/en/planner/','/api/site-stats','/api/planner/builds']){const r=await fetch(origin+route);assert.equal(r.status,200,route);await r.arrayBuffer();}
   for(const route of ['/planner-engine/worker.gd','/source-manifest.json','/server.cjs']){const r=await fetch(origin+route);assert.equal(r.status,404,route);await r.arrayBuffer();}
   if(!process.env.PLANNER_GODOT)throw Error('Set PLANNER_GODOT to verify packaged calculation');
-  const v=JSON.parse(fs.readFileSync(path.join(temp,'planner-engine/check-update-0180.json')))[0];
-  const calc=await fetch(origin+'/api/planner/calculate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v.input)});assert.equal(calc.status,200);assert.deepEqual(await calc.json(),v.expected);
-  const result={passed:true,sourceCommit:manifest.sourceCommit,siteVersion:manifest.siteVersion,gameVersion:manifest.gameVersion,filesVerified:manifest.files.length,engineVector:v.name,archiveBytes:fs.statSync(archive).size,sha256:crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex')};
+  const proof=JSON.parse(fs.readFileSync(path.join(temp,'planner-engine/provenance.json'))),vector='check-update-'+proof.gameVersion.split('.').at(-1).padStart(4,'0')+'.json';
+  assert.equal(proof.gameVersion,manifest.gameVersion);const vectors=JSON.parse(fs.readFileSync(path.join(temp,'planner-engine',vector)));
+  for(const v of vectors){const calc=await fetch(origin+'/api/planner/calculate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v.input)});assert.equal(calc.status,200,v.name);assert.deepEqual(await calc.json(),v.expected,v.name);}
+  const result={passed:true,sourceCommit:manifest.sourceCommit,siteVersion:manifest.siteVersion,gameVersion:manifest.gameVersion,filesVerified:manifest.files.length,engineVectors:vectors.map(v=>v.name),archiveBytes:fs.statSync(archive).size,sha256:crypto.createHash('sha256').update(fs.readFileSync(archive)).digest('hex')};
   fs.writeFileSync(path.join(root,'work/logs/repository-package-test.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
  }finally{
   if(server){await new Promise(resolve=>server.close(resolve));server.closeAllConnections?.();}

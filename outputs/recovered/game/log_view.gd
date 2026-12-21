@@ -512,7 +512,7 @@ func _draw_meter() -> void :
 
 	var y: = LIST_Y + 14.0
 	var head: Array = [[L.t("meter_total") + "  ", UITheme.TEXT_DIM], [L.num(total), UITheme.TEXT], ["     " + L.t("meter_dps") + "  ", UITheme.TEXT_DIM], 
-		[L.num(total * 1000 / ms), UITheme.GOLD], ["     " + L.t("meter_time") + "  ", UITheme.TEXT_DIM], [span_text(int(m["ms"])), UITheme.TEXT]]
+		[L.num(Sim.mulq(total, 1000, ms)), UITheme.GOLD], ["     " + L.t("meter_time") + "  ", UITheme.TEXT_DIM], [span_text(int(m["ms"])), UITheme.TEXT]]
 	_parts(head, Vector2(4, y), 14, SIZE.x - 8.0)
 
 	var cy: = M_TOP - 6.0
@@ -548,8 +548,8 @@ func _draw_meter() -> void :
 		UITheme.draw_fit(self, UITheme.font_bold, Vector2(nx + 28.0, ry + 17.0), CombatLog.meter_name(str(r[0])), HORIZONTAL_ALIGNMENT_LEFT, 250.0, 13, UITheme.TEXT)
 
 		var cols: Array = _meter_cols()
-		var vals: Array = [L.num(int(r[2])), ("%d%%" % (int(r[3]) * 100 / int(r[5])) if int(r[5]) > 0 else "-"), L.num(int(r[1]) * 1000 / ms), L.num(int(r[1])), 
-			"%s%%" % L.dec(int(r[1]) * 1000 / maxi(1, total))]
+		var vals: Array = [L.num(int(r[2])), ("%d%%" % (int(r[3]) * 100 / int(r[5])) if int(r[5]) > 0 else "-"), L.num(Sim.mulq(int(r[1]), 1000, ms)), L.num(int(r[1])), 
+			"%s%%" % L.dec(Sim.mulq(int(r[1]), 1000, maxi(1, total)))]
 		for k in cols.size():
 			var c: Array = cols[k]
 			var strong: bool = k >= 3

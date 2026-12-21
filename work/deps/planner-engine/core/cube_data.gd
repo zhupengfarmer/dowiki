@@ -78,6 +78,11 @@ static func is_ult_stage(stage: int) -> bool:
 	return stage > STAGES
 
 
+
+const PAGES: = 3
+const PAGE_CD_S: = 60
+
+
 static func is_charm_stage(stage: int) -> bool:
 	return CHARM_STAGES.has(stage)
 

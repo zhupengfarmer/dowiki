@@ -191,12 +191,12 @@ const ROSTER_KEYS: Array[String] = ["t", "boss", "mini", "elite", "lvl", "mhp", 
 
 
 const ACT_NOROLL: Array[String] = ["cube_reset"]
-const ACT_INTENTS: Array[String] = ["upgrade", "reforge", "research", "forge", "pet_pull", "sigil_buy", "tool_use", "sigil_fuse", "cube_up", "cube_roll", "cube_reset", "cube_ult"]
+const ACT_INTENTS: Array[String] = ["upgrade", "reforge", "research", "forge", "pet_pull", "sigil_buy", "tool_use", "sigil_fuse", "cube_up", "cube_roll", "cube_reset", "cube_ult", "uprint_open"]
 const CLIENT_INTENTS: Array[String] = ["tool_buy", "tool_use", "minion", "stash_name", "corrupt", "research", "socket_add", "gem_set", "gem_remove", "gem_craft", "gem_buy", "gem_sell", "seal", 
 	"equip", "bless_equip", "minion_use", "bless_unequip", "unequip", "sell", "sell_all", "sort", "lock", "goto", "auto", "rerun", "next", "salvage", 
 	"salvagefilter", "sellfilter", "take", "take_all", "loot_sell", "loot_sell_all", "loot_salvage_all", "life", "slot", "skill", "unskill", "paragon", "paragon_reset", 
 	"respec", "stash", "unstash", "stash_all", "stash_move", "upgrade", "salvage_all", "potion_at", "potion_use", "potion_up", "reforge", "brew", "adv", 
-	"mail_delete", "mail_delete_read", "uber", "skin", "forge", "quench", "star_slot", "trait", "stone_put", "stone_take", "stone_move", "stone_get", "aura_set", "stone_del", "stone_lock", "stone_redeem", "mat_pack", "mat_unpack", "asc", "asc_node", "pet_pull", "taz_up", "pouch_open", "endless", "sigil_bind", "sigil_buy", "sigil_fuse", "auto_stash", "stash_seen", "lf", "sell_ids", "salvage_ids", "cube_up", "cube_roll", "cube_reset", "cube_ult", "pouch_open_all", "sell_trade"]
+	"mail_delete", "mail_delete_read", "uber", "skin", "forge", "quench", "star_slot", "trait", "stone_put", "stone_take", "stone_move", "stone_get", "aura_set", "stone_del", "stone_lock", "stone_redeem", "mat_pack", "mat_unpack", "asc", "asc_node", "pet_pull", "taz_up", "pouch_open", "endless", "sigil_bind", "sigil_buy", "sigil_fuse", "auto_stash", "stash_seen", "lf", "sell_ids", "salvage_ids", "cube_up", "cube_roll", "cube_reset", "cube_ult", "pouch_open_all", "sell_trade", "uprint_open", "unstash_pocket", "cube_page"]
 
 
 
@@ -378,6 +378,7 @@ func load_state(state: Dictionary) -> void :
 			bl_slots[bi] = null
 	st["hero"]["bless"] = bl_slots
 	_cube_clean()
+	_cube_pages_clean()
 	for key: String in ["mana", "shield", "pot_cd", "twin"]:
 		if not st.has(key):
 			st[key] = 0
@@ -1602,6 +1603,12 @@ func compute_stats(equip_override: Dictionary = {}) -> Dictionary:
 				var skey: String = str(c["primary"]) if str(m[0]) == "main" else str(m[0])
 				tot[skey] = int(tot.get(skey, 0)) + int(m[1])
 
+			var ufx: Array = Items.uber_fx(item)
+			if ufx.size() == 2 and str(ufx[0]) == "s":
+				for m: Array in Items.sigil_def(str(ufx[1])).get("mods", []):
+					var ukey: String = str(c["primary"]) if str(m[0]) == "main" else str(m[0])
+					tot[ukey] = int(tot.get(ukey, 0)) + int(m[1])
+
 	for m: Array in (pet_def(str(st["minion"]), pet_stars(str(st["minion"]))).get("mods", []) if MinionData.MINIONS.has(str(st.get("minion", ""))) else []):
 		var mkey: String = str(c["primary"]) if str(m[0]) == "main" else str(m[0])
 		tot[mkey] = int(tot.get(mkey, 0)) + int(m[1])
@@ -1631,6 +1638,14 @@ func compute_stats(equip_override: Dictionary = {}) -> Dictionary:
 				var ckey: String = str(c["primary"]) if str(m[0]) == "main" else str(m[0])
 				tot[ckey] = int(tot.get(ckey, 0)) + int(m[1])
 
+	for ubid: String in uber_charms():
+		if worn_bl.has(ubid):
+			continue
+		worn_bl[ubid] = true
+		for m: Array in BlessData.BLESSINGS[ubid].get("mods", []):
+			var ubkey: String = str(c["primary"]) if str(m[0]) == "main" else str(m[0])
+			tot[ubkey] = int(tot.get(ubkey, 0)) + int(m[1])
+
 	for m: Array in Defs.ELIXIRS.get(elixir_id(), {}).get("mods", []):
 		tot[m[0]] = int(tot.get(m[0], 0)) + int(m[1])
 
@@ -1657,7 +1672,7 @@ func compute_stats(equip_override: Dictionary = {}) -> Dictionary:
 
 
 	var primary: int = DeskData.HERO_PRIMARY + int(tot.get(str(c["primary"]), 0)) + _conv(o, "primary")
-	primary = primary * (10000 + int(tot.get("primary_bp", 0))) / 10000
+	primary = Sim.mulq(primary, (10000 + int(tot.get("primary_bp", 0))), 10000)
 	o["primary"] = primary
 
 	o["max_hp"] = maxi(1, (int(c["hp"]) + int(c["hp_lvl"]) * (lvl - 1) + int(tot.get("hp", 0))) * (10000 + maxi(-9000, int(tot.get("hp_bp", 0)))) / 10000)
@@ -1671,7 +1686,7 @@ func compute_stats(equip_override: Dictionary = {}) -> Dictionary:
 	o["atk"] = int(tot.get("wdmg", 1)) + int(tot.get("dmg_flat", 0))
 	o["hit"] = maxi(1, int(o["atk"]) * (100 + primary) / 100 * Defs.class_dmg_pct(str(h["cls"]), int(h["lvl"])) / 100)
 	o["dmg_bp"] = int(tot.get("dmg_bp", 0))
-	var shown: int = int(o["hit"]) * (10000 + int(o["dmg_bp"])) / 10000
+	var shown: int = Sim.mulq(int(o["hit"]), (10000 + int(o["dmg_bp"])), 10000)
 	o["dmg_min"] = maxi(1, shown * (1000 - Defs.HIT_SPREAD_PM) / 1000)
 	o["dmg_max"] = maxi(int(o["dmg_min"]), shown * (1000 + Defs.HIT_SPREAD_PM) / 1000)
 
@@ -1704,6 +1719,7 @@ func compute_stats(equip_override: Dictionary = {}) -> Dictionary:
 	for dt: String in Defs.DMG_TYPES:
 		o["dmg_%s_bp" % dt] = int(tot.get("dmg_%s_bp" % dt, 0))
 		o["res_%s_bp" % dt] = clampi(int(tot.get("res_%s_bp" % dt, 0)), 0, Defs.CAP_RES_BP)
+		o["res_%s_raw" % dt] = int(tot.get("res_%s_bp" % dt, 0))
 
 
 
@@ -1711,7 +1727,7 @@ func compute_stats(equip_override: Dictionary = {}) -> Dictionary:
 	if Defs.THORNS_MAIN:
 		thorns_flat = thorns_flat * (100 + primary) / 100 * Defs.class_dmg_pct(str(h["cls"]), int(h["lvl"])) / 100
 	var thorns: int = thorns_flat + int(o["armor"]) * int(tot.get("armor_thorns_bp", 0)) / 10000 + _conv(o, "thorns")
-	o["thorns"] = thorns * (10000 + int(tot.get("thorns_bp", 0)) + int(o["dmg_physical_bp"]) + int(o["dmg_bp"])) / 10000
+	o["thorns"] = Sim.mulq(thorns, (10000 + int(tot.get("thorns_bp", 0)) + int(o["dmg_physical_bp"]) + int(o["dmg_bp"])), 10000)
 	o["thorns"] = int(o["thorns"]) * (10000 + int(tot.get("thorns_more_bp", 0))) / 10000
 
 
@@ -1805,8 +1821,8 @@ func ability_pm(id: String) -> int:
 		total = total * (int(ab["summon"][0]) / int(ab["summon"][1]))
 	total += once
 	if ab.has("spend"):
-		total = total * (10000 + 3 * int(ab["spend"][1])) / 10000
-	return total * (10000 + amv(id, "dmg")) / 10000 * maxi(0, 10000 + amv(id, "more")) / 10000
+		total = Sim.mulq(total, (10000 + 3 * int(ab["spend"][1])), 10000)
+	return Sim.mulq(Sim.mulq(total, (10000 + amv(id, "dmg")), 10000), maxi(0, 10000 + amv(id, "more")), 10000)
 
 
 
@@ -1816,7 +1832,7 @@ func ability_pm(id: String) -> int:
 
 func _estimate_dps10(o: Dictionary, c: Dictionary) -> int:
 	var hit: int = (int(o["dmg_min"]) + int(o["dmg_max"])) / 2
-	hit = hit * (10000 + int(o["crit_bp"]) * int(o["critdmg_bp"]) / 10000) / 10000
+	hit = Sim.mulq(hit, (10000 + int(o["crit_bp"]) * int(o["critdmg_bp"]) / 10000), 10000)
 
 	var actions: int = 1000 * int(o["aspd"]) / int(o["atk_need"])
 	var slots: Array = st["hero"]["ab"]["slots"]
@@ -1831,14 +1847,14 @@ func _estimate_dps10(o: Dictionary, c: Dictionary) -> int:
 			continue
 		var ab: Dictionary = Defs.ABILITIES[id]
 		var kind: String = ab["kind"]
-		var dmg: int = hit * ability_pm(id) / 1000
-		dmg = dmg * (10000 + int(o["dmg_%s_bp" % str(ab["type"])])) / 10000 * (10000 + int(o["%s_bp" % kind])) / 10000
+		var dmg: int = Sim.mulq(hit, ability_pm(id), 1000)
+		dmg = Sim.mulq(Sim.mulq(dmg, (10000 + int(o["dmg_%s_bp" % str(ab["type"])])), 10000), (10000 + int(o["%s_bp" % kind])), 10000)
 		if kind == "special":
 			var cd: int = maxi(1000, ability_cd_total(id))
 			var n: int = mini(actions - used, 1000 * int(o["cd_rate_bp"]) / cd / 100)
 			if n > 0 and dmg > 0:
 				used += n
-				total += n * dmg
+				total = Sim.sat_add(total, Sim.mulq(dmg, n, 1))
 		else:
 			if kind == "basic" and bid == "":
 				bid = id
@@ -1859,13 +1875,14 @@ func _estimate_dps10(o: Dictionary, c: Dictionary) -> int:
 			var busy: int = maxi(1, int(chan[0]) * int(o["aspd"]) / int(o["atk_need"]) / 100)
 			strong_n = mini(strong_n, rest / busy)
 			rest -= strong_n * (busy - 1)
-	total += strong_n * int(per_action.get(1, 0)) + maxi(0, rest - strong_n) * int(per_action.get(0, 0))
+	total = Sim.sat_add(total, Sim.sat_add(Sim.mulq(int(per_action.get(1, 0)), strong_n, 1), Sim.mulq(int(per_action.get(0, 0)), maxi(0, rest - strong_n), 1)))
 	var cond: int = int(o["vs_healthy_bp"]) * 30 + int(o["vs_injured_bp"]) * 30 + int(o["boss_bp"]) * 15 + int(o["vs_distant_bp"]) * (40 if c["ranged"] else 10)
 	var can: Dictionary = Defs.CLASS_STATUS[st["hero"]["cls"]]
 	for pair: Array in COND_STATUS + [["vulnerable", "vuln_bp"]]:
 		if can.has(pair[0]):
 			cond += int(o[pair[1]]) * 25
-	return total / 10 * (1000000 + cond) / 1000000
+	var dps: int = Sim.mulq(total / 10, 1000000 + cond, 1000000)
+	return Sim.mulq(dps, 2, 1) if hound_x2() else dps
 
 
 
@@ -1878,7 +1895,7 @@ const COND_KEYS: Array[String] = ["vs_healthy_bp", "vs_injured_bp", "vs_slowed_b
 
 
 func power(stats: Dictionary) -> int:
-	return int(stats["dps10"]) * (toughness(stats) / 10)
+	return Sim.mulq(int(stats["dps10"]), toughness(stats) / 10, 1)
 
 
 
@@ -2174,7 +2191,7 @@ func _t_legal(t: Dictionary, mine: Array) -> bool:
 				dur = dur * (10000 + int(tpot[sid][1])) / 10000 + int(tpot[sid][2])
 
 
-			dur = dur * (10000 + _buffdur_bp(sid)) / 10000
+			dur = Sim.mulq(dur, (10000 + _buffdur_bp(sid)), 10000)
 			if sid == "dragonform" and _tlh("wb_jext"):
 				dur += 4000
 			if int(cur[0]) > dur + Defs.TICK_MS:
@@ -2188,7 +2205,7 @@ func _t_legal(t: Dictionary, mine: Array) -> bool:
 
 		var sh_cap: int = max_hp * 3 * (10000 + maxi(0, int(hs.get("shield_bp", 0)))) / 10000
 		if tpot.has(sid):
-			sh_cap = sh_cap * (10000 + maxi(0, int(tpot[sid][0]))) / 10000
+			sh_cap = Sim.mulq(sh_cap, (10000 + maxi(0, int(tpot[sid][0]))), 10000)
 		if t["buffs"].has(sid) and Defs.BUFFS[sid].has("shield") and int(t["sh"][sid]) > sh_cap:
 			t["sh"][sid] = sh_cap
 			t_fixed += 1
@@ -2449,6 +2466,37 @@ func ult_pet_chance(mult: int) -> int:
 
 
 
+
+static func uber_drop_range() -> int:
+	return 1000000000 * EndlessData.UBER_ODDS / EndlessData.ULT_PET_ODDS_BASE
+
+
+
+
+
+const DMG_LIM: = 9000000000000000000
+
+
+static func mulq(a: int, m: int, den: int) -> int:
+	if a < 3000000000 and a > -3000000000 and m < 3000000000 and m > -3000000000:
+		return a * m / den
+	var q: int = a / den
+	var r: int = a % den
+	if q != 0 and m != 0 and absi(m) > DMG_LIM / absi(q):
+		return DMG_LIM if (q > 0) == (m > 0) else - DMG_LIM
+	var r_m: int = mulq(r, m, 1) / den if absi(r) >= 3000000000 or absi(m) >= 3000000000 else r * m / den
+	return sat_add(q * m, r_m)
+
+
+
+static func sat_add(a: int, b: int) -> int:
+	if b > 0 and a > DMG_LIM - b:
+		return DMG_LIM
+	if b < 0 and a < - DMG_LIM - b:
+		return - DMG_LIM
+	return a + b
+
+
 static func ult_pet_range(n: int) -> int:
 	return 1000000000 * EndlessData.ult_pet_odds(n) / EndlessData.ULT_PET_ODDS_BASE
 
@@ -2487,6 +2535,8 @@ static func _ult_pet_pick(roll: int, c: int) -> String:
 		return "ult_skeleton_lord"
 	if roll <= c * 3:
 		return "ult_colossus"
+	if roll <= c * 4:
+		return MinionData.ULT_HOUND
 	return ""
 
 
@@ -3084,7 +3134,7 @@ func ability_cost(id: String) -> int:
 		return 0
 	if str(Defs.ABILITIES[id]["kind"]) == "strong" and _tlh("u_power"):
 		return 0
-	cost = cost * (10000 + amv(id, "cost")) / 10000
+	cost = Sim.mulq(cost, (10000 + amv(id, "cost")), 10000)
 	var mcr: int = mini(Defs.CAP_MCR_BP, int(hs["mcr_bp"]) + bfv("mcr_bp"))
 	return maxi(0, cost * (10000 - mcr) / 10000)
 
@@ -3999,6 +4049,16 @@ func _talent_recalc() -> void :
 				tl["b:" + cbid2] = [BlessData.BLESSINGS[cbid2], 1]
 				_add_source("b:" + cbid2, BlessData.BLESSINGS[cbid2], 1, cls)
 
+	for ubid2: String in uber_charms():
+		if not tl.has("b:" + ubid2):
+			tl["b:" + ubid2] = [BlessData.BLESSINGS[ubid2], 1]
+			_add_source("b:" + ubid2, BlessData.BLESSINGS[ubid2], 1, cls)
+	for usid: String in uber_sigils():
+		var use: Array = Items.sigil_effect(usid)
+		if use.size() == 2 and not tl.has(str(use[0])):
+			tl[str(use[0])] = [use[1], 1]
+			_add_source(str(use[0]), use[1], 1, cls)
+
 	var mid: String = str(st.get("minion", ""))
 	if MinionData.MINIONS.has(mid):
 		var pdef: Dictionary = pet_def(mid, pet_stars(mid))
@@ -4062,7 +4122,7 @@ func _stone_mods() -> void :
 
 				var mv: int = support_mod(m, int(sup["gl"]))
 				if int(sup.get("gq", 0)) > 0 and mv > 0:
-					mv = mv * (10000 + int(sup["gq"])) / 10000
+					mv = Sim.mulq(mv, (10000 + int(sup["gq"])), 10000)
 				ad[str(m[0])] = int(ad.get(str(m[0]), 0)) + mv
 
 
@@ -4479,15 +4539,15 @@ func _rdo_impl(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 		"reflect":
 
 			if e != null and int(e["hp"]) > 0:
-				var back: int = _proc_flat(enemies.find(e), int(ctx.get("dmg", 0)) * int(a[1]) / 10000, str(a[2]) if a.size() > 2 else "arcane")
+				var back: int = _proc_flat(enemies.find(e), Sim.mulq(int(ctx.get("dmg", 0)), int(a[1]), 10000), str(a[2]) if a.size() > 2 else "arcane")
 				if back > 0:
 					events.append({"e": "proc", "i": enemies.find(e), "d": back, "k": str(a[2]) if a.size() > 2 else "arcane", "s": str(r["src"]), "f": str(r["from"])})
 		"dmg", "edmg":
 			var pmv: int = int(a[1]) / 10
 			if str(r["from"]) == "m" and minion_dmg_bp() > 0:
-				pmv = pmv * (10000 + minion_dmg_bp()) / 10000
+				pmv = Sim.mulq(pmv, (10000 + minion_dmg_bp()), 10000)
 			if str(r["from"]) == "m" and int(hs.get("minion_more_bp", 0)) > 0:
-				pmv = pmv * (10000 + int(hs["minion_more_bp"])) / 10000
+				pmv = Sim.mulq(pmv, (10000 + int(hs["minion_more_bp"])), 10000)
 			var type: String = a[2]
 			if type == "same":
 				type = str(ctx.get("type", "physical"))
@@ -4572,7 +4632,7 @@ func _rdo_impl(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 					events.append({"e": "skewer", "n": pulled, "at": at_d})
 		"gold":
 
-			if e != null:
+			if e != null and not no_kill_loot():
 				var pile: int = _add_gold(maxi(1, int(a[1]) * int(e["lvl"]) / 10000), true)
 				events.append({"e": "gold", "i": enemies.find(e), "n": pile})
 		"cull":
@@ -4584,7 +4644,7 @@ func _rdo_impl(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 			st["hfx"] = {}
 		"reflect_all":
 
-			var back_all: int = int(ctx.get("dmg", 0)) * int(a[1]) / 10000
+			var back_all: int = Sim.mulq(int(ctx.get("dmg", 0)), int(a[1]), 10000)
 			if back_all > 0:
 				for i in enemies.size():
 					if int(enemies[i]["hp"]) > 0 and in_range(enemies[i], int(a[3])):
@@ -4600,7 +4660,7 @@ func _rdo_impl(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 
 				s_amount = _typed(s_amount, str(a[3]))
 				var s_crit: int = crit_nohit()
-				s_amount = s_amount * (10000 + s_crit * (int(hs["critdmg_bp"]) + bfv("critdmg_bp")) / 10000) / 10000
+				s_amount = Sim.mulq(s_amount, (10000 + s_crit * (int(hs["critdmg_bp"]) + bfv("critdmg_bp")) / 10000), 10000)
 			if s_amount > 0:
 				for i: int in _area(e, str(a[4]) if a.size() > 4 else "t", int(a[5]) if a.size() > 5 else 0):
 					var sd: int = _proc_flat(i, s_amount, str(a[3]))
@@ -4631,7 +4691,7 @@ func _rdo_impl(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 			_heal(int(hs["max_hp"]) * int(a[1]) / 10000)
 		"heal_dmg":
 
-			var hd: int = int(ctx.get("dmg", 0)) * int(a[1]) / 10000
+			var hd: int = Sim.mulq(int(ctx.get("dmg", 0)), int(a[1]), 10000)
 			if a.size() > 2 and int(a[2]) > 0:
 				hd = mini(hd, int(a[2]))
 			_heal(hd)
@@ -4658,7 +4718,7 @@ func _rdo_impl(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 					if r_pulse.has("glow"):
 						r_pm += (int(r_pulse["glow"]) + int(r_pulse.get("glow_lv", 0)) * (r_lv - 1)) * glow_eff()
 					if tpot.has(AURA_BUFFS[r_cur]):
-						r_pm = r_pm * (10000 + int(tpot[AURA_BUFFS[r_cur]][0])) / 10000
+						r_pm = Sim.mulq(r_pm, (10000 + int(tpot[AURA_BUFFS[r_cur]][0])), 10000)
 					var r_d: int = _proc(r_i, r_pm, str(r_pulse["type"]))
 					if r_pulse.has("st") and int(e["hp"]) > 0:
 						_apply_status(e, str(r_pulse["st"]), 1, r_lv)
@@ -4681,7 +4741,7 @@ func _rdo_impl(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 			if e != null and int(e["hp"]) > 0:
 				var gpm: int = (int(a[1]) + int(a[2]) * glow_eff()) / 10
 				if _tlh("wb_barbed"):
-					gpm = gpm * 15000 / 10000
+					gpm = Sim.mulq(gpm, 15000, 10000)
 				var gl: Array = [enemies.find(e)]
 				if _tlh("wb_splashback"):
 					gl = []
@@ -4696,8 +4756,8 @@ func _rdo_impl(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 
 			var hbp: int = int(a[1]) + int(a[2]) * glow_eff()
 			if _tlh("wb_vein"):
-				hbp = hbp * 15000 / 10000
-			_heal(mini(int(ctx.get("dmg", 0)) * hbp / 10000, int(hs["max_hp"]) * int(a[3]) / 10000))
+				hbp = Sim.mulq(hbp, 15000, 10000)
+			_heal(mini(Sim.mulq(int(ctx.get("dmg", 0)), hbp, 10000), int(hs["max_hp"]) * int(a[3]) / 10000))
 		"heal_spent":
 
 			_heal(int(hs["max_hp"]) * int(a[1]) / 10000 * int(ctx.get("spent", 0)))
@@ -4869,7 +4929,7 @@ func _dot_burst(e: Dictionary, idx: int, bp: int, only: String, eat: bool) -> in
 			fx.erase(sid)
 	if total <= 0 or idx < 0:
 		return 0
-	return _proc_flat(idx, total * bp / 10000, type)
+	return _proc_flat(idx, Sim.mulq(total, bp, 10000), type)
 
 
 
@@ -5075,8 +5135,8 @@ func _aura_pulse_impl(psid: String, pulse: Dictionary, blv: int, scale: int = 10
 	if pulse.has("glow"):
 		pmv += (int(pulse["glow"]) + int(pulse.get("glow_lv", 0)) * (blv - 1)) * glow_eff()
 	if tpot.has(psid):
-		pmv = pmv * (10000 + int(tpot[psid][0])) / 10000
-	pmv = pmv * scale / 10000
+		pmv = Sim.mulq(pmv, (10000 + int(tpot[psid][0])), 10000)
+	pmv = Sim.mulq(pmv, scale, 10000)
 	pmv = aura_dmg(pmv)
 	var bleed_up: bool = _tlh("wb_bleedaura")
 	var prad: int = int(pulse["r"])
@@ -5107,10 +5167,10 @@ func aura_dmg(pmv: int) -> int:
 		return pmv
 	var bonus: int = int(hs.get("special_bp", 0)) + bfv("special_bp") + int(aam.get("dmg", 0))
 	if bonus != 0:
-		pmv = pmv * maxi(0, 10000 + bonus) / 10000
+		pmv = Sim.mulq(pmv, maxi(0, 10000 + bonus), 10000)
 	var more: int = int(aam.get("more", 0))
 	if more != 0:
-		pmv = pmv * maxi(0, 10000 + more) / 10000
+		pmv = Sim.mulq(pmv, maxi(0, 10000 + more), 10000)
 	return pmv
 
 
@@ -5156,7 +5216,7 @@ func _aura_tick(fight: bool) -> void :
 const AURA_HOLD_MS: = 6000
 const PENANCE_LEECH_BP: = 100
 const PENANCE_LEECH_GLOW_BP: = 40
-const PENANCE_LEECH_CAP: = 500
+const PENANCE_LEECH_CAP: = 1000
 
 func _penance_leech_bp() -> int:
 	if st["buffs"].has("dragonform") and not aura_on("blood"):
@@ -5269,12 +5329,12 @@ func _buff_impl(sid: String, lv: int, stacks: int = 1) -> void :
 	st["buffs"][sid] = cur
 	if b.has("shield"):
 		var amount: int = int(hs["max_hp"]) * (int(b["shield"][0]) + int(b["shield"][1]) * (lv - 1)) / 10000
-		amount = amount * (10000 + int(hs.get("shield_bp", 0))) / 10000
+		amount = Sim.mulq(amount, (10000 + int(hs.get("shield_bp", 0))), 10000)
 		if cov_on and _cv_pot.has(sid):
 			for ck: String in _cv_pot[sid]:
 				cov[ck][0] += 1
 		if tpot.has(sid):
-			amount = amount * (10000 + int(tpot[sid][0])) / 10000
+			amount = Sim.mulq(amount, (10000 + int(tpot[sid][0])), 10000)
 		if b.get("shield_add", false):
 			amount = mini(int(hs["max_hp"]), int(st["sh"].get(sid, 0)) + amount)
 		st["sh"][sid] = amount
@@ -5304,7 +5364,7 @@ func _unbuff(sid: String, ended: bool = false) -> void :
 			for ck: String in _cv_pot[sid]:
 				cov[ck][0] += 1
 		if tpot.has(sid):
-			pmv = pmv * (10000 + int(tpot[sid][0])) / 10000
+			pmv = Sim.mulq(pmv, (10000 + int(tpot[sid][0])), 10000)
 		var hits: Array = []
 		for i in st["enemies"].size():
 			var e: Dictionary = st["enemies"][i]
@@ -5382,9 +5442,9 @@ func more_bp() -> int:
 
 
 func _typed(d: int, type: String, extra: = 0) -> int:
-	d = d * (10000 + type_bonus(type) + extra) / 10000
+	d = Sim.mulq(d, (10000 + type_bonus(type) + extra), 10000)
 	if more_sep:
-		d = d * (10000 + more_bp()) / 10000
+		d = Sim.mulq(d, (10000 + more_bp()), 10000)
 	return d
 
 
@@ -5397,7 +5457,7 @@ func cur_aspd() -> int:
 	if bonus != 0:
 		v = maxi(1000, (10000 + int(hs["aspd_bp"]) + bonus) * int(hs["wspd"]) / 100)
 	if st["hfx"].has("e_chill"):
-		v = v * (10000 + int(DeskData.ESTATUS["e_chill"]["aspd_mult_bp"])) / 10000
+		v = Sim.mulq(v, (10000 + int(DeskData.ESTATUS["e_chill"]["aspd_mult_bp"])), 10000)
 	return v
 
 
@@ -5459,9 +5519,9 @@ func hero_speed() -> int:
 	var v: int = Defs.HERO_MOVE_DM * 10 * (100 + maxi(-75, move_pct())) / 100
 	var hfx: Dictionary = st["hfx"]
 	if hfx.has("e_slow"):
-		v = v * (10000 + int(DeskData.ESTATUS["e_slow"]["move_bp"])) / 10000
+		v = Sim.mulq(v, (10000 + int(DeskData.ESTATUS["e_slow"]["move_bp"])), 10000)
 	if hfx.has("e_chill"):
-		v = v * (10000 + int(DeskData.ESTATUS["e_chill"]["move_mult_bp"])) / 10000
+		v = Sim.mulq(v, (10000 + int(DeskData.ESTATUS["e_chill"]["move_mult_bp"])), 10000)
 	return maxi(0, v)
 
 
@@ -5961,7 +6021,7 @@ func upgrade_chance(item: Dictionary) -> int:
 func dead_ticks() -> int:
 	var t: int = Defs.DEAD_TICKS - lfv("revive_ticks")
 	if int(hs.get("revive_bp", 0)) > 0:
-		t = t * (10000 - int(hs["revive_bp"])) / 10000
+		t = Sim.mulq(t, (10000 - int(hs["revive_bp"])), 10000)
 	return maxi(Defs.DEAD_MIN_TICKS, t)
 
 
@@ -6024,7 +6084,7 @@ func offline_reward(secs: int) -> Dictionary:
 	var map_lvl: int = int(Defs.stage(zone, depth)["lvl"][0])
 	var gold: int = Defs.round_even(lvl_e * int(drop["gold_bp"]) * int(drop["gold_mult"]) * mobs_k / 1000 * (10000 + int(df["gold_bp"]) * map_lvl), 
 		10000 * Defs.OFFLINE_MOBS_PER_GOLD_ROLL * 10000)
-	gold = gold * int(df.get("gold_pct", 100)) / 100
+	gold = Sim.mulq(gold, int(df.get("gold_pct", 100)), 100)
 
 	var ref_xp: int = 100 + 10 * (lvl_e - 1)
 	var total: = 0
@@ -6050,8 +6110,8 @@ func offline_reward(secs: int) -> Dictionary:
 
 	var off_bp: int = CompData.bonus_bp(st.get("shop"), "offline")
 	if off_bp > 0:
-		gold = gold * (10000 + off_bp) / 10000
-		total = total * (10000 + off_bp) / 10000
+		gold = Sim.mulq(gold, (10000 + off_bp), 10000)
+		total = Sim.mulq(total, (10000 + off_bp), 10000)
 	if gold <= 0 and total <= 0:
 		return {}
 	var lvl0: int = h["lvl"]
@@ -6639,6 +6699,80 @@ func _intent_do(it: Dictionary) -> String:
 			st["stats"]["pouch_open"] = int(st["stats"].get("pouch_open", 0)) + 1
 			events.append({"e": "pouch_open", "id": str(pitem["pouch"]), "mat": str(pd["mat"]), "n": int(pd["n"])})
 			return ""
+		"uprint_open":
+
+
+
+			if rare_mode == "client" and not it.has("roll"):
+				return "need_roll"
+			var u_id: int = int(it.get("id", -1))
+			var u_list: Array = []
+			var u_idx: = -1
+			for ul: Array in [inv, st["loot"], st["stash"]]:
+				for ui in ul.size():
+					if typeof(ul[ui]) == TYPE_DICTIONARY and int(ul[ui].get("id", -1)) == u_id:
+						u_list = ul
+						u_idx = ui
+				if u_idx >= 0:
+					break
+			if u_idx < 0 or not Items.is_uprint(u_list[u_idx]):
+				return "no_item"
+			if u_list[u_idx].get("lock", false):
+				return "item_locked"
+			if u_list != inv and inv.size() >= inv_cap():
+				return "inv_full"
+			var upd: Dictionary = Items.pouch_info(u_list[u_idx])
+			var u_rng: DRng = _act_rng(it)
+			var u_item: Dictionary = Items.make_uber_rare(u_rng, str(upd["urp"]), int(upd["b"]), str(h["cls"]))
+			u_item["id"] = int(st["next_id"])
+			st["next_id"] = int(st["next_id"]) + 1
+			if u_list == inv:
+				inv[u_idx] = u_item
+			else:
+				u_list.remove_at(u_idx)
+				inv.append(u_item)
+			st["stats"]["uprint"] = int(st["stats"].get("uprint", 0)) + 1
+			events.append({"e": "uprint", "id": int(u_item["id"])})
+			return ""
+		"cube_page":
+
+
+			var cp_n: int = int(it.get("n", 0)) - 1
+			if cp_n < 0 or cp_n >= CubeData.PAGES:
+				return "unknown"
+			if cp_n == cube_page():
+				return ""
+			if cube_page_wait() > 0:
+				return "cube_page_cd"
+			var cp_pg: Array = h["cpg"]
+			cp_pg[cube_page()] = h["cube"]
+			h["cube"] = cp_pg[cp_n]
+			cp_pg[cp_n] = null
+			h["cpi"] = cp_n
+			h["cpt"] = int(st["tick"]) + 1
+			_cube_clean()
+			recompute()
+			events.append({"e": "cube_page", "n": cp_n})
+			return ""
+		"unstash_pocket":
+
+			var up_k: String = str(it.get("name", ""))
+			if up_k != "pouch":
+				return "unknown"
+			var up_keep: Array = []
+			var up_n: = 0
+			for sx: Dictionary in st["stash"]:
+				if stash_kind(sx) == up_k and inv.size() < inv_cap():
+					sx.erase("sw")
+					sx.erase("nw")
+					inv.append(sx)
+					up_n += 1
+				else:
+					up_keep.append(sx)
+			if up_n == 0:
+				return "inv_full" if inv.size() >= inv_cap() else "no_item"
+			st["stash"] = up_keep
+			return ""
 		"pet_pull":
 
 			if rare_mode == "client" and not it.has("roll"):
@@ -6775,6 +6909,10 @@ func _intent_do(it: Dictionary) -> String:
 			var titem: Dictionary = from[ti]
 			if titem.get("lock", false):
 				return "th_locked"
+			if Items.is_uber_rare(titem):
+				return "th_ur"
+			if bool(titem.get("ue", false)):
+				return "th_ue"
 			if Items.is_ultimate(titem):
 				return "th_ult"
 			if int(titem.get("tl", 0)) > int(it.get("now", 0)):
@@ -6995,9 +7133,12 @@ func _intent_do(it: Dictionary) -> String:
 			var po_ids: Array = []
 			var po_lists: Array = [inv]
 			if str(it.get("name", "")) == "stash":
-				return "unknown"
+				po_lists = [st["stash"]]
 			for po_list: Array in po_lists:
 				for po: Dictionary in po_list:
+
+					if Items.is_uprint(po) or Items.is_uber_key(po):
+						continue
 					if Items.is_pouch(po) and not po.get("lock", false) and (po_list != st["stash"] or stash_kind(po) == "pouch"):
 						po_ids.append(int(po["id"]))
 			var po_n: = 0
@@ -7377,7 +7518,7 @@ func _intent_do(it: Dictionary) -> String:
 
 			var pk: String = str(it.get("gem", ""))
 			var pn: int = int(it.get("n", 0))
-			if not (pk in Defs.ALL_MATS) or pk == "keys":
+			if not (pk in Defs.ALL_MATS) or pk == "keys" or pk in Defs.BOUND_MATS:
 				return "unknown"
 			if pn < 1 or mat(pk) < pn:
 				return "no_mats"
@@ -8459,6 +8600,25 @@ func _dev(it: Dictionary) -> String:
 			st["cd"] = {}
 		"beast":
 			st["beast"] = bool(it.get("on", not st.get("beast", false)))
+		"shift":
+
+			if not is_uber() or st["enemies"].is_empty() or not st["enemies"][0].has("ssp"):
+				return "no_shift"
+			var sb: Dictionary = st["enemies"][0]
+			match int(sb["ssp"]):
+				1:
+					sb["hp"] = int(sb.get("ufl", 1))
+				2:
+					for se: Dictionary in st["enemies"]:
+						if int(se.get("ug", -1)) == int(sb["ssc"]) and int(se["hp"]) > 0:
+							se["hp"] = 1
+				3:
+					if int(sb.get("ssh", 0)) > 0:
+						sb["ssh"] = 1
+					else:
+						sb["hp"] = int(sb.get("ufl", 1))
+				4:
+					sb["hp"] = 1
 		"talents":
 			h["sk"] = {}
 			recompute()
@@ -8603,9 +8763,9 @@ func _heal(amount: int) -> void :
 	var h: Dictionary = st["hero"]
 	if amount > 0 and int(h["hp"]) > 0:
 		if int(hs["heal_bp"]) != 0:
-			amount = amount * (10000 + int(hs["heal_bp"])) / 10000
+			amount = Sim.mulq(amount, (10000 + int(hs["heal_bp"])), 10000)
 		if is_uber() and str(st["phase"]) == "fight":
-			amount = maxi(1, amount * (100 - int(uber_def()["hunger_pct"])) / 100)
+			amount = maxi(1, Sim.mulq(amount, (100 - int(uber_def()["hunger_pct"])), 100))
 		h["hp"] = mini(int(hs["max_hp"]), int(h["hp"]) + amount)
 
 
@@ -8855,33 +9015,34 @@ func _make_enemy(type: String, lvl: int, _index: int, _row: int = 0, elite: bool
 
 		var n_hp: int = Defs.stage_norm_pct(int(st["zone"]), int(st["depth"]), 0)
 		hp = maxi(1, hp * n_hp / 100)
-		dmg = maxi(1, dmg * Defs.stage_norm_pct(int(st["zone"]), int(st["depth"]), 1) / 100)
+		dmg = maxi(1, Sim.mulq(dmg, Defs.stage_norm_pct(int(st["zone"]), int(st["depth"]), 1), 100))
 		xp = maxi(1, xp * n_hp / 100)
 	if elite:
 		hp *= Defs.ELITE_HP_MULT
-		dmg = dmg * Defs.ELITE_DMG_PCT / 100
+		dmg = Sim.mulq(dmg, Defs.ELITE_DMG_PCT, 100)
 	if lead > 0:
 		hp = maxi(1, hp * (Defs.BOSS_HP_PCT if difficulty() == 0 else int(Defs.NBOSS_PCT[0])) / 100)
-		dmg = maxi(1, dmg * (Defs.BOSS_DMG_PCT if difficulty() == 0 else int(Defs.NBOSS_PCT[1])) / 100)
+		dmg = maxi(1, Sim.mulq(dmg, (Defs.BOSS_DMG_PCT if difficulty() == 0 else int(Defs.NBOSS_PCT[1])), 100))
 	if corrupted():
 
 		hp = maxi(1, hp * Defs.CORRUPT_STAT_PCT / 100)
-		dmg = maxi(1, dmg * Defs.CORRUPT_STAT_PCT / 100)
+		dmg = maxi(1, Sim.mulq(dmg, Defs.CORRUPT_STAT_PCT, 100))
 	var aspd: int = int(d["aspd"])
 	var move: int = int(d["move"])
 	if is_endless():
 		var en: int = int(st["endless"])
-		hp = maxi(1, int(float(hp) * EndlessData.hp_pct(en) / 100.0))
-		dmg = maxi(1, int(float(dmg) * EndlessData.dmg_pct(en) / 100.0))
+
+		hp = maxi(1, int(minf(float(hp) * EndlessData.hp_pct(en) / 100.0, float(EndlessData.HP_CAP))))
+		dmg = maxi(1, int(minf(float(dmg) * EndlessData.dmg_pct(en) / 100.0, float(Sim.DMG_LIM) / 1000.0)))
 		xp = maxi(1, xp * EndlessData.XP_PCT / 100)
 		if endless_weak:
 			hp = 1
 		for m: String in endless_mods():
 			var tr: Dictionary = Defs.TRAITS[m]
 			hp = maxi(1, hp * int(tr.get("hp", 100)) / 100)
-			dmg = maxi(1, dmg * int(tr.get("dmg", 100)) / 100)
-			aspd = aspd * int(tr.get("aspd", 100)) / 100
-			move = move * int(tr.get("move", 100)) / 100
+			dmg = maxi(1, Sim.mulq(dmg, int(tr.get("dmg", 100)), 100))
+			aspd = Sim.mulq(aspd, int(tr.get("aspd", 100)), 100)
+			move = Sim.mulq(move, int(tr.get("move", 100)), 100)
 		hp = mini(hp, EndlessData.HP_CAP)
 	var ab: Array = _extra_abil(d, lead, elite, lvl, _index, _row)
 	return {
@@ -9034,7 +9195,7 @@ func _tick_hero() -> void :
 					for ck: String in _cv_pot[sid]:
 						cov[ck][0] += 1
 				if tpot.has(sid):
-					hot = hot * (10000 + int(tpot[sid][0])) / 10000
+					hot = Sim.mulq(hot, (10000 + int(tpot[sid][0])), 10000)
 				_heal(int(hs["max_hp"]) * hot / 10000)
 			var pulses: Array = []
 			if b.has("pulse") and fight and int(b["pulse"].get("iv", 1000)) >= 1000:
@@ -9702,7 +9863,7 @@ func _do_hits(ctx: Dictionary, groups: Array, t: int, anchor: int) -> void :
 		var r: int = int(g.get("r", 0))
 		var area: String = g["a"]
 		if area == "splash" or area == "others" or area == "near":
-			r = r * (10000 + amv(id, "splash")) / 10000
+			r = Sim.mulq(r, (10000 + amv(id, "splash")), 10000)
 		var targets: Array = []
 		var falls: Array = []
 		match area:
@@ -9789,7 +9950,7 @@ func _do_hits(ctx: Dictionary, groups: Array, t: int, anchor: int) -> void :
 								nxt = i
 						if nxt < 0:
 							break
-						pct = pct * int(g.get("fall", 100)) / 100
+						pct = Sim.mulq(pct, int(g.get("fall", 100)), 100)
 						targets.append(nxt)
 						falls.append(pct)
 						cur = nxt
@@ -9894,9 +10055,9 @@ func _hero_hit(idx: int, g: Dictionary, ctx: Dictionary) -> Array:
 
 	qa_pending = qa_packet("direct", type, float(hs["hit"]), float(pmv) / 1000.0)
 	qa_pending.skill = id
-	var d: int = _typed(int(hs["hit"]) * pmv / 1000, type)
+	var d: int = _typed(Sim.mulq(int(hs["hit"]), pmv, 1000), type)
 	if int(ctx.get("spent", 0)) > 0 and _tlh("u_combo15") and "finisher" in ab.get("tags", []):
-		d = d * (10000 + 1500 * int(ctx["spent"])) / 10000
+		d = Sim.mulq(d, (10000 + 1500 * int(ctx["spent"])), 10000)
 	var fx: Dictionary = e.get("fx", {})
 	var crit_bp: int = int(hs["crit_bp"]) + bfv("crit_bp") + int(bf_use.get(kind, 0)) + amv(id, "crit") + int(g.get("crit", 0))
 	var critdmg_bp: int = int(hs["critdmg_bp"]) + bfv("critdmg_bp") + amv(id, "critdmg")
@@ -9915,18 +10076,18 @@ func _hero_hit(idx: int, g: Dictionary, ctx: Dictionary) -> Array:
 	if crit_bp - int(hs["crit_bp"]) >= 10000 or ctx.get("sure", false) or (g.has("sure") and _ec(e, str(g["sure"]).split(":"))):
 		crit = true
 	if crit:
-		d = d * (10000 + critdmg_bp) / 10000
+		d = Sim.mulq(d, (10000 + critdmg_bp), 10000)
 		if int(hs.get("moc", 0)) > 0:
 			_add_mana(int(hs.get("moc", 0)))
 
 	qa_pending.factors.critical = 1.0 + (float(critdmg_bp) / 10000.0 if crit else 0.0)
 	qa_pending.critChance = crit_bp
 	qa_pending.critBonus = critdmg_bp
-	d = d * _spread() / 1000
+	d = Sim.mulq(d, _spread(), 1000)
 
 	var cond: int = _cond_bp(e, id)
 	if cond > 0:
-		d = d * (10000 + cond) / 10000
+		d = Sim.mulq(d, (10000 + cond), 10000)
 
 	qa_pending.factors.condition = 1.0 + float(maxi(0, cond)) / 10000.0
 	var kind_key: String = "%s_bp" % kind
@@ -9934,10 +10095,10 @@ func _hero_hit(idx: int, g: Dictionary, ctx: Dictionary) -> Array:
 	if int(hs.get("minion_bp", 0)) > 0 and _is_summon(id):
 		bonus += int(hs.get("minion_bp", 0))
 	if bonus != 0:
-		d = d * (10000 + bonus) / 10000
+		d = Sim.mulq(d, (10000 + bonus), 10000)
 	qa_pending.factors.summonMore = 1.0 + (float(int(hs.get("minion_more_bp",0))) / 10000.0 if _is_summon(id) else 0.0)
 	if int(hs.get("minion_more_bp", 0)) > 0 and _is_summon(id):
-		d = d * (10000 + int(hs["minion_more_bp"])) / 10000
+		d = Sim.mulq(d, (10000 + int(hs["minion_more_bp"])), 10000)
 
 	qa_pending.factors.skill = 1.0 + float(bonus) / 10000.0
 	var own: int = int(ctx["extra"])
@@ -9954,21 +10115,21 @@ func _hero_hit(idx: int, g: Dictionary, ctx: Dictionary) -> Array:
 		if rules.has("eat"):
 			_fire("eat", id, hc)
 	if own != 0:
-		d = d * (10000 + own) / 10000
+		d = Sim.mulq(d, (10000 + own), 10000)
 
 	qa_pending.factors.own = 1.0 + float(own) / 10000.0
 	var more: int = amv(id, "more")
 	if more != 0:
-		d = d * maxi(0, 10000 + more) / 10000
+		d = Sim.mulq(d, maxi(0, 10000 + more), 10000)
 	qa_pending.factors.skillMore = float(maxi(0, 10000 + more)) / 10000.0
 	qa_pending.factors.repeat = float(ctx.get("mult", 10000)) / 10000.0
 	if ctx.has("mult"):
-		d = d * int(ctx["mult"]) / 10000
+		d = Sim.mulq(d, int(ctx["mult"]), 10000)
 
 	for sid: String in fx:
 		var s: Dictionary = Defs.STATUS[sid]
 		if str(s["kind"]) == "amp" and (str(s.get("type", "")) == "" or str(s["type"]) == type):
-			d = d * (100 + int(s["pct"]) * int(fx[sid][1])) / 100
+			d = Sim.mulq(d, (100 + int(s["pct"]) * int(fx[sid][1])), 100)
 	d = _enemy_take(e, d, type)
 	hc["crit"] = crit
 	hc["dmg"] = d
@@ -9976,12 +10137,12 @@ func _hero_hit(idx: int, g: Dictionary, ctx: Dictionary) -> Array:
 		st["vhit"] = true
 	_heal(int(hs["loh"]))
 	if g.has("leech"):
-		_heal(d * int(g["leech"]) / 10000)
+		_heal(Sim.mulq(d, int(g["leech"]), 10000))
 
 	if d > 0 and is_wyrm() and (aura_on("blood") or _tlh("u_six")):
 		var pl: int = _penance_leech_bp()
 		if pl > 0:
-			_heal(mini(PENANCE_LEECH_CAP, d * pl / 10000))
+			_heal(mini(PENANCE_LEECH_CAP, Sim.mulq(d, pl, 10000)))
 	if g.has("gen") and (g["gen"].size() < 3 or crit):
 		_buff(str(g["gen"][0]), int(ctx["lv"]), int(g["gen"][1]))
 	if g.has("mana") and (g["mana"].size() < 2 or _ec(e, str(g["mana"][1]).split(":"))):
@@ -10083,7 +10244,7 @@ func _proc(idx: int, pmv: int, type: String) -> int:
 func _proc_impl(idx: int, pmv: int, type: String) -> int:
 	if idx < 0:
 		return 0
-	var d: int = _typed(int(hs["hit"]) * pmv / 1000, type)
+	var d: int = _typed(Sim.mulq(int(hs["hit"]), pmv, 1000), type)
 
 
 
@@ -10093,15 +10254,15 @@ func _proc_impl(idx: int, pmv: int, type: String) -> int:
 		return 0
 	var crit_bp: int = crit_nohit()
 	if crit_bp > 0:
-		d = d * (10000 + crit_bp * (int(hs["critdmg_bp"]) + bfv("critdmg_bp")) / 10000) / 10000
+		d = Sim.mulq(d, (10000 + crit_bp * (int(hs["critdmg_bp"]) + bfv("critdmg_bp")) / 10000), 10000)
 	var cond: int = _cond_bp(e, "")
 	if cond > 0:
-		d = d * (10000 + cond) / 10000
+		d = Sim.mulq(d, (10000 + cond), 10000)
 	var fx: Dictionary = e.get("fx", {})
 	for sid: String in fx:
 		var sdef: Dictionary = Defs.STATUS[sid]
 		if str(sdef["kind"]) == "amp" and (str(sdef.get("type", "")) == "" or str(sdef["type"]) == type):
-			d = d * (100 + int(sdef["pct"]) * int(fx[sid][1])) / 100
+			d = Sim.mulq(d, (100 + int(sdef["pct"]) * int(fx[sid][1])), 100)
 	return _proc_flat(idx, d, type)
 
 
@@ -10126,15 +10287,27 @@ func _proc_flat_impl(idx: int, d: int, type: String) -> int:
 func _enemy_take(e: Dictionary, d: int, type: String) -> int:
 	if e.get("bf", {}).has("immune"):
 		return 0
+	if hound_x2():
+		d = Sim.mulq(d, 2, 1)
 	if e.get("fx", {}).has("vulnerable"):
-		d = d * (100 + Defs.VULNERABLE_PCT) / 100
-	d = maxi(1, d * (10000 - _enemy_reduction_bp(e, type)) / 10000)
+		d = Sim.mulq(d, (100 + Defs.VULNERABLE_PCT), 100)
+	d = maxi(1, Sim.mulq(d, (10000 - _enemy_reduction_bp(e, type)), 10000))
 	if type != "physical" and str(e.get("tr", "")) == "u_resist":
-		d = maxi(1, d * (10000 - int(Defs.TRAITS["u_resist"]["eres"])) / 10000)
+		d = maxi(1, Sim.mulq(d, (10000 - int(Defs.TRAITS["u_resist"]["eres"])), 10000))
 
 	var wtr: Dictionary = _trait_with(e, "ward_at")
 	if not wtr.is_empty() and int(e["hp"]) * 100 > int(e["mhp"]) * int(wtr["ward_at"]):
-		d = maxi(1, d * (100 - int(wtr["ward_pct"])) / 100)
+		if not qa_pending.is_empty(): qa_pending.factors.ward = float(100 - int(wtr["ward_pct"])) / 100.0
+		d = maxi(1, Sim.mulq(d, (100 - int(wtr["ward_pct"])), 100))
+	if e.has("stk"):
+		d = maxi(1, Sim.mulq(d, int(e["stk"]), 10000))
+	if int(e.get("ssh", 0)) > 0:
+
+		e["ssh"] = maxi(0, int(e["ssh"]) - d)
+		if int(e["ssh"]) == 0:
+			e.erase("hold")
+			events.append({"e": "ss", "k": "aegis_break"})
+		return d
 	e["hp"] = int(e["hp"]) - d
 	if e.has("ufl") and int(e["hp"]) < int(e["ufl"]):
 		e["hp"] = int(e["ufl"])
@@ -10150,6 +10323,7 @@ func _enemy_take(e: Dictionary, d: int, type: String) -> int:
 		row.damage = d
 		row.target = st["enemies"].find(e)
 		row.at = int(st["tick"]) * Defs.TICK_MS
+		row.factors.hound = 2.0 if hound_x2() else 1.0
 		row.factors.vulnerable = 1.3 if e.get("fx", {}).has("vulnerable") else 1.0
 		row.factors.defense = 1.0 - float(_enemy_reduction_bp(e, type)) / 10000.0
 		var amp: float = 1.0
@@ -10263,13 +10437,13 @@ func _apply_status_impl(e: Dictionary, sid: String, stacks: int, lv: int) -> voi
 		var pct: int = int(steps[mini(n_ten, steps.size() - 1)])
 		if pct <= 0:
 			return
-		dur = dur * pct / 100
+		dur = Sim.mulq(dur, pct, 100)
 		e[key] = n_ten + 1
 		e["ten_t"] = Defs.TENACITY_TICKS
 	match kind:
 		"dot":
 
-			var per: int = int(hs["hit"]) * (int(s["pm"]) + int(s.get("pm_lv", 0)) * (lv - 1)) / 1000
+			var per: int = Sim.mulq(int(hs["hit"]), (int(s["pm"]) + int(s.get("pm_lv", 0)) * (lv - 1)), 1000)
 			per = _typed(per, str(s["type"]), int(hs["dot_bp"])) * potency / 10000
 			per = maxi(1, per)
 			if sid == "bleed" and _tlh("u_bleed3"):
@@ -10323,14 +10497,14 @@ func _tick_status(e: Dictionary, idx: int) -> void :
 				var tick_d: int = int(cur[2]) * int(cur[1])
 				var cond: int = _cond_bp(e, "")
 				if cond > 0:
-					tick_d = tick_d * (10000 + cond) / 10000
+					tick_d = Sim.mulq(tick_d, (10000 + cond), 10000)
 				var dot_crit: bool = rng.chance_bp(crit_nohit())
 				if dot_crit:
-					tick_d = tick_d * (10000 + int(hs["critdmg_bp"]) + bfv("critdmg_bp")) / 10000
+					tick_d = Sim.mulq(tick_d, (10000 + int(hs["critdmg_bp"]) + bfv("critdmg_bp")), 10000)
 				for aid: String in fx:
 					var asx: Dictionary = Defs.STATUS[aid]
 					if str(asx["kind"]) == "amp" and (str(asx.get("type", "")) == "" or str(asx["type"]) == str(s["type"])):
-						tick_d = tick_d * (100 + int(asx["pct"]) * int(fx[aid][1])) / 100
+						tick_d = Sim.mulq(tick_d, (100 + int(asx["pct"]) * int(fx[aid][1])), 100)
 				qa_pending = {"path":"dot", "type":str(s["type"]), "source":qa_dot.get(str(idx) + ":" + sid, "baseline"), "status":sid, "base":int(cur[2]) * int(cur[1]), "factors":{"condition":1.0 + float(maxi(0, cond)) / 10000.0, "critical":1.0 + (float(int(hs["critdmg_bp"]) + bfv("critdmg_bp")) / 10000.0 if dot_crit else 0.0)}}
 				var d: int = _enemy_take(e, tick_d, str(s["type"]))
 				events.append({"e": "dot", "i": idx, "d": d, "s": sid, "c": dot_crit})
@@ -10412,172 +10586,192 @@ func _kill(idx: int) -> void :
 
 
 
-	if e["boss"] and not e.get("rev", false) and not again:
-		if rare_mode == "local":
-			if DRng.new(mix32(int(rng2.s) ^ mix32(int(st["stats"]["kills"]) * 3266489917 + idx * 668265263 + 374761393))).range_i(1, 1000000) <= Defs.PET_STONE_BOSS_PPM:
-				_add_mats({Defs.PET_STONE: 1})
-				events.append({"e": "mat", "i": idx, "id": Defs.PET_STONE, "n": 1})
-		elif rare_mode == "server" and secret.range_i(1, 1000000) <= Defs.PET_STONE_BOSS_PPM:
-			grants.append("petstone:1")
+	var nl: bool = no_kill_loot()
+	if not nl:
 
-	if lvl >= Defs.BLESS_MIN_LEVEL and not e.get("rev", false):
-		var bkind: String = "boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))
-		if rare_mode == "local":
-			if rng3.range_i(1, 1000000) <= Defs.bless_ppm(bkind, difficulty()):
-				_drop_bless(idx)
-		elif rare_mode == "server" and secret.range_i(1, 1000000) <= Defs.bless_ppm(bkind, difficulty()):
-			grants.append("bless:" + _roll_bless(secret))
-
-	if not e.get("rev", false):
-		var kkind: String = "boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))
-		if rare_mode == "local":
-
-
-			var kroll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["tick"]) * 2654435761 + idx * 7919 + 4935502)))
-			if kon_drops and kroll.range_i(1, 1000000) <= _rare_scaled(int(Defs.KON_PPM[kkind])):
-				_give_kon(_roll_kon(kroll), idx)
-		elif rare_mode == "server" and secret.range_i(1, 1000000) <= _rare_scaled(int(Defs.KON_PPM[kkind])):
-			grants.append("kon:" + _roll_kon(secret))
-
-
-	if not again and lvl >= 20:
-		var pmult: int = int(Defs.MAT_DROP_MULT["boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))])
-		if rare_mode == "local":
-			var proll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2246822519 + idx * 1597334677 + 912367)))
-			var ppid: String = ForgeData.roll_pouch(proll.range_i(1, 100000000), lvl, pmult, ForgeData.pouch_factor(int(st["zone"]), int(st["depth"]), difficulty()))
-			if ppid != "":
-				_give_pouch(ppid, idx)
-		elif rare_mode == "server":
-			var spid: String = ForgeData.roll_pouch(secret.range_i(1, 100000000), lvl, pmult, ForgeData.pouch_factor(int(st["zone"]), int(st["depth"]), difficulty()))
-			if spid != "":
-				grants.append("pouch:" + spid)
-
-	if not again and e["boss"] and not e.get("mini", false):
-		var pscale: int = ForgeData.pet_pouch_scale(int(st["zone"]), int(st["depth"]), difficulty())
-		if rare_mode == "local":
-			var bproll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["bosses"]) * 3266489917 + idx * 2654435761 + 5521)))
-			var bpid: String = ForgeData.roll_pet_pouch(bproll.range_i(1, 100000000), pscale)
-			if bpid != "":
-				_give_pouch(bpid, idx)
-		elif rare_mode == "server":
-			var sbpid: String = ForgeData.roll_pet_pouch(secret.range_i(1, 100000000), pscale)
-			if sbpid != "":
-				grants.append("pouch:" + sbpid)
-
-
-	if not again and is_endless() and int(st["endless"]) >= EndlessData.ULT_PET_FROM:
-		var upmult: int = int(Defs.MAT_DROP_MULT["boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))])
-		var uc: int = ult_pet_chance(upmult)
-		var urange: int = ult_pet_range(int(st["endless"]))
-		if rare_mode == "local":
-			var uroll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 3266489917 + idx * 2246822519 + 60617)))
-			var uid: String = _ult_pet_pick(uroll.range_i(1, urange), uc)
-			if uid != "":
-				_grant_minion(uid, idx)
-		elif rare_mode == "server":
-			var suid: String = _ult_pet_pick(secret.range_i(1, urange), uc)
-			if suid != "":
-				grants.append("minion:" + suid)
-
-		if rare_mode == "local":
-			var usr: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2654435761 + idx * 3266489917 + 50951)))
-			if usr.range_i(1, urange) <= uc:
-				_give_ult_sup(Items.pick_ult_sup(usr, str(st["hero"]["cls"])), idx)
-		elif rare_mode == "server" and secret.range_i(1, urange) <= uc:
-			grants.append("stone:" + Items.pick_ult_sup(secret, str(st["hero"]["cls"])))
-
-		var prange: int = ult_pouch_range(int(st["endless"]))
-		if rare_mode == "local":
-			var proll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2654435761 + idx * 40503 + 90917)))
-			var ppid: String = _ult_pouch_pick(proll.range_i(1, prange), uc)
-			if ppid != "":
-				_give_pouch(ppid, idx)
-		elif rare_mode == "server":
-			var sppid: String = _ult_pouch_pick(secret.range_i(1, prange), uc)
-			if sppid != "":
-				grants.append("pouch:" + sppid)
-
-
-		if rare_mode == "local":
-			var ucr: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2246822519 + idx * 3266489917 + 70423)))
-			if ucr.range_i(1, urange) <= uc:
-				_give_bless(Items.pick_ult_bless(ucr, str(st["hero"]["cls"])), idx)
-		elif rare_mode == "server" and secret.range_i(1, urange) <= uc:
-			grants.append("bless:" + Items.pick_ult_bless(secret, str(st["hero"]["cls"])))
-
-	if not again and str(st.get("minion", "")) == "ult_frost_dragon":
-		if rare_mode == "local":
-			var hroll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2654435761 + idx * 3266489917 + 80021)))
-			if hroll.range_i(1, 1000000) <= ULT_HOARD_PPM:
-				_give_pouch(ult_hoard_pick(hroll.range_i(0, 1000000), _hoard_ult_ok()), idx)
-		elif rare_mode == "server" and secret.range_i(1, 1000000) <= ULT_HOARD_PPM:
-			grants.append("pouch:" + ult_hoard_pick(secret.range_i(0, 1000000), _hoard_ult_ok()))
-
-	if not again and e["boss"]:
-		var ckind: String = cube_drop_kind()
-		if rare_mode == "local":
-			var croll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["bosses"]) * 2246822519 + idx * 3266489917 + 7741)))
-			var cpid: String = CubeData.roll_pouch(croll.range_i(1, 1000000), ckind, e.get("mini", false))
-			if cpid != "":
-				_give_pouch(cpid, idx)
-		elif rare_mode == "server":
-			var scpid: String = CubeData.roll_pouch(secret.range_i(1, 1000000), ckind, e.get("mini", false))
-			if scpid != "":
-				grants.append("pouch:" + scpid)
-
-		if is_endless():
-			var un: int = int(st.get("endless", 0))
+		if e["boss"] and not e.get("rev", false) and not again:
 			if rare_mode == "local":
-				var ucroll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["bosses"]) * 3266489917 + idx * 2246822519 + 91913)))
-				var ucpid: String = CubeData.roll_ult_pouch(ucroll.range_i(1, 1000000), un, e.get("mini", false))
-				if ucpid != "":
-					_give_pouch(ucpid, idx)
+				if DRng.new(mix32(int(rng2.s) ^ mix32(int(st["stats"]["kills"]) * 3266489917 + idx * 668265263 + 374761393))).range_i(1, 1000000) <= Defs.PET_STONE_BOSS_PPM:
+					_add_mats({Defs.PET_STONE: 1})
+					events.append({"e": "mat", "i": idx, "id": Defs.PET_STONE, "n": 1})
+			elif rare_mode == "server" and secret.range_i(1, 1000000) <= Defs.PET_STONE_BOSS_PPM:
+				grants.append("petstone:1")
+
+		if lvl >= Defs.BLESS_MIN_LEVEL and not e.get("rev", false):
+			var bkind: String = "boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))
+			if rare_mode == "local":
+				if rng3.range_i(1, 1000000) <= Defs.bless_ppm(bkind, difficulty()):
+					_drop_bless(idx)
+			elif rare_mode == "server" and secret.range_i(1, 1000000) <= Defs.bless_ppm(bkind, difficulty()):
+				grants.append("bless:" + _roll_bless(secret))
+
+		if not e.get("rev", false):
+			var kkind: String = "boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))
+			if rare_mode == "local":
+
+
+				var kroll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["tick"]) * 2654435761 + idx * 7919 + 4935502)))
+				if kon_drops and kroll.range_i(1, 1000000) <= _rare_scaled(int(Defs.KON_PPM[kkind])):
+					_give_kon(_roll_kon(kroll), idx)
+			elif rare_mode == "server" and secret.range_i(1, 1000000) <= _rare_scaled(int(Defs.KON_PPM[kkind])):
+				grants.append("kon:" + _roll_kon(secret))
+
+
+		if not again and lvl >= 20:
+			var pmult: int = int(Defs.MAT_DROP_MULT["boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))])
+			if rare_mode == "local":
+				var proll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2246822519 + idx * 1597334677 + 912367)))
+				var ppid: String = ForgeData.roll_pouch(proll.range_i(1, 100000000), lvl, pmult, ForgeData.pouch_factor(int(st["zone"]), int(st["depth"]), difficulty()))
+				if ppid != "":
+					_give_pouch(ppid, idx)
 			elif rare_mode == "server":
-				var sucpid: String = CubeData.roll_ult_pouch(secret.range_i(1, 1000000), un, e.get("mini", false))
-				if sucpid != "":
-					grants.append("pouch:" + sucpid)
+				var spid: String = ForgeData.roll_pouch(secret.range_i(1, 100000000), lvl, pmult, ForgeData.pouch_factor(int(st["zone"]), int(st["depth"]), difficulty()))
+				if spid != "":
+					grants.append("pouch:" + spid)
+
+		if not again and e["boss"] and not e.get("mini", false):
+			var pscale: int = ForgeData.pet_pouch_scale(int(st["zone"]), int(st["depth"]), difficulty())
+			if rare_mode == "local":
+				var bproll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["bosses"]) * 3266489917 + idx * 2654435761 + 5521)))
+				var bpid: String = ForgeData.roll_pet_pouch(bproll.range_i(1, 100000000), pscale)
+				if bpid != "":
+					_give_pouch(bpid, idx)
+			elif rare_mode == "server":
+				var sbpid: String = ForgeData.roll_pet_pouch(secret.range_i(1, 100000000), pscale)
+				if sbpid != "":
+					grants.append("pouch:" + sbpid)
+
+
+		if not again and is_endless() and int(st["endless"]) >= EndlessData.ULT_PET_FROM:
+			var upmult: int = int(Defs.MAT_DROP_MULT["boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))])
+			var uc: int = ult_pet_chance(upmult)
+			var urange: int = ult_pet_range(int(st["endless"]))
+			if rare_mode == "local":
+				var uroll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 3266489917 + idx * 2246822519 + 60617)))
+				var uid: String = _ult_pet_pick(uroll.range_i(1, urange), uc)
+				if uid != "":
+					_grant_minion(uid, idx)
+			elif rare_mode == "server":
+				var suid: String = _ult_pet_pick(secret.range_i(1, urange), uc)
+				if suid != "":
+					grants.append("minion:" + suid)
+
+			if rare_mode == "local":
+				var usr: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2654435761 + idx * 3266489917 + 50951)))
+				if usr.range_i(1, urange) <= uc:
+					_give_ult_sup(Items.pick_ult_sup(usr, str(st["hero"]["cls"])), idx)
+			elif rare_mode == "server" and secret.range_i(1, urange) <= uc:
+				grants.append("stone:" + Items.pick_ult_sup(secret, str(st["hero"]["cls"])))
+
+			var prange: int = ult_pouch_range(int(st["endless"]))
+			if rare_mode == "local":
+				var proll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2654435761 + idx * 40503 + 90917)))
+				var ppid: String = _ult_pouch_pick(proll.range_i(1, prange), uc)
+				if ppid != "":
+					_give_pouch(ppid, idx)
+			elif rare_mode == "server":
+				var sppid: String = _ult_pouch_pick(secret.range_i(1, prange), uc)
+				if sppid != "":
+					grants.append("pouch:" + sppid)
+
+
+			if rare_mode == "local":
+				var ucr: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2246822519 + idx * 3266489917 + 70423)))
+				if ucr.range_i(1, urange) <= uc:
+					_give_bless(Items.pick_ult_bless(ucr, str(st["hero"]["cls"])), idx)
+			elif rare_mode == "server" and secret.range_i(1, urange) <= uc:
+				grants.append("bless:" + Items.pick_ult_bless(secret, str(st["hero"]["cls"])))
+
+
+			if EndlessData.is_uber(int(st["endless"])):
+				var ubr: int = uber_drop_range()
+				var ustep: int = ForgeData.uprint_step(int(st["endless"]))
+				if rare_mode == "local":
+					var urr: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2654435761 + idx * 2246822519 + 40961)))
+					if urr.range_i(1, ubr) <= uc:
+						_give_pouch(ForgeData.uprint_id(ForgeData.UPRINT_SLOTS[urr.range_i(0, ForgeData.UPRINT_SLOTS.size() - 1)], ustep), idx)
+					var ukr: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 3266489917 + idx * 2654435761 + 40993)))
+					if ukr.range_i(1, ubr) <= uc:
+						_give_pouch("uber_key", idx)
+				elif rare_mode == "server":
+					if secret.range_i(1, ubr) <= uc:
+						grants.append("pouch:" + ForgeData.uprint_id(ForgeData.UPRINT_SLOTS[secret.range_i(0, ForgeData.UPRINT_SLOTS.size() - 1)], ustep))
+					if secret.range_i(1, ubr) <= uc:
+						grants.append("pouch:uber_key")
+
+		if not again and str(st.get("minion", "")) == "ult_frost_dragon":
+			if rare_mode == "local":
+				var hroll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["kills"]) * 2654435761 + idx * 3266489917 + 80021)))
+				if hroll.range_i(1, 1000000) <= ULT_HOARD_PPM:
+					_give_pouch(ult_hoard_pick(hroll.range_i(0, 1000000), _hoard_ult_ok()), idx)
+			elif rare_mode == "server" and secret.range_i(1, 1000000) <= ULT_HOARD_PPM:
+				grants.append("pouch:" + ult_hoard_pick(secret.range_i(0, 1000000), _hoard_ult_ok()))
+
+		if not again and e["boss"]:
+			var ckind: String = cube_drop_kind()
+			if rare_mode == "local":
+				var croll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["bosses"]) * 2246822519 + idx * 3266489917 + 7741)))
+				var cpid: String = CubeData.roll_pouch(croll.range_i(1, 1000000), ckind, e.get("mini", false))
+				if cpid != "":
+					_give_pouch(cpid, idx)
+			elif rare_mode == "server":
+				var scpid: String = CubeData.roll_pouch(secret.range_i(1, 1000000), ckind, e.get("mini", false))
+				if scpid != "":
+					grants.append("pouch:" + scpid)
+
+			if is_endless():
+				var un: int = int(st.get("endless", 0))
+				if rare_mode == "local":
+					var ucroll: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["stats"]["bosses"]) * 3266489917 + idx * 2246822519 + 91913)))
+					var ucpid: String = CubeData.roll_ult_pouch(ucroll.range_i(1, 1000000), un, e.get("mini", false))
+					if ucpid != "":
+						_give_pouch(ucpid, idx)
+				elif rare_mode == "server":
+					var sucpid: String = CubeData.roll_ult_pouch(secret.range_i(1, 1000000), un, e.get("mini", false))
+					if sucpid != "":
+						grants.append("pouch:" + sucpid)
 
 
 
 
 
-	if not again:
-		var mkind: String = "boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))
-		var mroll: = DRng.new(mix32(int(rng2.s) ^ mix32(int(st["stats"]["kills"]) * 2246822519 + idx * 3266489917 + 1296127059)))
-		for md: Array in Defs.MAT_DROPS:
-			if lvl >= int(md[1]) and mroll.range_i(1, 1000000) <= int(md[2]) * int(Defs.MAT_DROP_MULT[mkind]):
-				_add_mats({str(md[0]): 1})
-				events.append({"e": "mat", "i": idx, "id": str(md[0]), "n": 1})
+		if not again:
+			var mkind: String = "boss" if e["boss"] else ("mini" if e.get("mini", false) else ("elite" if e["elite"] else "normal"))
+			var mroll: = DRng.new(mix32(int(rng2.s) ^ mix32(int(st["stats"]["kills"]) * 2246822519 + idx * 3266489917 + 1296127059)))
+			for md: Array in Defs.MAT_DROPS:
+				if lvl >= int(md[1]) and mroll.range_i(1, 1000000) <= int(md[2]) * int(Defs.MAT_DROP_MULT[mkind]):
+					_add_mats({str(md[0]): 1})
+					events.append({"e": "mat", "i": idx, "id": str(md[0]), "n": 1})
 
-		var sroll: = DRng.new(mix32(int(rng2.s) ^ mix32(int(st["stats"]["kills"]) * 2654435769 + idx * 2246822507 + 1398034254)))
+			var sroll: = DRng.new(mix32(int(rng2.s) ^ mix32(int(st["stats"]["kills"]) * 2654435769 + idx * 2246822507 + 1398034254)))
 
-		var sppm: int = Defs.STONE_PPM * int(Defs.MAT_DROP_MULT[mkind]) * stone_ppm_mult
+			var sppm: int = Defs.STONE_PPM * int(Defs.MAT_DROP_MULT[mkind]) * stone_ppm_mult
 
-		if Defs.SKILL_STONE_DROPS and stone_drops and difficulty() >= Defs.STONE_GLEAM_DIFF and sroll.range_i(1, 1000000) <= sppm:
-			var sg: String = _roll_stone(sroll, lvl)
-			if sg != "":
-				var sup_d: bool = SkillData.SUPPORTS.has(sg)
-				var gq: int = sroll.range_i(Defs.STONE_SUP_GLEAM_MIN, Defs.STONE_SUP_GLEAM_MAX) if sup_d else sroll.range_i(Defs.STONE_GLEAM_MIN, Defs.STONE_GLEAM_MAX)
-				for k in difficulty() - Defs.STONE_GLEAM_DIFF:
-					gq = gq * Defs.STONE_GLEAM_DIFF_MULT / 100
-				var stone: Dictionary = _new_item(Items.make_stone(sg, 1, gq))
-				st["stats"]["stones"] = int(st["stats"].get("stones", 0)) + 1
-				_rare_find(stone, idx)
-				events.append({"e": "stone", "i": idx, "id": sg, "gq": gq})
+			if Defs.SKILL_STONE_DROPS and stone_drops and difficulty() >= Defs.STONE_GLEAM_DIFF and sroll.range_i(1, 1000000) <= sppm:
+				var sg: String = _roll_stone(sroll, lvl)
+				if sg != "":
+					var sup_d: bool = SkillData.SUPPORTS.has(sg)
+					var gq: int = sroll.range_i(Defs.STONE_SUP_GLEAM_MIN, Defs.STONE_SUP_GLEAM_MAX) if sup_d else sroll.range_i(Defs.STONE_GLEAM_MIN, Defs.STONE_GLEAM_MAX)
+					for k in difficulty() - Defs.STONE_GLEAM_DIFF:
+						gq = Sim.mulq(gq, Defs.STONE_GLEAM_DIFF_MULT, 100)
+					var stone: Dictionary = _new_item(Items.make_stone(sg, 1, gq))
+					st["stats"]["stones"] = int(st["stats"].get("stones", 0)) + 1
+					_rare_find(stone, idx)
+					events.append({"e": "stone", "i": idx, "id": sg, "gq": gq})
 
-		var supp: int = Defs.STONE_SUP_PPM_BOSS if e["boss"] else (Defs.STONE_SUP_PPM_MINI if e.get("mini", false) else 0)
-		if stone_drops and supp > 0 and lvl >= Defs.STONE_SUP_LVL and sroll.range_i(1, 1000000) <= supp * stone_ppm_mult:
-			var sup_id: String = _roll_support(sroll, lvl)
-			if sup_id != "":
-				var sstone: Dictionary = _new_item(Items.make_stone(sup_id, 1, 0))
-				st["stats"]["stones"] = int(st["stats"].get("stones", 0)) + 1
-				_rare_find(sstone, idx)
-				events.append({"e": "stone", "i": idx, "id": sup_id, "gq": 0})
+			var supp: int = Defs.STONE_SUP_PPM_BOSS if e["boss"] else (Defs.STONE_SUP_PPM_MINI if e.get("mini", false) else 0)
+			if stone_drops and supp > 0 and lvl >= Defs.STONE_SUP_LVL and sroll.range_i(1, 1000000) <= supp * stone_ppm_mult:
+				var sup_id: String = _roll_support(sroll, lvl)
+				if sup_id != "":
+					var sstone: Dictionary = _new_item(Items.make_stone(sup_id, 1, 0))
+					st["stats"]["stones"] = int(st["stats"].get("stones", 0)) + 1
+					_rare_find(sstone, idx)
+					events.append({"e": "stone", "i": idx, "id": sup_id, "gq": 0})
 	var fate: Array = _loot_begin()
-	if rare_mode != "local" and not again:
+	if rare_mode != "local" and not again and not nl:
 		_fire_econ(e, idx)
 
-	if not again:
+	if not again and not nl:
 		_roll_sigil_drop(e, idx, lvl)
 	if false and e["boss"] and Defs.MOBS[e["t"]].has("drop"):
 		if rare_mode == "local":
@@ -10596,7 +10790,8 @@ func _kill(idx: int) -> void :
 			wave_done = false
 	if wave_done and not st.get("wl", false):
 		st["wl"] = true
-		_wave_loot(idx)
+		if not nl:
+			_wave_loot(idx)
 	_loot_end(fate)
 	if xp > 0:
 		_gain_xp(xp)
@@ -10699,9 +10894,9 @@ func _wave_loot(idx: int) -> void :
 		var last_lvl: int = int(st["enemies"][idx]["lvl"])
 		var map_lvl: int = int(Defs.stage(int(st["zone"]), int(st["depth"]))["lvl"][0])
 		var gold: int = Defs.round_div(int(drop["gold_mult"]) * rng.range_i(last_lvl * 800, last_lvl * 1200) * (10000 + int(df["gold_bp"]) * map_lvl), 1000 * 10000)
-		gold = gold * int(df.get("gold_pct", 100)) / 100
+		gold = Sim.mulq(gold, int(df.get("gold_pct", 100)), 100)
 		if is_endless():
-			gold = gold * EndlessData.GOLD_MULT_PCT / 100
+			gold = Sim.mulq(gold, EndlessData.GOLD_MULT_PCT, 100)
 		gold = gold * (10000 + drop_qty_bp()) / 10000
 		gold = _add_gold(maxi(1, gold), true)
 		events.append({"e": "gold", "i": idx, "n": gold})
@@ -10895,6 +11090,10 @@ func _drop_item(idx: int, lvl: int, rar: int, uq_id: String = "", forced: String
 
 
 
+	var ue_n: int = int(bonus[2]) if bonus.size() == 3 and int(bonus[2]) > 0 else (int(st.get("endless", 0)) if is_endless() else 0)
+	if top_il > 0 and EndlessData.is_uber(ue_n) and int(item["rar"]) == Defs.Rarity.RARE and not item.has("uq"):
+		item["ue"] = true
+
 	if int(item["rar"]) == Defs.Rarity.RARE and not item.has("uq") and Items.item_level(item) >= ForgeData.SHINY_MIN_IL\
 	and rng2.range_i(1, 10000) <= ForgeData.SHINY_BP:
 		item["sh"] = true
@@ -10940,6 +11139,8 @@ func _drop_item(idx: int, lvl: int, rar: int, uq_id: String = "", forced: String
 	if sold and (int(item["rar"]) >= Defs.Rarity.MYTHIC or item.get("aby", false) or (Items.is_kon(item) and not kon_ok) or ( not Items.bulk_ok(item) and not shiny_ok)):
 		sold = false
 	var auto_sold: bool = sold
+	if lf_act == LootFilter.ACT_KEEP and lf_idx >= 0:
+		item["lfk"] = lf_idx + 1
 
 	var salvaged: bool = sold and lfv("f_salvage") > 0 and (lf_act == LootFilter.ACT_SALV or (lf_act < 0 and bool(st["salv"])))
 	if not sold:
@@ -11188,6 +11389,8 @@ func pouch_error(item: Dictionary) -> String:
 	var d: Dictionary = Items.pouch_info(item)
 	if d.is_empty():
 		return "no_item"
+	if bool(d.get("print", false)):
+		return "use_print"
 	if str(d["mat"]) == ForgeData.SMALL_TAZ and mat(ForgeData.SMALL_TAZ) + int(d["n"]) > ForgeData.SMALL_TAZ_MAX:
 		return "pouch_taz_full"
 	return ""
@@ -11195,6 +11398,54 @@ func pouch_error(item: Dictionary) -> String:
 
 
 
+
+
+
+
+
+
+func _cube_pages_clean() -> void :
+	var h: Dictionary = st["hero"]
+	var cpi: int = clampi(int(h.get("cpi", 0)), 0, CubeData.PAGES - 1)
+	var pg: Array = h.get("cpg", []) if typeof(h.get("cpg")) == TYPE_ARRAY else []
+	var out: Array = []
+	for i in CubeData.PAGES:
+		if i == cpi:
+			out.append(null)
+			continue
+		var c: Variant = pg[i] if i < pg.size() else null
+		if typeof(c) != TYPE_DICTIONARY:
+			c = {"lv": 0, "s": [], "c": 0}
+		var keep: Variant = h.get("cube")
+		h["cube"] = c
+		_cube_clean()
+		out.append(h["cube"])
+		h["cube"] = keep
+	h["cpi"] = cpi
+	h["cpg"] = out
+	h["cpt"] = int(h.get("cpt", 0))
+
+
+func cube_page() -> int:
+	return int(st["hero"].get("cpi", 0))
+
+
+
+func cube_page_wait() -> int:
+	var cpt: int = int(st["hero"].get("cpt", 0))
+	var tk: int = int(st["tick"])
+	if cpt <= 0 or cpt - 1 > tk:
+		return 0
+	var left: int = cpt - 1 + CubeData.PAGE_CD_S * Defs.TICKS_PER_SEC - tk
+	return maxi(0, (left + Defs.TICKS_PER_SEC - 1) / Defs.TICKS_PER_SEC)
+
+
+
+func cube_page_data(i: int) -> Dictionary:
+	if i == cube_page():
+		return cube()
+	var pg: Array = st["hero"].get("cpg", [])
+	return pg[i] if i >= 0 and i < pg.size() and typeof(pg[i]) == TYPE_DICTIONARY else {"lv": 0, "s": [], "c": 0}
 
 
 func _cube_clean() -> void :
@@ -11307,6 +11558,35 @@ func cube_mods() -> Array:
 
 
 
+func uber_charms() -> Array:
+	var out: Array = []
+	var cls: String = str(st["hero"]["cls"])
+	for slot: String in Defs.EQUIP_SLOTS:
+		var it: Variant = st["hero"]["equip"].get(slot)
+		if it == null or not Items.is_uber_rare(it):
+			continue
+		var f: Array = Items.uber_fx(it)
+		if f.size() == 2 and str(f[0]) == "b" and BlessData.BLESSINGS.has(str(f[1])):
+			var bc: String = str(BlessData.BLESSINGS[str(f[1])].get("cls", ""))
+			if (bc == "" or bc == cls) and not (str(f[1]) in out):
+				out.append(str(f[1]))
+	return out
+
+
+
+func uber_sigils() -> Array:
+	var out: Array = []
+	for slot: String in Defs.EQUIP_SLOTS:
+		var it: Variant = st["hero"]["equip"].get(slot)
+		if it == null or not Items.is_uber_rare(it):
+			continue
+		var f: Array = Items.uber_fx(it)
+		if f.size() == 2 and str(f[0]) == "s" and SigilData.SIGILS.has(str(f[1])) and not (str(f[1]) in out):
+			out.append(str(f[1]))
+	return out
+
+
+
 func cube_charms() -> Array:
 	var out: Array = []
 	var cls: String = str(st["hero"]["cls"])
@@ -11394,7 +11674,7 @@ func best_mods() -> Array:
 	if typeof(b) != TYPE_DICTIONARY:
 		return []
 	for type: String in b:
-		if not Defs.MOBS.has(type) or not best_done(type):
+		if not Defs.MOBS.has(type) or not best_done(type) or Defs.MOBS[type].get("nobest", false):
 			continue
 		for m: Array in Defs.BEST_MODS[best_lead(type)]:
 			sum[str(m[0])] = int(sum.get(str(m[0]), 0)) + int(m[1])
@@ -11406,7 +11686,7 @@ func best_mods() -> Array:
 
 
 func _best_kill(type: String) -> void :
-	if not Defs.MOBS.has(type):
+	if not Defs.MOBS.has(type) or Defs.MOBS[type].get("nobest", false):
 		return
 	if typeof(st.get("best")) != TYPE_DICTIONARY:
 		st["best"] = {}
@@ -11495,7 +11775,7 @@ func loot_weights_at(kind: String, lvl: int, diff: int) -> Array:
 
 func _add_gold(n: int, with_bonus: bool) -> int:
 	if with_bonus:
-		n = n * (10000 + _find("gf_bp", 1) + CompData.bonus_bp(st.get("shop"), "gold")) / 10000
+		n = Sim.mulq(n, (10000 + _find("gf_bp", 1) + CompData.bonus_bp(st.get("shop"), "gold")), 10000)
 	st["hero"]["gold"] = int(st["hero"]["gold"]) + n
 	st["stats"]["gold"] = int(st["stats"]["gold"]) + n
 	return n
@@ -11545,7 +11825,7 @@ func _enemy_turn() -> void :
 		return
 	for i in enemies.size():
 		var e: Dictionary = enemies[i]
-		if int(e["hp"]) <= 0 or e.get("dorm", false):
+		if int(e["hp"]) <= 0 or e.get("dorm", false) or e.get("hold", false):
 			continue
 		if e.has("ten_t"):
 			e["ten_t"] = int(e["ten_t"]) - 1
@@ -11721,13 +12001,13 @@ func _enemy_dmg(e: Dictionary) -> int:
 	var d: int = e["dmg"]
 	var bf: Dictionary = e["bf"]
 	if int(e.get("ur", 0)) > 0:
-		d = d * (100 + int(e["ur"]) * int(uber_def().get("rage_pct", 0))) / 100
+		d = Sim.mulq(d, (100 + int(e["ur"]) * int(uber_def().get("rage_pct", 0))), 100)
 	if bf.has("scaleup"):
-		d = d * (100 + int(DeskData.ESTATUS["scaleup"]["dmg_pct"]) * int(bf["scaleup"][1])) / 100
+		d = Sim.mulq(d, (100 + int(DeskData.ESTATUS["scaleup"]["dmg_pct"]) * int(bf["scaleup"][1])), 100)
 
 	var rtr: Dictionary = _trait_with(e, "rage_at")
 	if not rtr.is_empty() and int(e["hp"]) * 100 < int(e["mhp"]) * int(rtr["rage_at"]):
-		d = d * int(rtr["rage_dmg"]) / 100
+		d = Sim.mulq(d, int(rtr["rage_dmg"]), 100)
 	return d
 
 
@@ -11837,18 +12117,18 @@ func _enemy_hit(i: int, e: Dictionary, pm: int, type: String, can_crit: bool, ba
 	for sid: String in fx:
 		if str(Defs.STATUS[sid]["kind"]) == "weak":
 			var wk: int = mini(90, int(Defs.STATUS[sid]["pct"]) * int(fx[sid][2]) / 10000)
-			d = maxi(1, d * (100 - wk) / 100)
-			pre_bp = pre_bp * (100 - wk) / 100
+			d = maxi(1, Sim.mulq(d, (100 - wk), 100))
+			pre_bp = Sim.mulq(pre_bp, (100 - wk), 100)
 	var crit_bp: int = int(e.get("crit", 0))
 	if e["bf"].has("frenzy"):
 		crit_bp += int(DeskData.ESTATUS["frenzy"]["crit_bp"]) * int(e["bf"]["frenzy"][1])
 	var ecrit: bool = can_crit and crit_bp > 0 and rng.chance_bp(mini(Defs.CAP_CRIT_BP, crit_bp))
 	if ecrit:
-		d = d * (10000 + int(e.get("critdmg", 15000)) * (10000 - int(hs["critres_bp"])) / 10000) / 10000
-	d = d * _spread() / 1000
+		d = Sim.mulq(d, (10000 + int(e.get("critdmg", 15000)) * (10000 - int(hs["critres_bp"])) / 10000), 10000)
+	d = Sim.mulq(d, _spread(), 1000)
 	if int(hs.get("bigdr_bp", 0)) > 0 and big(e):
-		d = maxi(1, d * (10000 - int(hs.get("bigdr_bp", 0))) / 10000)
-		pre_bp = pre_bp * (10000 - int(hs.get("bigdr_bp", 0))) / 10000
+		d = maxi(1, Sim.mulq(d, (10000 - int(hs.get("bigdr_bp", 0))), 10000))
+		pre_bp = Sim.mulq(pre_bp, (10000 - int(hs.get("bigdr_bp", 0))), 10000)
 	_pierce = str(e.get("tr", "")) == "u_pierce"
 	var dealt: int = _hero_take(d, type, int(e["lvl"]), -1, pre_bp)
 	_pierce = false
@@ -11870,7 +12150,7 @@ func _enemy_hit(i: int, e: Dictionary, pm: int, type: String, can_crit: bool, ba
 			if _tlh("kon_hitcap") and _hc_armed:
 				hc_left = maxi(0, maxi(1, int(hs["max_hp"]) * tv("kon_hitcap", "cap") / 10000) - hc_first)
 			if hc_left != 0:
-				extra = _hero_take(maxi(1, d * int(inf[1]) / 100), extra_t, int(e["lvl"]), hc_left, pre_bp)
+				extra = _hero_take(maxi(1, Sim.mulq(d, int(inf[1]), 100)), extra_t, int(e["lvl"]), hc_left, pre_bp)
 			dealt += extra
 	var hit_ev: = {"e": "eatk", "i": i, "d": dealt, "c": ecrit, "t": type, "p": proj, "a": aid}
 	if extra > 0:
@@ -11889,7 +12169,7 @@ func _enemy_hit(i: int, e: Dictionary, pm: int, type: String, can_crit: bool, ba
 	var thorns: int = cur_thorns() if direct else 0
 	if thorns > 0 and int(e["hp"]) > 0:
 		if _tlh("thorn_crit") and rng.chance_bp(crit_nohit()):
-			thorns = thorns * (10000 + int(hs["critdmg_bp"]) + bfv("critdmg_bp")) / 10000
+			thorns = Sim.mulq(thorns, (10000 + int(hs["critdmg_bp"]) + bfv("critdmg_bp")), 10000)
 		if _tlh("u_thorns3") and rng.chance_bp(3000):
 			thorns *= 3
 		events.append({"e": "thorns", "i": i, "d": _enemy_take(e, thorns, "physical")})
@@ -11928,27 +12208,27 @@ func _hero_take(d: int, type: String, attacker_lvl: int, cap_left: int = -1, pre
 	var h: Dictionary = st["hero"]
 	var tc: Dictionary = st["tc"]
 	if st["hfx"].has("e_vuln"):
-		d = d * (100 + Defs.VULNERABLE_PCT) / 100
+		d = Sim.mulq(d, (100 + Defs.VULNERABLE_PCT), 100)
 	var raw: int = d * 10000 / maxi(1, pre_bp)
 	var def: int = int(hs["mres"]) * (10000 + bfv("mres_bp")) / 10000
 	if type == "physical":
 		def = int(hs["armor"]) * (10000 + bfv("armor_bp")) / 10000
 	var arm: int = Defs.armor_reduction_bp(def, attacker_lvl)
-	d = d * (10000 - arm) / 10000
+	d = Sim.mulq(d, (10000 - arm), 10000)
 	var res: int = clampi(int(hs.get("res_%s_bp" % type, 0)), 0, Defs.CAP_RES_BP)
 	if res > 0:
-		d = d * (10000 - res) / 10000
+		d = Sim.mulq(d, (10000 - res), 10000)
 
 	var dr: int = bfv("dr_bp") + int(hs.get("dr_bp", 0))
 	if not tcs.is_empty():
 		dr += cond_stat("dr_bp")
 	if dr != 0:
 
-		d = d * (10000 - clampi(dr, -10000, Defs.CAP_DR_BP)) / 10000
+		d = Sim.mulq(d, (10000 - clampi(dr, -10000, Defs.CAP_DR_BP)), 10000)
 
 	var rest: int = maxi(1, pre_bp) * (10000 - arm) / 10000 * (10000 - res) / 10000 * (10000 - clampi(dr, -10000, Defs.CAP_DR_BP)) / 10000
 	if rest < Defs.DMG_KNEE_BP:
-		d = maxi(d, raw * Defs.dmg_after_floor_bp(rest) / 10000)
+		d = maxi(d, Sim.mulq(raw, Defs.dmg_after_floor_bp(rest), 10000))
 	d = maxi(1, d)
 
 
@@ -12399,6 +12679,10 @@ func key_blocked() -> bool:
 func _restart_depth(roll_corruption: bool = true) -> void :
 	if is_uber() and uber_killed_today(str(st["uber"])):
 		_uber_leave()
+	elif is_uber() and uber_key_missing(str(st["uber"])):
+
+		_uber_leave()
+		events.append({"e": "ukey_out"})
 
 
 	if not (str(st["phase"]) in ["done", "nokey"]):
@@ -12567,7 +12851,7 @@ func cur_waves() -> int:
 
 
 func uber_open(id: String) -> bool:
-	if not UberData.BOSSES.has(id) or cap_zone < Defs.ZONE_COUNT:
+	if not UberData.shown(id) or cap_zone < Defs.ZONE_COUNT:
 		return false
 	var ul: Array = UberData.BOSSES[id]["unlock"]
 	return stage_clears(int(ul[0]), int(ul[1]), int(ul[2])) > 0
@@ -12580,9 +12864,18 @@ func uber_error(id: String) -> String:
 		return "locked"
 	if uber_killed_today(id):
 		return "uber_today"
+	var ukey: String = str(UberData.BOSSES[id].get("key", ""))
+	if ukey != "" and mat(ukey) < 1:
+		return "need_uber_key"
 	return ""
 
 
+
+
+
+func uber_key_missing(id: String) -> bool:
+	var ukey: String = str(UberData.BOSSES.get(id, {}).get("key", ""))
+	return ukey != "" and mat(ukey) < 1
 
 
 func uber_day() -> int:
@@ -12595,8 +12888,18 @@ func uber_reset_in() -> int:
 
 
 
+
+
+func hound_x2() -> bool:
+	return str(st.get("minion", "")) == MinionData.ULT_HOUND and is_endless() and int(st.get("endless", 0)) <= MinionData.ULT_HOUND_MAX
+
+
+func no_kill_loot() -> bool:
+	return is_uber() and str(UberData.BOSSES.get(str(st.get("uber", "")), {}).get("key", "")) != ""
+
+
 func uber_killed_today(id: String) -> bool:
-	if not UberData.DAILY_LOCK:
+	if not UberData.DAILY_LOCK or bool(UberData.BOSSES.get(id, {}).get("test", false)) or str(UberData.BOSSES.get(id, {}).get("key", "")) != "":
 		return false
 	return st["ukill"].has(id) and int(st["ukill"][id]) == uber_day()
 
@@ -12639,6 +12942,9 @@ const UBER_FAR: = 100000
 
 func _uber_spawn(top: int) -> void :
 	var u: Dictionary = uber_def()
+	if str(u.get("kind", "")) == "shift":
+		_shift_spawn(top)
+		return
 	st["wave"] = int(st["wave"]) + 1
 	st["elw"] = []
 	var boss: Dictionary = _make_enemy(str(u["mob"]), top, 0, 0, false, 2)
@@ -12694,6 +13000,9 @@ func _uber_tick() -> void :
 	if int(boss["hp"]) <= 0:
 		return
 	var u: Dictionary = uber_def()
+	if str(u.get("kind", "")) == "shift":
+		_shift_tick()
+		return
 	st["ut"] = int(st.get("ut", 0)) + 1
 	var ut: int = int(st["ut"])
 	var iv: int = int(u["rage_iv_s"]) * Defs.TICKS_PER_SEC
@@ -12742,6 +13051,169 @@ func _uber_tick() -> void :
 
 
 
+
+
+
+
+const SHIFT_KEEP: Array[String] = ["stk", "hp", "mhp", "ub", "lane", "dist", "ur", "ssp", "ssh", "sshm", "ssa_t", "ssc", "ufl", "big", "bf", "fx", 
+	"xp", "lvl", "boss", "mini", "elite", "dorm", "hold", "dead"]
+
+
+func _shift_scale(e: Dictionary, hp_pct: int, dmg_pct: int) -> void :
+	var en: int = int(uber_def().get("endless", 0))
+	var hf: float = float(hp_pct) / 100.0 * (float(EndlessData.hp_pct(en)) / 100.0 if en > 0 else 1.0)
+	e["hp"] = clampi(int(minf(float(e["hp"]) * hf, float(EndlessData.HP_CAP))), 1, EndlessData.HP_CAP)
+	e["mhp"] = e["hp"]
+	e["dmg"] = maxi(1, int(e["dmg"]) * _shift_dmg_pct(dmg_pct) / 100)
+	e["dmin"] = maxi(1, int(e["dmg"]) * 9 / 10)
+	e["dmax"] = maxi(1, int(e["dmg"]) * 11 / 10)
+
+
+func _shift_dmg_pct(dmg_pct: int) -> int:
+	var en: int = int(uber_def().get("endless", 0))
+	return dmg_pct * (EndlessData.dmg_pct(en) if en > 0 else 100) / 100
+
+
+func _shift_spawn(top: int) -> void :
+	var u: Dictionary = uber_def()
+	st["wave"] = int(st["wave"]) + 1
+	st["elw"] = []
+	var forms: Array = u["forms"]
+	var boss: Dictionary = _make_enemy(str(forms[0]), top, 0, 0, false, 2)
+	_shift_scale(boss, int(u["hp_pct"]), int(u["dmg_pct"]))
+	boss["ub"] = str(st["uber"])
+	boss["lane"] = DeskData.LANES / 2
+	boss["big"] = true
+	boss["ur"] = 0
+	boss["ssp"] = 1
+	boss["ssc"] = -1
+	if int(u.get("take_bp", 10000)) < 10000:
+		boss["stk"] = int(u["take_bp"])
+	boss["ufl"] = int(boss["mhp"]) * int(u["leave_at"]) / 100
+	var list: Array = [boss]
+	var lanes: Array = [2, 1, 3, 2]
+	var champs: Array = u["champs"]
+	for g in champs.size():
+		var a: Dictionary = _make_enemy(str(champs[g]), top, list.size(), 1, false, 2)
+		_shift_scale(a, int(u["champ_hp_pct"]), int(u["champ_dmg_pct"]))
+		a["dorm"] = true
+		a["ug"] = g
+		a["lane"] = lanes[g % lanes.size()]
+		a["dist"] = UBER_FAR
+		a["big"] = true
+		a["sshd"] = true
+		a["bf"]["immune"] = [3600000, 1, 0]
+		list.append(a)
+	st["enemies"] = list
+	st["enc"] = "boss"
+	st["ezones"] = []
+	st["wl"] = false
+	st["ut"] = 0
+	events.append({"e": "spawn"})
+	events.append({"e": "ss", "k": "intro"})
+	if rules.has("wave") and not ledger:
+		_fire("wave", "", {})
+
+
+func _shift_form(boss: Dictionary, mob: String) -> void :
+	var u: Dictionary = uber_def()
+	var n: Dictionary = _make_enemy(mob, int(boss["lvl"]), 0, 0, false, 2)
+	n["dmg"] = maxi(1, int(n["dmg"]) * _shift_dmg_pct(int(u["dmg_pct"])) / 100)
+	n["dmin"] = maxi(1, int(n["dmg"]) * 9 / 10)
+	n["dmax"] = maxi(1, int(n["dmg"]) * 11 / 10)
+	for k: String in n:
+		if not (k in SHIFT_KEEP):
+			boss[k] = n[k]
+	boss["cds"] = {}
+	boss["lock"] = 0
+	boss["ch"] = 0
+	boss.erase("chan")
+	events.append({"e": "ss", "k": "form", "m": mob})
+
+
+func _shift_wake(g: int) -> void :
+	var enemies: Array = st["enemies"]
+	var boss: Dictionary = enemies[0]
+	boss["ssc"] = g
+	for i in enemies.size():
+		var a: Dictionary = enemies[i]
+		if int(a.get("ug", -1)) == g and a.get("dorm", false):
+			a["dorm"] = false
+			a["bf"].erase("immune")
+			a["dist"] = Defs.SPAWN_DIST / 2
+			a["ch"] = 0
+			events.append({"e": "ss", "k": "champ", "n": g + 1, "of": int(uber_def()["champs"].size()), "ids": [i]})
+
+
+func _shift_tick() -> void :
+	var enemies: Array = st["enemies"]
+	var boss: Dictionary = enemies[0]
+	var u: Dictionary = uber_def()
+	st["ut"] = int(st.get("ut", 0)) + 1
+	var ut: int = int(st["ut"])
+	var tps: int = Defs.TICKS_PER_SEC
+	match int(boss["ssp"]):
+		1:
+			if int(boss["hp"]) <= int(boss.get("ufl", 0)):
+				boss["ssp"] = 2
+				boss.erase("ufl")
+				boss["bf"]["immune"] = [3600000, 1, 0]
+				boss["dorm"] = true
+				boss["dist"] = UBER_FAR
+				boss.erase("chan")
+				events.append({"e": "ss", "k": "leave"})
+				_shift_wake(0)
+		2:
+			var g: int = int(boss["ssc"])
+			var cur_alive: = false
+			for a: Dictionary in enemies:
+				if int(a.get("ug", -1)) == g and int(a["hp"]) > 0:
+					cur_alive = true
+			if not cur_alive:
+				if g + 1 < int(u["champs"].size()):
+					_shift_wake(g + 1)
+				else:
+					boss["ssp"] = 3
+					boss["dorm"] = false
+					boss["bf"].erase("immune")
+					boss["dist"] = Defs.SPAWN_DIST / 2
+					_shift_form(boss, str(u["forms"][1]))
+					boss["ssh"] = maxi(1, int(boss["mhp"]) * int(u["aegis_pct"]) / 100)
+					boss["sshm"] = boss["ssh"]
+					boss["ssa_t"] = ut
+					boss["hold"] = true
+					boss["ufl"] = int(boss["mhp"]) * int(u["final_at"]) / 100
+					events.append({"e": "ss", "k": "aegis", "s": int(u["aegis_s"])})
+		3:
+			if int(boss.get("ssh", 0)) > 0:
+				if ut - int(boss["ssa_t"]) >= int(u["aegis_s"]) * tps:
+					boss.erase("ssh")
+					boss.erase("hold")
+					events.append({"e": "ss", "k": "doom"})
+					_hero_die("ss_aegis")
+					return
+			elif int(boss["hp"]) <= int(boss.get("ufl", 0)):
+				boss["ssp"] = 4
+				boss.erase("ufl")
+				_shift_form(boss, str(u["forms"][2]))
+				events.append({"e": "ss", "k": "final"})
+	var iv: int = int(u["rage_iv_s"]) * tps
+	var ens: int = int(u["enrage_s"]) * tps
+	if ut >= ens and (ut - ens) % iv == 0:
+		boss["ur"] = int(boss["ur"]) + 1
+		events.append({"e": "uber", "k": "enrage" if ut == ens else "rage", "n": int(boss["ur"])})
+
+
+
+func shift_aegis_left() -> float:
+	var enemies: Array = st["enemies"]
+	if enemies.is_empty() or int(enemies[0].get("ssh", 0)) <= 0:
+		return -1.0
+	var u: Dictionary = uber_def()
+	return maxf(0.0, float(int(u["aegis_s"]) * Defs.TICKS_PER_SEC - (int(st.get("ut", 0)) - int(enemies[0]["ssa_t"]))) / float(Defs.TICKS_PER_SEC))
+
+
+
 func _uber_done() -> void :
 	var id: String = str(st["uber"])
 	st["wave"] = 0
@@ -12760,7 +13232,25 @@ func _uber_done() -> void :
 		u_lvl = maxi(u_lvl, int(e.get("lvl", 1)))
 	if u_lvl <= 1:
 		u_lvl = Defs.MAX_LEVEL
-	if rare_mode == "local":
+	var ud: Dictionary = UberData.BOSSES.get(id, {})
+	if str(ud.get("key", "")) != "":
+
+		_add_mats({str(ud["key"]): -1})
+		for lpid: String in ud.get("loot", []):
+			if rare_mode == "local":
+				_give_pouch(lpid, -1)
+			elif rare_mode == "server":
+				grants.append("pouch:" + lpid)
+		var pin: int = int(ud.get("print_in", 0))
+		if pin > 0:
+			var pstep: int = ForgeData.uprint_step(maxi(EndlessData.OLD_MAX, endless_best()))
+			if rare_mode == "local":
+				var prr: = DRng.new(mix32(int(rng3.s) ^ mix32(int(st["urec"][id][0]) * 2654435761 + 70001)))
+				if prr.range_i(1, pin) == 1:
+					_give_pouch(ForgeData.uprint_id(ForgeData.UPRINT_SLOTS[prr.range_i(0, ForgeData.UPRINT_SLOTS.size() - 1)], pstep), -1)
+			elif rare_mode == "server" and secret.range_i(1, pin) == 1:
+				grants.append("pouch:" + ForgeData.uprint_id(ForgeData.UPRINT_SLOTS[secret.range_i(0, ForgeData.UPRINT_SLOTS.size() - 1)], pstep))
+	elif rare_mode == "local":
 		_drop_item(-1, u_lvl, Defs.Rarity.DIVINE, "sig")
 	elif rare_mode == "server":
 		grants.append("item:%d:%d:%d:sig:%s" % [Defs.Rarity.DIVINE, u_lvl, secret.next(), _origin()])
@@ -12866,6 +13356,12 @@ func endless_drops(n: int, kind: String) -> Array:
 			x["lo"] = p
 			x["hi"] = p
 		out.append(x)
+
+	if EndlessData.is_uber(n):
+		var um: int = int(Defs.MAT_DROP_MULT.get(kind, 1)) if Defs.MAT_DROP_MULT.has(kind) else 1
+		var uppm: int = maxi(1, int(1000000.0 * float(ForgeData.p100m("gold_1m")) * float(um) * float(ForgeData.pouch_factor(z, d, EndlessData.DIFF)) / 100.0 / float(uber_drop_range())))
+		out.append({"id": "uprint", "icon": "ui/pouch_urp_any", "col": "uber", "per": "kill", "lo": uppm, "hi": uppm})
+		out.append({"id": "uber_key", "icon": "ui/pouch_uber_key", "col": "uber", "per": "kill", "lo": uppm, "hi": uppm})
 	return out
 
 

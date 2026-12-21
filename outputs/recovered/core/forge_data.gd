@@ -67,6 +67,28 @@ const SHINY_TAZ_MULT: = 2
 
 
 
+
+
+const UBER_BAND: = "Uberforged"
+const UBER_BAND_IDX: = 12
+const UBER_CRAFT_MULT: = 3
+
+const UPRINT_SLOTS: Array[String] = ["helm", "shoulders", "chest", "gloves", "belt", "pants", "boots", "necklace", "ring", "weapon"]
+const UPRINT_STEPS: Array[int] = [4000, 4500, 5000, 5500, 6000]
+
+
+const UBER_FX_SIGIL_PCT: = 50
+const UBER_CHARM_W: Array = [45, 30, 18, 7]
+
+
+static func uprint_step(endless_n: int) -> int:
+	return clampi(endless_n / 500 * 500, UPRINT_STEPS[0], UPRINT_STEPS[-1])
+
+
+static func uprint_id(slot: String, step: int) -> String:
+	return "urp_%s_%d" % [slot, uprint_step(step)]
+
+
 const BAND_TAZ: Array = [2, 3, 5, 6, 8, 10, 12, 14, 16, 20, 24, 28]
 const BAND_ASH: Array = [1, 2, 3, 4, 5, 7, 9, 11, 13, 16, 19, 22]
 
@@ -80,7 +102,7 @@ const OLD_MATS: Array[String] = ["sunsteel", "c_raw", "c_fury", "c_ward", "c_gal
 	"e_unmake", "e_shift", "e_rise", "e_chaos", "e_bind", "e_hone", "e_focus", "e_cool"]
 const OLD_MAT_TAZ: = 5
 
-const COLORS: = {"ash": "b7aea4", "small_taz": "ffb35a", "dawnflame": "ff6a2a", "gold": "ffd04f", "cube_taz": "b48cff", "ult_cube": "ff3b30"}
+const COLORS: = {"ash": "b7aea4", "small_taz": "ffb35a", "dawnflame": "ff6a2a", "gold": "ffd04f", "cube_taz": "b48cff", "ult_cube": "ff3b30", "uber_key": "b04dff"}
 
 
 
@@ -116,8 +138,64 @@ const POUCHES: = {
 
 	"ult_gold": {"mat": "gold", "n": 100000000, "rar": 5, "ult": true, "ultdrop": true, "lvl": 1}, 
 	"ult_flame": {"mat": FLAME_TAZ, "n": 500, "rar": 5, "ult": true, "ultdrop": true, "lvl": 1}, 
+
+
+	"uber_key": {"mat": "uber_key", "n": 1, "rar": 5, "ult": true, "uber": true, "lvl": 1}, 
+
+
+
+	"urp_helm_4000": {"mat": "", "urp": "helm", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_helm_4500": {"mat": "", "urp": "helm", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_helm_5000": {"mat": "", "urp": "helm", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_helm_5500": {"mat": "", "urp": "helm", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_helm_6000": {"mat": "", "urp": "helm", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_shoulders_4000": {"mat": "", "urp": "shoulders", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_shoulders_4500": {"mat": "", "urp": "shoulders", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_shoulders_5000": {"mat": "", "urp": "shoulders", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_shoulders_5500": {"mat": "", "urp": "shoulders", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_shoulders_6000": {"mat": "", "urp": "shoulders", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_chest_4000": {"mat": "", "urp": "chest", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_chest_4500": {"mat": "", "urp": "chest", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_chest_5000": {"mat": "", "urp": "chest", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_chest_5500": {"mat": "", "urp": "chest", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_chest_6000": {"mat": "", "urp": "chest", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_gloves_4000": {"mat": "", "urp": "gloves", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_gloves_4500": {"mat": "", "urp": "gloves", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_gloves_5000": {"mat": "", "urp": "gloves", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_gloves_5500": {"mat": "", "urp": "gloves", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_gloves_6000": {"mat": "", "urp": "gloves", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_belt_4000": {"mat": "", "urp": "belt", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_belt_4500": {"mat": "", "urp": "belt", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_belt_5000": {"mat": "", "urp": "belt", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_belt_5500": {"mat": "", "urp": "belt", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_belt_6000": {"mat": "", "urp": "belt", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_pants_4000": {"mat": "", "urp": "pants", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_pants_4500": {"mat": "", "urp": "pants", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_pants_5000": {"mat": "", "urp": "pants", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_pants_5500": {"mat": "", "urp": "pants", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_pants_6000": {"mat": "", "urp": "pants", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_boots_4000": {"mat": "", "urp": "boots", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_boots_4500": {"mat": "", "urp": "boots", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_boots_5000": {"mat": "", "urp": "boots", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_boots_5500": {"mat": "", "urp": "boots", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_boots_6000": {"mat": "", "urp": "boots", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_necklace_4000": {"mat": "", "urp": "necklace", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_necklace_4500": {"mat": "", "urp": "necklace", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_necklace_5000": {"mat": "", "urp": "necklace", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_necklace_5500": {"mat": "", "urp": "necklace", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_necklace_6000": {"mat": "", "urp": "necklace", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_ring_4000": {"mat": "", "urp": "ring", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_ring_4500": {"mat": "", "urp": "ring", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_ring_5000": {"mat": "", "urp": "ring", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_ring_5500": {"mat": "", "urp": "ring", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_ring_6000": {"mat": "", "urp": "ring", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_weapon_4000": {"mat": "", "urp": "weapon", "b": 4000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_weapon_4500": {"mat": "", "urp": "weapon", "b": 4500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_weapon_5000": {"mat": "", "urp": "weapon", "b": 5000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_weapon_5500": {"mat": "", "urp": "weapon", "b": 5500, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
+	"urp_weapon_6000": {"mat": "", "urp": "weapon", "b": 6000, "rar": 5, "ult": true, "uber": true, "print": true, "lvl": 1}, 
 }
-const POUCH_ORDER: Array[String] = ["small_500", "small_1000", "small_5000", "flame_3", "flame_6", "flame_9", "flame_15", "gold_25k", "gold_100k", "gold_500k", "gold_1m", "pet_5", "pet_10", "cube_2", "cube_5", "ult_cube_1", "ult_cube_3", "ult_gold", "ult_flame"]
+const POUCH_ORDER: Array[String] = ["small_500", "small_1000", "small_5000", "flame_3", "flame_6", "flame_9", "flame_15", "gold_25k", "gold_100k", "gold_500k", "gold_1m", "pet_5", "pet_10", "cube_2", "cube_5", "ult_cube_1", "ult_cube_3", "ult_gold", "ult_flame", "uber_key", "urp_helm_4000", "urp_helm_4500", "urp_helm_5000", "urp_helm_5500", "urp_helm_6000", "urp_shoulders_4000", "urp_shoulders_4500", "urp_shoulders_5000", "urp_shoulders_5500", "urp_shoulders_6000", "urp_chest_4000", "urp_chest_4500", "urp_chest_5000", "urp_chest_5500", "urp_chest_6000", "urp_gloves_4000", "urp_gloves_4500", "urp_gloves_5000", "urp_gloves_5500", "urp_gloves_6000", "urp_belt_4000", "urp_belt_4500", "urp_belt_5000", "urp_belt_5500", "urp_belt_6000", "urp_pants_4000", "urp_pants_4500", "urp_pants_5000", "urp_pants_5500", "urp_pants_6000", "urp_boots_4000", "urp_boots_4500", "urp_boots_5000", "urp_boots_5500", "urp_boots_6000", "urp_necklace_4000", "urp_necklace_4500", "urp_necklace_5000", "urp_necklace_5500", "urp_necklace_6000", "urp_ring_4000", "urp_ring_4500", "urp_ring_5000", "urp_ring_5500", "urp_ring_6000", "urp_weapon_4000", "urp_weapon_4500", "urp_weapon_5000", "urp_weapon_5500", "urp_weapon_6000"]
 const PET_POUCH_MIN_BP: = 2000
 
 const DROP_DIV: = 2
@@ -328,13 +406,15 @@ static func craft_best(item: Dictionary) -> int:
 
 static func craft_cost(item: Dictionary, op: String = "") -> Dictionary:
 	var il: int = Items.item_level(item)
+
+	var um: int = UBER_CRAFT_MULT if bool(item.get("ue", false)) or bool(item.get("ur", false)) else 1
 	if op == "t0":
-		return {FLAME_TAZ: T0_COST, ASH: ASH_T0}
+		return {FLAME_TAZ: T0_COST * um, ASH: ASH_T0 * um}
 
 
 	var b: int = clampi(base_band_idx(il), 0, BAND_TAZ.size() - 1)
 	var m: int = SHINY_TAZ_MULT if is_shiny(item) else 1
-	return {SMALL_TAZ: int(BAND_TAZ[b]) * m, ASH: int(BAND_ASH[b]) * m}
+	return {SMALL_TAZ: int(BAND_TAZ[b]) * m * um, ASH: int(BAND_ASH[b]) * m * um}
 
 
 
