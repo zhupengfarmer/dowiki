@@ -32,13 +32,23 @@ const CORRUPT: = Color("f0445c")
 const DIFF: Array[Color] = [Color("e2b866"), Color("b58cff"), Color("ff6a4d")]
 const ENDLESS: = Color("ff3d6e")
 const UBER_ENDLESS: = Color("b45cff")
+const ABYSS: = Color("3fd8f0")
 const UBER_RARE: = Color("c04dff")
 const SHINY: = Color("ffd76a")
 
 
 
 static func endless_col(n: int) -> Color:
+	if EndlessData.is_abyss(n):
+		return ABYSS
 	return UBER_ENDLESS if EndlessData.is_uber(n) else ENDLESS
+
+
+
+static func endless_name(n: int) -> String:
+	if EndlessData.is_abyss(n):
+		return L.t("abyss_endless")
+	return L.t("uber_endless") if EndlessData.is_uber(n) else L.t("endless")
 const STEAM: = Color("66c0f4")
 const STEAM_BG: = Color("16202d")
 

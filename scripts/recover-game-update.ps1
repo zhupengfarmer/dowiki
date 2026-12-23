@@ -1,10 +1,12 @@
+param([string]$LogDirectory='work/logs/game-update-current',[string]$RecoveryDirectory='work/reproduction/game-update-current')
 $ErrorActionPreference='Stop'
 $taskRoot=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
 if(-not $taskRoot.StartsWith('E:\codex\')){throw 'Unexpected workspace'}
 $env:TEMP=Join-Path $taskRoot 'work/tmp';$env:TMP=$env:TEMP;$env:TMPDIR=$env:TEMP
-$env:APPDATA=Join-Path $taskRoot 'work/cache/game-update-current/gdre';$env:LOCALAPPDATA=$env:APPDATA
-$logDir=Join-Path $taskRoot 'work/logs/game-update-current'
-$destination=Join-Path $taskRoot 'work/reproduction/game-update-current'
+$logDir=[IO.Path]::GetFullPath((Join-Path $taskRoot $LogDirectory))
+$destination=[IO.Path]::GetFullPath((Join-Path $taskRoot $RecoveryDirectory))
+if(-not $logDir.StartsWith($taskRoot+'\') -or -not $destination.StartsWith($taskRoot+'\')){throw 'Path outside workspace'}
+$env:APPDATA=Join-Path $taskRoot ('work/cache/'+(Split-Path -Leaf $logDir)+'/gdre');$env:LOCALAPPDATA=$env:APPDATA
 if(Test-Path -LiteralPath $destination){throw 'Recovery destination must be new'}
 $index=Get-Content -Raw -LiteralPath (Join-Path $logDir 'new-pck-index.json') | ConvertFrom-Json
 $diff=Get-Content -Raw -LiteralPath (Join-Path $logDir 'package-diff.json') | ConvertFrom-Json

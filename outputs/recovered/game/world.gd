@@ -503,6 +503,7 @@ func _enemy_places() -> Dictionary:
 const DIFF_TINT: Array[Color] = [Color(1, 1, 1), Color(0.86, 0.8, 1.22), Color(1.28, 0.78, 0.7)]
 const ENDLESS_TINT: = Color(1.12, 0.6, 0.82)
 const UBER_TINT: = Color(0.9, 0.62, 1.2)
+const ABYSS_TINT: = Color(0.62, 0.95, 1.15)
 const BOSS_COL: = Color("e0509a")
 const MINI_COL: = Color("ff9a3d")
 
@@ -549,11 +550,12 @@ func _make_actor(i: int, fade: bool) -> Actor:
 	if sim.is_endless():
 
 		var uen: bool = EndlessData.is_uber(int(sim.st.get("endless", 0)))
-		a.sprite.self_modulate = Art.mob_tint(str(e["t"])) * (Color(1.25, 1.05, 0.7) if e["elite"] else Color.WHITE) * (UBER_TINT if uen else ENDLESS_TINT)
+		var aby: bool = EndlessData.is_abyss(int(sim.st.get("endless", 0)))
+		a.sprite.self_modulate = Art.mob_tint(str(e["t"])) * (Color(1.25, 1.05, 0.7) if e["elite"] else Color.WHITE) * (ABYSS_TINT if aby else (UBER_TINT if uen else ENDLESS_TINT))
 		a.set_endless(UITheme.endless_col(int(sim.st.get("endless", 0))))
 		if int(sim.st.get("endless", 0)) >= EndlessData.CURSE_FROM:
 
-			a.sprite.self_modulate = a.sprite.self_modulate * (Color(1.0, 0.7, 1.3) if uen else Color(1.3, 0.62, 0.55))
+			a.sprite.self_modulate = a.sprite.self_modulate * (Color(0.75, 1.15, 1.3) if aby else (Color(1.0, 0.7, 1.3) if uen else Color(1.3, 0.62, 0.55)))
 			a.set_ult_glow(uen)
 	if e.get("cor", false):
 
@@ -588,6 +590,8 @@ func _make_actor(i: int, fade: bool) -> Actor:
 		a.add_hp_bar(clampf(a.half_width * 1.6, 26.0, 60.0), UITheme.RED)
 		a.bar_when_hurt = true
 		a.set_hp(float(e["hp"]) / float(e["mhp"]))
+	if int(e.get("sl", 0)) > 0:
+		a.set_shield(int(e["sl"]), float(e.get("sv", 0)) / float(EndlessData.SH_LAYER))
 	enemies[i] = a
 	var p: = _enemy_pos(i)
 	a.position = p
@@ -632,6 +636,8 @@ func sync() -> void :
 		elif was > int(e["dist"]) and _tp_t >= 0.0 and not _hero_runs():
 			a.set_meta("mt", now)
 		a.set_hp(float(e["hp"]) / float(e["mhp"]))
+		if int(e.get("sm", 0)) > 0:
+			a.set_shield(int(e.get("sl", 0)), float(e.get("sv", 0)) / float(EndlessData.SH_LAYER))
 		var marks: Array = e["fx"].keys() if e.has("fx") else []
 		var stacks: = {}
 		for sid: String in marks:
@@ -723,7 +729,11 @@ var _rec_n: = 0
 var _rec_dir: = OS.get_environment("PEU_REC") if OS.is_debug_build() else ""
 
 
+var _sb_snd: = 0.0
+
+
 func _process(delta: float) -> void :
+	_sb_snd = maxf(0.0, _sb_snd - delta)
 	if _ss_aegis != null and is_instance_valid(_ss_aegis) and sim != null:
 		var en0: Array = sim.st["enemies"]
 		if not en0.is_empty() and int(en0[0].get("sshm", 0)) > 0:
@@ -1267,6 +1277,24 @@ func apply_events(events: Array) -> void :
 				_skill(str(ev["id"]), ev["hits"], bool(ev.get("tick", false)), ev)
 			"react":
 				_reaction(int(ev["i"]), str(ev["k"]))
+			"shb":
+
+				var sba: Variant = _enemy(int(ev["i"]))
+				if sba != null:
+					var sbp: Vector2 = sba.position + Vector2(0, - minf(sba.height, 96.0) * 0.6)
+					var nb: int = int(ev["n"])
+					Fx.shards(_fx, sbp, Actor.SHIELD_COL, 16.0 + minf(30.0, float(nb)), 6 + mini(10, nb), 0.35)
+					if nb > 1:
+						float_text("-%d" % nb, sbp + Vector2(randf_range(-10, 10), -26), Actor.SHIELD_COL, 13, 20.0, 0.7, true)
+					if int(ev["l"]) <= 0:
+						Fx.ring(_fx, sbp, Actor.SHIELD_COL, 46.0, 0.4)
+						Fx.burst(_fx, sbp, Actor.SHIELD_COL, 22, 160.0, 220.0, 0.6, 3.0)
+						float_text(L.t("msg_shield_broken"), sbp + Vector2(0, -44), Actor.SHIELD_COL, 15, 24.0, 1.0, true)
+						Sfx.play("ab_mk_shatter", 0.0)
+						sba.set_shield(0, 0.0)
+					elif _sb_snd <= 0.0:
+						Sfx.play("ab_mk_break", 0.0)
+						_sb_snd = 0.12
 			"exec":
 
 				var xa: Variant = _enemy(int(ev["i"]))

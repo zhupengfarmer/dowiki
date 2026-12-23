@@ -1560,7 +1560,7 @@ func _refresh_endless() -> void :
 	_en.visible = on
 	if not on:
 		return
-	_title.text = L.t("uber_endless") if EndlessData.is_uber(en_pick) else L.t("endless")
+	_title.text = UITheme.endless_name(en_pick)
 	_title.add_theme_color_override("font_color", UITheme.endless_col(en_pick))
 	_en_stage.add_theme_color_override("font_color", UITheme.endless_col(en_pick))
 	_title.add_theme_font_size_override("font_size", 21)
@@ -1583,14 +1583,23 @@ func _refresh_endless() -> void :
 	_en_leave.text = L.t("endless_leave")
 	_en_leave.tooltip_text = ""
 	if open:
-		_en_desc.text = L.t("uber_endless_desc") if EndlessData.is_uber(en_pick) else L.t("endless_desc")
+		_en_desc.text = L.t("abyss_desc") if EndlessData.is_abyss(en_pick) else (L.t("uber_endless_desc") if EndlessData.is_uber(en_pick) else L.t("endless_desc"))
 		_en_power.text = L.t("endless_power", [EndlessData.hp_pct(en_pick), EndlessData.dmg_pct(en_pick)])
 		var names: Array = []
 		var tips: Array = []
+		var aby_m: Array = EndlessData.abyss_mods(en_pick)
 		for m: String in EndlessData.mods(en_pick):
-			names.append(L.t("trait_" + m))
+			if aby_m.is_empty():
+				names.append(L.t("trait_" + m))
 			tips.append("%s: %s" % [L.t("trait_" + m), L.t("trait_%s_tip" % m)])
-		_en_mods.text = "%s:  %s" % [L.t("endless_mods"), "  ·  ".join(PackedStringArray(names))]
+		for am: String in aby_m:
+			names.append(L.t("trait_" + am))
+			tips.append("%s: %s" % [L.t("trait_" + am), L.t("trait_%s_tip" % am)])
+		_en_mods.text = ("%s:  %s" % [L.t("endless_mods"), "  ·  ".join(PackedStringArray(names))]) if aby_m.is_empty() else "  ·  ".join(PackedStringArray(names))
+
+		_en_mods.autowrap_mode = TextServer.AUTOWRAP_OFF if not aby_m.is_empty() else TextServer.AUTOWRAP_WORD_SMART
+		_en_mods.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS if not aby_m.is_empty() else TextServer.OVERRUN_NO_TRIMMING
+		_en_mods.clip_text = not aby_m.is_empty()
 		_en_mods.add_theme_color_override("font_color", UITheme.endless_col(en_pick).lightened(0.1))
 		_en_mods.tooltip_text = L.t("endless_mods_tip") + "\n" + "\n".join(PackedStringArray(tips))
 		_en_loot.text = L.t("endless_loot")
@@ -1644,7 +1653,8 @@ func _draw_endless() -> void :
 	var bw: float = (area.size.x * 0.5 - 16.0) / 3.0
 	var zd2: Array = EndlessData.zd(en_pick)
 	var top_il: int = Defs.stage_item_level(int(zd2[0]), int(zd2[1]), EndlessData.DIFF) + EndlessData.il_bonus(en_pick)
-	var boxes: Array = [[L.t("endless_box_hp"), L.num(EndlessData.hp_pct(en_pick)) + " %", Color("ff7a8a")], 
+	var boxes: Array = [[L.t("endless_box_hp"), L.num(EndlessData.hp_pct(en_pick)) + " %", Color("ff7a8a")] if not EndlessData.is_abyss(en_pick)\
+	else [L.t("endless_box_shield"), "x" + L.num(EndlessData.shield_layers(en_pick, "normal")), UITheme.ABYSS], 
 		[L.t("endless_box_dmg"), L.num(EndlessData.dmg_pct(en_pick)) + " %", Color("ffb05a")], 
 		[L.t("endless_box_il"), "%d–%d" % [top_il - Defs.DIFF_ITEM_LEVEL_SPREAD, top_il], UITheme.RARITY[Defs.Rarity.RARE]]]
 	for k in boxes.size():

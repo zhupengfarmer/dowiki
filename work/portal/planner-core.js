@@ -2,7 +2,7 @@
 const kinds=['basic','strong','special','special'],own=(o,k)=>Object.prototype.hasOwnProperty.call(o||{},k),num=(v,a,b,f=a)=>Number.isFinite(Number(v))?Math.max(a,Math.min(b,Math.trunc(Number(v)))):f;
 const descriptionMax=5000;
 function description(value){return typeof value==='string'?value.replace(/\r\n?/g,'\n').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'').slice(0,descriptionMax):'';}
-function blank(c='knight'){return {v:1,gv:'0.53.181',c,l:70,n:'',desc:'',w:'',sk:[null,null,null,null],st:['','','',''],tp:{},sp:[],a:'',an:[],ch:['','','',''],pet:'',ps:1,au:['ember','',''],g:{},cube:[]};}
+function blank(c='knight'){return {v:1,gv:'0.53.182',c,l:70,n:'',desc:'',w:'',sk:[null,null,null,null],st:['','','',''],tp:{},sp:[],a:'',an:[],ch:['','','',''],pet:'',ps:1,au:['ember','',''],g:{},cube:[]};}
 function cubeRange(d,stage,p,t){return d.cube?.values?.[stage]?.[p]?.[t]||[0,0];}
 function cubeValueRange(d,stage,p,t,row){const r=cubeRange(d,stage,p,t),old=p==='minion_bp'&&row?.legacy===180?d.cube?.legacyMinion0180?.[stage]?.[t]:null;return old?[Math.min(r[0],old[0]),Math.max(r[1],old[1])]:r;}
 function cubeCharmFits(d,s,stage,ch){const rar=d.cube?.charms?.[stage],allowed=Array.isArray(rar)?rar:[rar];return !!ch&&allowed.includes(ch.rar)&&(!ch.cls||ch.cls===s.c)&&(!ch.ult||Number(stage)===60);}
@@ -28,7 +28,7 @@ function specialCap(d,s,b){return (d.boards[b]?.main?d.ui.special_main:d.ui.spec
 function normalize(d,input){
  const o=input&&typeof input==='object'?input:{},c=d.classes.some(x=>x.id===o.c)?o.c:d.classes[0].id,s=blank(c),{cls,owner}=context(d,s);
  s.l=num(o.l,1,70,70);s.n=typeof o.n==='string'?o.n.slice(0,60):'';s.desc=description(o.desc);s.w=d.ui.wtypes.includes(o.w)?o.w:'';
- s.calc={endless:num(o.calc?.endless,0,6000,0),roll:num(o.calc?.roll,0,2,1),speed:num(o.calc?.speed,80,120,100),targets:num(o.calc?.targets,1,12,1),distance:num(o.calc?.distance,0,30,1),armor:num(o.calc?.armor,0,10000000,0),resist:num(o.calc?.resist,0,10000000,0),heroHp:num(o.calc?.heroHp,1,100,100),enemyHp:num(o.calc?.enemyHp,1,100,100),mana:num(o.calc?.mana,0,100,100),target:['normal','elite','rare','mini','boss'].includes(o.calc?.target)?o.calc.target:'boss',status:{},buffs:{}};
+ s.calc={endless:num(o.calc?.endless,0,12000,0),roll:num(o.calc?.roll,0,2,1),speed:num(o.calc?.speed,80,120,100),targets:num(o.calc?.targets,1,12,1),distance:num(o.calc?.distance,0,30,1),armor:num(o.calc?.armor,0,10000000,0),resist:num(o.calc?.resist,0,10000000,0),heroHp:num(o.calc?.heroHp,1,100,100),enemyHp:num(o.calc?.enemyHp,1,100,100),mana:num(o.calc?.mana,0,100,100),target:['normal','elite','rare','mini','boss'].includes(o.calc?.target)?o.calc.target:'boss',status:{},buffs:{}};
  for(const [key,val]of Object.entries(o.calc?.status||{}).slice(0,30))if(d.statuses?.[key]?.group==='enemy'&&d.statuses[key].max>0&&num(val,0,100)>0)s.calc.status[key]=num(val,0,d.statuses[key].max);
  for(const [key,val]of Object.entries(o.calc?.buffs||{}).slice(0,60))if(/^[a-z0-9_]{1,60}$/.test(key)&&num(val,0,100)>0)s.calc.buffs[key]=num(val,0,100);
  const used=new Set(),weapon=s.w||cls.weapons[0];

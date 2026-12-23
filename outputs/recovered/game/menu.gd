@@ -12678,10 +12678,7 @@ func _cr_after(after: Dictionary, w: Dictionary) -> void :
 		_cr_stop("[color=#9fe08a]%s[/color]" % L.t("cr_auto_hit", [line]) + "  ·  " + L.t("cr_rolls", [_cr_rolls]))
 		Sfx.play("upgrade_ok")
 		return
-	if t <= 1:
-		_cr_stop("[color=#ffd36b]%s[/color]" % L.t("cr_auto_t1", ["T%d" % t]) + "\n" + line)
-		Sfx.play("learn")
-		return
+
 	if not is_open("smith"):
 		_cr_stop("")
 		return

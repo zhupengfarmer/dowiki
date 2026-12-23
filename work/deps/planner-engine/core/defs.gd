@@ -86,7 +86,7 @@ const GEAR_DROP_PCT: = 75
 const RARE_DROP_PCT: = 65
 
 const BULK_BTN_MAX_RAR: = 2
-const SELL_KEEP_IL_MAX: = 8000
+const SELL_KEEP_IL_MAX: = 14000
 const SELL_KEEP_STATS_MAX: = 8
 const SELL_KEEP_RULES_MAX: = 10
 const DEATHS_BEFORE_RETREAT: = 0
@@ -304,7 +304,7 @@ const STEAM_APPID: = 5639130
 
 
 
-const BUILD: = "0.53.181"
+const BUILD: = "0.53.182"
 
 
 const TERMS_VER: = 3

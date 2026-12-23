@@ -54,6 +54,17 @@ Thumbs.db
 !/work/logs/game-update-current/endgame-analysis.md
 !/work/logs/game-update-current/items-analysis.md
 !/work/logs/game-update-20261218/
+!/work/logs/game-update-20261223/
+/work/logs/game-update-20261223/*
+!/work/logs/game-update-20261223/source-provenance.json
+!/work/logs/game-update-20261223/package-diff.json
+!/work/logs/game-update-20261223/table-summary.json
+!/work/logs/game-update-20261223/monster-validation.json
+!/work/logs/game-update-20261223/abyss-native.json
+!/work/logs/game-update-20261223/content-validation.json
+!/work/logs/game-update-20261223/planner-0182-validation.json
+!/work/logs/game-update-20261223/browser-targets.json
+!/work/logs/game-update-20261223/new-entry-ids.json
 !/work/logs/planner/
 !/work/logs/domain-do-20261219/
 /work/logs/planner/*

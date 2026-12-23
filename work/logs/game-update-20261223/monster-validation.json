@@ -1,0 +1,1026 @@
+{
+  "boundaries": [
+    {
+      "depth": 4,
+      "dmgPct": 3376,
+      "dropQuantityBp": 0,
+      "enemies": 8,
+      "generatedItemLevels": [],
+      "hpPct": 8074951,
+      "ilMax": 3561,
+      "ilMin": 3551,
+      "kind": "mini",
+      "layer": 1999,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": false,
+      "ultOdds": 579000,
+      "waves": 12,
+      "zone": 6
+    },
+    {
+      "depth": 5,
+      "dmgPct": 3380,
+      "dropQuantityBp": 50,
+      "enemies": 8,
+      "generatedItemLevels": [],
+      "hpPct": 8092716,
+      "ilMax": 3564,
+      "ilMin": 3554,
+      "kind": "normal",
+      "layer": 2000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": false,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 6
+    },
+    {
+      "depth": 6,
+      "dmgPct": 3384,
+      "dropQuantityBp": 50,
+      "enemies": 8,
+      "generatedItemLevels": [],
+      "hpPct": 8110520,
+      "ilMax": 3566,
+      "ilMin": 3556,
+      "kind": "normal",
+      "layer": 2001,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": false,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 6
+    },
+    {
+      "depth": 6,
+      "dmgPct": 3571,
+      "dropQuantityBp": 100,
+      "enemies": 4,
+      "generatedItemLevels": [],
+      "hpPct": 9032630,
+      "ilMax": 3588,
+      "ilMin": 3578,
+      "kind": "normal",
+      "layer": 2050,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": false,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 3
+    },
+    {
+      "depth": 4,
+      "dmgPct": 10140,
+      "dropQuantityBp": 1050,
+      "enemies": 10,
+      "generatedItemLevels": [],
+      "hpPct": 72860592,
+      "ilMax": 4588,
+      "ilMin": 4578,
+      "kind": "mini",
+      "layer": 3000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": false,
+      "ultOdds": 574000,
+      "waves": 12,
+      "zone": 9
+    },
+    {
+      "depth": 3,
+      "dmgPct": 30417,
+      "dropQuantityBp": 2050,
+      "enemies": 6,
+      "generatedItemLevels": [
+        5520,
+        5512,
+        5514,
+        5512,
+        5520,
+        5514,
+        5514,
+        5510,
+        5512,
+        5511,
+        5519,
+        5519,
+        5510,
+        5518,
+        5514,
+        5511,
+        5514,
+        5516,
+        5515,
+        5515,
+        5516,
+        5518,
+        5514,
+        5516,
+        5510,
+        5512,
+        5513,
+        5512,
+        5520,
+        5517,
+        5512,
+        5515,
+        5517,
+        5514,
+        5515,
+        5518,
+        5514,
+        5517,
+        5513,
+        5510,
+        5519,
+        5510,
+        5515,
+        5510,
+        5514,
+        5513,
+        5512,
+        5512,
+        5516,
+        5510,
+        5510,
+        5515,
+        5515,
+        5515,
+        5517,
+        5514,
+        5516,
+        5514,
+        5514,
+        5520,
+        5516,
+        5511,
+        5517,
+        5516
+      ],
+      "hpPct": 655980761,
+      "ilMax": 5520,
+      "ilMin": 5510,
+      "kind": "normal",
+      "layer": 4000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": false,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 2
+    },
+    {
+      "depth": 4,
+      "dmgPct": 33459,
+      "dropQuantityBp": 2050,
+      "enemies": 8,
+      "generatedItemLevels": [
+        5523,
+        5515,
+        5517,
+        5515,
+        5523,
+        5517,
+        5517,
+        5513,
+        5515,
+        5514,
+        5522,
+        5522,
+        5513,
+        5521,
+        5517,
+        5514,
+        5517,
+        5519,
+        5518,
+        5518,
+        5519,
+        5521,
+        5517,
+        5519,
+        5513,
+        5515,
+        5516,
+        5515,
+        5523,
+        5520,
+        5515,
+        5518,
+        5520,
+        5517,
+        5518,
+        5521,
+        5517,
+        5520,
+        5516,
+        5513,
+        5522,
+        5513,
+        5518,
+        5513,
+        5517,
+        5516,
+        5515,
+        5515,
+        5519,
+        5513,
+        5513,
+        5518,
+        5518,
+        5518,
+        5520,
+        5517,
+        5519,
+        5517,
+        5517,
+        5523,
+        5519,
+        5514,
+        5520,
+        5519
+      ],
+      "hpPct": 754377875,
+      "ilMax": 5523,
+      "ilMin": 5513,
+      "kind": "mini",
+      "layer": 4001,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 12,
+      "zone": 2
+    },
+    {
+      "depth": 6,
+      "dmgPct": 42938,
+      "dropQuantityBp": 2550,
+      "enemies": 4,
+      "generatedItemLevels": [],
+      "hpPct": 1124320135,
+      "ilMax": 6038,
+      "ilMin": 6028,
+      "kind": "normal",
+      "layer": 4500,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 3
+    },
+    {
+      "depth": 2,
+      "dmgPct": 55130,
+      "dropQuantityBp": 3050,
+      "enemies": 4,
+      "generatedItemLevels": [],
+      "hpPct": 1677020344,
+      "ilMax": 6551,
+      "ilMin": 6541,
+      "kind": "normal",
+      "layer": 5000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 5
+    },
+    {
+      "depth": 5,
+      "dmgPct": 70784,
+      "dropQuantityBp": 3550,
+      "enemies": 8,
+      "generatedItemLevels": [],
+      "hpPct": 2501420322,
+      "ilMax": 7064,
+      "ilMin": 7054,
+      "kind": "normal",
+      "layer": 5500,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 6
+    },
+    {
+      "depth": 1,
+      "dmgPct": 90883,
+      "dropQuantityBp": 4050,
+      "enemies": 4,
+      "generatedItemLevels": [
+        7574,
+        7566,
+        7568,
+        7566,
+        7574,
+        7568,
+        7568,
+        7564,
+        7566,
+        7565,
+        7573,
+        7573,
+        7564,
+        7572,
+        7568,
+        7565,
+        7568,
+        7570,
+        7569,
+        7569,
+        7570,
+        7572,
+        7568,
+        7570,
+        7564,
+        7566,
+        7567,
+        7566,
+        7574,
+        7571,
+        7566,
+        7569,
+        7571,
+        7568,
+        7569,
+        7572,
+        7568,
+        7571,
+        7567,
+        7564,
+        7573,
+        7564,
+        7569,
+        7564,
+        7568,
+        7567,
+        7566,
+        7566,
+        7570,
+        7564,
+        7564,
+        7569,
+        7569,
+        7569,
+        7571,
+        7568,
+        7570,
+        7568,
+        7568,
+        7574,
+        7570,
+        7565,
+        7571,
+        7570
+      ],
+      "hpPct": 3731083912,
+      "ilMax": 7574,
+      "ilMin": 7564,
+      "kind": "normal",
+      "layer": 6000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 8
+    },
+    {
+      "depth": 2,
+      "dmgPct": 90892,
+      "dropQuantityBp": 4050,
+      "enemies": 4,
+      "generatedItemLevels": [
+        7578,
+        7570,
+        7572,
+        7570,
+        7578,
+        7572,
+        7572,
+        7568,
+        7570,
+        7569,
+        7577,
+        7577,
+        7568,
+        7576,
+        7572,
+        7569,
+        7572,
+        7574,
+        7573,
+        7573,
+        7574,
+        7576,
+        7572,
+        7574,
+        7568,
+        7570,
+        7571,
+        7570,
+        7578,
+        7575,
+        7570,
+        7573,
+        7575,
+        7572,
+        7573,
+        7576,
+        7572,
+        7575,
+        7571,
+        7568,
+        7577,
+        7568,
+        7573,
+        7568,
+        7572,
+        7571,
+        7570,
+        7570,
+        7574,
+        7568,
+        7568,
+        7573,
+        7573,
+        7573,
+        7575,
+        7572,
+        7574,
+        7572,
+        7572,
+        7578,
+        7574,
+        7569,
+        7575,
+        7574
+      ],
+      "hpPct": 3731083912,
+      "ilMax": 7578,
+      "ilMin": 7568,
+      "kind": "normal",
+      "layer": 6001,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 8
+    },
+    {
+      "depth": 4,
+      "dmgPct": 95543,
+      "dropQuantityBp": 4050,
+      "enemies": 10,
+      "generatedItemLevels": [],
+      "hpPct": 3731083912,
+      "ilMax": 8088,
+      "ilMin": 8078,
+      "kind": "mini",
+      "layer": 6500,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 12,
+      "zone": 9
+    },
+    {
+      "depth": 7,
+      "dmgPct": 100441,
+      "dropQuantityBp": 4050,
+      "enemies": 8,
+      "generatedItemLevels": [],
+      "hpPct": 3731083912,
+      "ilMax": 8600,
+      "ilMin": 8590,
+      "kind": "boss",
+      "layer": 7000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 10
+    },
+    {
+      "depth": 2,
+      "dmgPct": 116695,
+      "dropQuantityBp": 4050,
+      "enemies": 4,
+      "generatedItemLevels": [],
+      "hpPct": 3731083912,
+      "ilMax": 10051,
+      "ilMin": 10041,
+      "kind": "normal",
+      "layer": 8500,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 5
+    },
+    {
+      "depth": 4,
+      "dmgPct": 135579,
+      "dropQuantityBp": 4050,
+      "enemies": 10,
+      "generatedItemLevels": [],
+      "hpPct": 3731083912,
+      "ilMax": 11588,
+      "ilMin": 11578,
+      "kind": "mini",
+      "layer": 10000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 12,
+      "zone": 9
+    },
+    {
+      "depth": 3,
+      "dmgPct": 149838,
+      "dropQuantityBp": 4050,
+      "enemies": 6,
+      "generatedItemLevels": [],
+      "hpPct": 3731083912,
+      "ilMax": 12520,
+      "ilMin": 12510,
+      "kind": "normal",
+      "layer": 11000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 2
+    },
+    {
+      "depth": 2,
+      "dmgPct": 165595,
+      "dropQuantityBp": 4050,
+      "enemies": 4,
+      "generatedItemLevels": [
+        13551,
+        13543,
+        13545,
+        13543,
+        13551,
+        13545,
+        13545,
+        13541,
+        13543,
+        13542,
+        13550,
+        13550,
+        13541,
+        13549,
+        13545,
+        13542,
+        13545,
+        13547,
+        13546,
+        13546,
+        13547,
+        13549,
+        13545,
+        13547,
+        13541,
+        13543,
+        13544,
+        13543,
+        13551,
+        13548,
+        13543,
+        13546,
+        13548,
+        13545,
+        13546,
+        13549,
+        13545,
+        13548,
+        13544,
+        13541,
+        13550,
+        13541,
+        13546,
+        13541,
+        13545,
+        13544,
+        13543,
+        13543,
+        13547,
+        13541,
+        13541,
+        13546,
+        13546,
+        13546,
+        13548,
+        13545,
+        13547,
+        13545,
+        13545,
+        13551,
+        13547,
+        13542,
+        13548,
+        13547
+      ],
+      "hpPct": 3731083912,
+      "ilMax": 13551,
+      "ilMin": 13541,
+      "kind": "normal",
+      "layer": 12000,
+      "sigilPpm": {
+        "boss": {
+          "legendary": 0,
+          "mythic": 3000,
+          "primal": 750
+        },
+        "elite": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "mini": {
+          "legendary": 0,
+          "mythic": 2000,
+          "primal": 500
+        },
+        "normal": {
+          "legendary": 0,
+          "mythic": 800,
+          "primal": 200
+        }
+      },
+      "uberEndless": true,
+      "ultOdds": 574000,
+      "waves": 10,
+      "zone": 5
+    }
+  ],
+  "checks": 19769,
+  "failures": [],
+  "pass": true,
+  "version": "0.53.182",
+  "source": {
+    "proof": "work/logs/game-update-20261223/source-provenance.json",
+    "proofSha256": "c0009fbd7042d86015cf44364fa9948eed785bb8285d1410bdd7710ec24bbfb0",
+    "installedPackageSha256": "ccc67bd4e3d68bdf3f0772755a8055db68a15011a12e083b8bc7d86d5022f21d",
+    "verifiedCoreScripts": 28,
+    "localeSha256": "9a1066a3f8ff3b2f64fc52e767ad5a467f0baef178d2b7fad7429e72777bf5cf",
+    "exporterSha256": "f80410e86700a5166098d9d45755d06c8d65c59a1363940e5995f584027fe22d",
+    "godot": "E:/codex/workspace/地下城/work/deps/godot-4.6.2/Godot_v4.6.2-stable_win64_console.exe"
+  }
+}

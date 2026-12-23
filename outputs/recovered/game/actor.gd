@@ -352,6 +352,51 @@ func add_hp_bar(width: float, color: Color) -> void :
 	_bar_bg.add_child(rim)
 
 
+
+const SHIELD_COL: = Color("5fe3ff")
+var _sh_bg: ColorRect
+var _sh_bar: ColorRect
+var _sh_lbl: Label
+var _sh_left: = 0
+
+
+func set_shield(layers: int, frac: float) -> void :
+	if _bar_bg == null:
+		return
+	if layers <= 0:
+		if _sh_bg != null:
+			_sh_bg.visible = false
+			_sh_lbl.visible = false
+		_sh_left = 0
+		return
+	if _sh_bg == null:
+		_sh_bg = ColorRect.new()
+		_sh_bg.color = Color("05070f", 0.85)
+		_sh_bg.size = Vector2(_bar_bg.size.x, 5)
+		_sh_bg.position = _bar_bg.position + Vector2(0, -6)
+		add_child(_sh_bg)
+		_sh_bar = ColorRect.new()
+		_sh_bar.color = SHIELD_COL
+		_sh_bar.size = Vector2(_bar_bg.size.x - 4, 2)
+		_sh_bar.position = Vector2(2, 2)
+		_sh_bg.add_child(_sh_bar)
+		_sh_lbl = Label.new()
+		_sh_lbl.add_theme_font_override("font", UITheme.font_bold)
+		_sh_lbl.add_theme_font_size_override("font_size", 11)
+		_sh_lbl.add_theme_color_override("font_color", SHIELD_COL)
+		_sh_lbl.add_theme_color_override("font_outline_color", Color("05070f"))
+		_sh_lbl.add_theme_constant_override("outline_size", 4)
+		_sh_lbl.position = _sh_bg.position + Vector2(_sh_bg.size.x + 3, -6)
+		add_child(_sh_lbl)
+	_sh_bg.visible = not dying
+	_sh_lbl.visible = not dying
+	_bar_bg.visible = not dying
+	_sh_bar.size.x = maxf(0.0, (_sh_bg.size.x - 4) * clampf(frac, 0.0, 1.0))
+	if layers != _sh_left:
+		_sh_lbl.text = "x%d" % layers
+		_sh_left = layers
+
+
 func set_hp(frac: float) -> void :
 	if _bar != null:
 		_bar.size.x = maxf(0.0, (_bar_bg.size.x - 4) * clampf(frac, 0.0, 1.0))

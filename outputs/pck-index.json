@@ -6,12 +6,12 @@
     2
   ],
   "count": 20104,
-  "sha256": "f8ddc55c6b79cb9830018171656edcc256a3f64d50d6fecd655cffa995ae38ef",
+  "sha256": "ccc67bd4e3d68bdf3f0772755a8055db68a15011a12e083b8bc7d86d5022f21d",
   "entries": [
     {
       "index": 0,
       "path": ".godot/exported/133200997/export-178df499c26bcd3357cc4c21fb1eaa2e-main.scn",
-      "offset": 332246400,
+      "offset": 332259536,
       "size": 888,
       "md5": "741b8bf1c206f831f1244042c0e2bf16",
       "flags": 0
@@ -19,7 +19,7 @@
     {
       "index": 1,
       "path": ".godot/extension_list.cfg",
-      "offset": 358361680,
+      "offset": 360024752,
       "size": 47,
       "md5": "aad2a7932e73b2bbe8651785853300ee",
       "flags": 0
@@ -27,7 +27,7 @@
     {
       "index": 2,
       "path": ".godot/global_script_class_cache.cfg",
-      "offset": 357734704,
+      "offset": 359391856,
       "size": 16805,
       "md5": "5579148d7ce0a22c60ec55d2ca8f72ee",
       "flags": 0
@@ -42427,7 +42427,7 @@
     {
       "index": 5302,
       "path": ".godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex",
-      "offset": 348501920,
+      "offset": 359230000,
       "size": 52324,
       "md5": "6b3defa102579c1e88a742ca893955dd",
       "flags": 0
@@ -79475,9 +79475,9 @@
     {
       "index": 9933,
       "path": ".godot/uid_cache.bin",
-      "offset": 357820384,
-      "size": 541284,
-      "md5": "b8ba743c86a8b710265a058588c8ec38",
+      "offset": 359477536,
+      "size": 547201,
+      "md5": "97261a618b2fc370007c7ed4fbf79db3",
       "flags": 0
     },
     {
@@ -159011,7 +159011,7 @@
     {
       "index": 19875,
       "path": "core/account.gd.remap",
-      "offset": 357730320,
+      "offset": 359387472,
       "size": 39,
       "md5": "93cf7e3def180bd2d1454b96896a9ae2",
       "flags": 0
@@ -159027,7 +159027,7 @@
     {
       "index": 19877,
       "path": "core/bless_data.gd.remap",
-      "offset": 357730368,
+      "offset": 359387520,
       "size": 42,
       "md5": "42533da6bf31bd33f093c05efa995341",
       "flags": 0
@@ -159043,7 +159043,7 @@
     {
       "index": 19879,
       "path": "core/comp_data.gd.remap",
-      "offset": 357730416,
+      "offset": 359387568,
       "size": 41,
       "md5": "ba5c0e2de003a79b44f07384bebfaa11",
       "flags": 0
@@ -159059,7 +159059,7 @@
     {
       "index": 19881,
       "path": "core/cube_data.gd.remap",
-      "offset": 357730464,
+      "offset": 359387616,
       "size": 41,
       "md5": "05143739873fb8b487319612592f47b0",
       "flags": 0
@@ -159075,7 +159075,7 @@
     {
       "index": 19883,
       "path": "core/defs.gd.remap",
-      "offset": 357730512,
+      "offset": 359387664,
       "size": 36,
       "md5": "2410649a58fcad60a58b6e245805055f",
       "flags": 0
@@ -159084,14 +159084,14 @@
       "index": 19884,
       "path": "core/defs.gdc",
       "offset": 329624688,
-      "size": 39570,
-      "md5": "15c584b3f11fe3ece9e28536c5c1b0eb",
+      "size": 39572,
+      "md5": "8cc1f15cbdc4a28657215bae4c11b17f",
       "flags": 0
     },
     {
       "index": 19885,
       "path": "core/desk_data.gd.remap",
-      "offset": 357730560,
+      "offset": 359387712,
       "size": 41,
       "md5": "fad63cd671d9563ab4374c049c766baa",
       "flags": 0
@@ -159107,7 +159107,7 @@
     {
       "index": 19887,
       "path": "core/divine_data.gd.remap",
-      "offset": 357730608,
+      "offset": 359387760,
       "size": 43,
       "md5": "4ae5151a3310830860c3e9bff2e67520",
       "flags": 0
@@ -159123,7 +159123,7 @@
     {
       "index": 19889,
       "path": "core/endless_data.gd.remap",
-      "offset": 357730656,
+      "offset": 359387808,
       "size": 44,
       "md5": "52f099f2fa64971c7da1b4fc79150227",
       "flags": 0
@@ -159132,14 +159132,14 @@
       "index": 19890,
       "path": "core/endless_data.gdc",
       "offset": 329697328,
-      "size": 5164,
-      "md5": "e379f8741193290309cc3a0735dd597a",
+      "size": 6591,
+      "md5": "b32b182f5b29b89754bed70adc663436",
       "flags": 0
     },
     {
       "index": 19891,
       "path": "core/forge_data.gd.remap",
-      "offset": 357730704,
+      "offset": 359387856,
       "size": 42,
       "md5": "62256c78b602d7ef5f015807d2026768",
       "flags": 0
@@ -159147,15 +159147,15 @@
     {
       "index": 19892,
       "path": "core/forge_data.gdc",
-      "offset": 329702496,
-      "size": 13068,
-      "md5": "556294b4e0b23fd1d21a1489ee79610d",
+      "offset": 329703920,
+      "size": 19385,
+      "md5": "293bf753199379934fd5488544e16bc9",
       "flags": 0
     },
     {
       "index": 19893,
       "path": "core/gem_data.gd.remap",
-      "offset": 357730752,
+      "offset": 359387904,
       "size": 40,
       "md5": "c831fe3770d0110572643f060761199c",
       "flags": 0
@@ -159163,7 +159163,7 @@
     {
       "index": 19894,
       "path": "core/gem_data.gdc",
-      "offset": 329715568,
+      "offset": 329723312,
       "size": 3870,
       "md5": "a9446063e1fdfca6a21ca8b36c2a6244",
       "flags": 0
@@ -159171,7 +159171,7 @@
     {
       "index": 19895,
       "path": "core/items.gd.remap",
-      "offset": 357730800,
+      "offset": 359387952,
       "size": 37,
       "md5": "0272121b5da028003136935a3a05a9f4",
       "flags": 0
@@ -159179,7 +159179,7 @@
     {
       "index": 19896,
       "path": "core/items.gdc",
-      "offset": 329719440,
+      "offset": 329727184,
       "size": 41574,
       "md5": "be01eb43777237208c1becd983e35a63",
       "flags": 0
@@ -159187,7 +159187,7 @@
     {
       "index": 19897,
       "path": "core/kit_data.gd.remap",
-      "offset": 357730848,
+      "offset": 359388000,
       "size": 40,
       "md5": "126d48b25d698d397417a74a01812369",
       "flags": 0
@@ -159195,7 +159195,7 @@
     {
       "index": 19898,
       "path": "core/kit_data.gdc",
-      "offset": 329761024,
+      "offset": 329768768,
       "size": 606743,
       "md5": "3acb563e8899e69e260d2977e556ca4e",
       "flags": 0
@@ -159203,7 +159203,7 @@
     {
       "index": 19899,
       "path": "core/kon_data.gd.remap",
-      "offset": 357730896,
+      "offset": 359388048,
       "size": 40,
       "md5": "5e826e40adb302e3e95a4f368867833a",
       "flags": 0
@@ -159211,7 +159211,7 @@
     {
       "index": 19900,
       "path": "core/kon_data.gdc",
-      "offset": 330367776,
+      "offset": 330375520,
       "size": 34336,
       "md5": "d9c45454b5a795c66d5ed40e18598661",
       "flags": 0
@@ -159219,7 +159219,7 @@
     {
       "index": 19901,
       "path": "core/life_data.gd.remap",
-      "offset": 357730944,
+      "offset": 359388096,
       "size": 41,
       "md5": "6bbd9d0e58b34fd336d638b877719219",
       "flags": 0
@@ -159227,7 +159227,7 @@
     {
       "index": 19902,
       "path": "core/life_data.gdc",
-      "offset": 330402112,
+      "offset": 330409856,
       "size": 7355,
       "md5": "b25b5e3477f95d6e9fd2799999446b2e",
       "flags": 0
@@ -159235,7 +159235,7 @@
     {
       "index": 19903,
       "path": "core/loot_filter.gd.remap",
-      "offset": 357730992,
+      "offset": 359388144,
       "size": 43,
       "md5": "d8c9a990c8b4fbe70d71fc70538a24d6",
       "flags": 0
@@ -159243,7 +159243,7 @@
     {
       "index": 19904,
       "path": "core/loot_filter.gdc",
-      "offset": 330409472,
+      "offset": 330417216,
       "size": 13811,
       "md5": "3e5b72521dcd592d8cd2ad9e0b497ba9",
       "flags": 0
@@ -159251,7 +159251,7 @@
     {
       "index": 19905,
       "path": "core/minion_data.gd.remap",
-      "offset": 357731040,
+      "offset": 359388192,
       "size": 43,
       "md5": "05ab65236ffc231749f6a25584101a6f",
       "flags": 0
@@ -159259,7 +159259,7 @@
     {
       "index": 19906,
       "path": "core/minion_data.gdc",
-      "offset": 330423296,
+      "offset": 330431040,
       "size": 17027,
       "md5": "2d30ac3a4f5d0d69325d044764e107f7",
       "flags": 0
@@ -159267,7 +159267,7 @@
     {
       "index": 19907,
       "path": "core/name_filter.gd.remap",
-      "offset": 357731088,
+      "offset": 359388240,
       "size": 43,
       "md5": "eade9ba0edc58038e120eb0228027ef5",
       "flags": 0
@@ -159275,7 +159275,7 @@
     {
       "index": 19908,
       "path": "core/name_filter.gdc",
-      "offset": 330440336,
+      "offset": 330448080,
       "size": 8416,
       "md5": "e7b8a197f35a2ee4dc2d70307d2499f7",
       "flags": 0
@@ -159283,7 +159283,7 @@
     {
       "index": 19909,
       "path": "core/profile.gd.remap",
-      "offset": 357731136,
+      "offset": 359388288,
       "size": 39,
       "md5": "e0feedf30096e2ba7a19399c88397139",
       "flags": 0
@@ -159291,7 +159291,7 @@
     {
       "index": 19910,
       "path": "core/profile.gdc",
-      "offset": 330448752,
+      "offset": 330456496,
       "size": 7072,
       "md5": "945adb936ae39e734ae64ec0268a3cc9",
       "flags": 0
@@ -159299,7 +159299,7 @@
     {
       "index": 19911,
       "path": "core/rng.gd.remap",
-      "offset": 357731184,
+      "offset": 359388336,
       "size": 35,
       "md5": "2889333daaedc289a94e83d272427620",
       "flags": 0
@@ -159307,7 +159307,7 @@
     {
       "index": 19912,
       "path": "core/rng.gdc",
-      "offset": 330455824,
+      "offset": 330463568,
       "size": 1051,
       "md5": "01830df08fa87a91fe4f639677797057",
       "flags": 0
@@ -159315,7 +159315,7 @@
     {
       "index": 19913,
       "path": "core/secret_rng.gd.remap",
-      "offset": 357731232,
+      "offset": 359388384,
       "size": 42,
       "md5": "e412993ba91772bc45241d2df2f75b3f",
       "flags": 0
@@ -159323,7 +159323,7 @@
     {
       "index": 19914,
       "path": "core/secret_rng.gdc",
-      "offset": 330456880,
+      "offset": 330464624,
       "size": 534,
       "md5": "c00209cb1be3bcc6d4682a9d2b72e773",
       "flags": 0
@@ -159331,7 +159331,7 @@
     {
       "index": 19915,
       "path": "core/shop_data.gd.remap",
-      "offset": 357731280,
+      "offset": 359388432,
       "size": 41,
       "md5": "492d2f2c58a59b97219742ce06e86574",
       "flags": 0
@@ -159339,7 +159339,7 @@
     {
       "index": 19916,
       "path": "core/shop_data.gdc",
-      "offset": 330457424,
+      "offset": 330465168,
       "size": 11949,
       "md5": "d8dd9c323633a6d256c8e9245bc028ae",
       "flags": 0
@@ -159347,7 +159347,7 @@
     {
       "index": 19917,
       "path": "core/sigil_data.gd.remap",
-      "offset": 357731328,
+      "offset": 359388480,
       "size": 42,
       "md5": "5da053500f57431892d0b79db21562ef",
       "flags": 0
@@ -159355,7 +159355,7 @@
     {
       "index": 19918,
       "path": "core/sigil_data.gdc",
-      "offset": 330469376,
+      "offset": 330477120,
       "size": 28833,
       "md5": "755b582ea6bd2adc8018de28064b74a7",
       "flags": 0
@@ -159363,7 +159363,7 @@
     {
       "index": 19919,
       "path": "core/sim.gd.remap",
-      "offset": 357731376,
+      "offset": 359388528,
       "size": 35,
       "md5": "f86da63b18c6451413d672c1000453c6",
       "flags": 0
@@ -159371,15 +159371,15 @@
     {
       "index": 19920,
       "path": "core/sim.gdc",
-      "offset": 330498224,
-      "size": 383827,
-      "md5": "cb3b262034052fc66b0af44a0d74529d",
+      "offset": 330505968,
+      "size": 386547,
+      "md5": "5118513935360245df22c3b2a9334b30",
       "flags": 0
     },
     {
       "index": 19921,
       "path": "core/skill_data.gd.remap",
-      "offset": 357731424,
+      "offset": 359388576,
       "size": 42,
       "md5": "26e2e0d7a34261c2b3f45b35a6ce7dda",
       "flags": 0
@@ -159387,7 +159387,7 @@
     {
       "index": 19922,
       "path": "core/skill_data.gdc",
-      "offset": 330882064,
+      "offset": 330892528,
       "size": 437177,
       "md5": "ce83753417eb95f349f398153f1f7b44",
       "flags": 0
@@ -159395,7 +159395,7 @@
     {
       "index": 19923,
       "path": "core/star_data.gd.remap",
-      "offset": 357731472,
+      "offset": 359388624,
       "size": 41,
       "md5": "550c009e157c9b97ac7d2a9a90da660c",
       "flags": 0
@@ -159403,7 +159403,7 @@
     {
       "index": 19924,
       "path": "core/star_data.gdc",
-      "offset": 331319248,
+      "offset": 331329712,
       "size": 20918,
       "md5": "633da9c644310fea02d68bca0dff74cf",
       "flags": 0
@@ -159411,7 +159411,7 @@
     {
       "index": 19925,
       "path": "core/trade_house.gd.remap",
-      "offset": 357731520,
+      "offset": 359388672,
       "size": 43,
       "md5": "f46b52921708a2130dc9847134da2b12",
       "flags": 0
@@ -159419,7 +159419,7 @@
     {
       "index": 19926,
       "path": "core/trade_house.gdc",
-      "offset": 331340176,
+      "offset": 331350640,
       "size": 42013,
       "md5": "e886db1a82d582048c7785299583c44e",
       "flags": 0
@@ -159427,7 +159427,7 @@
     {
       "index": 19927,
       "path": "core/uber_data.gd.remap",
-      "offset": 357731568,
+      "offset": 359388720,
       "size": 41,
       "md5": "b3da9ee33471a4df002018e2a94d88da",
       "flags": 0
@@ -159435,7 +159435,7 @@
     {
       "index": 19928,
       "path": "core/uber_data.gdc",
-      "offset": 331382192,
+      "offset": 331392656,
       "size": 1768,
       "md5": "0b49694f8ca78b0a9689ba8ebcad3f33",
       "flags": 0
@@ -159443,7 +159443,7 @@
     {
       "index": 19929,
       "path": "core/wiki_data.gd.remap",
-      "offset": 357731616,
+      "offset": 359388768,
       "size": 41,
       "md5": "c5dbf2f25a1c42099d75373f40738b35",
       "flags": 0
@@ -159451,7 +159451,7 @@
     {
       "index": 19930,
       "path": "core/wiki_data.gdc",
-      "offset": 331383968,
+      "offset": 331394432,
       "size": 116400,
       "md5": "a4a407dd0e045ddd86c4c28a7a4159c9",
       "flags": 0
@@ -159459,7 +159459,7 @@
     {
       "index": 19931,
       "path": "game/ability_list.gd.remap",
-      "offset": 357731664,
+      "offset": 359388816,
       "size": 44,
       "md5": "12361c8ee79e44a89836b0d343ffe1a2",
       "flags": 0
@@ -159467,7 +159467,7 @@
     {
       "index": 19932,
       "path": "game/ability_list.gdc",
-      "offset": 331500368,
+      "offset": 331510832,
       "size": 36439,
       "md5": "4d7e5011a0868f843f0d593d4944ca42",
       "flags": 0
@@ -159475,7 +159475,7 @@
     {
       "index": 19933,
       "path": "game/actor.gd.remap",
-      "offset": 357731712,
+      "offset": 359388864,
       "size": 37,
       "md5": "78acd89272132015a5dcd22b7a2a2c8e",
       "flags": 0
@@ -159483,15 +159483,15 @@
     {
       "index": 19934,
       "path": "game/actor.gdc",
-      "offset": 331536816,
-      "size": 29169,
-      "md5": "6e87f9be8db328d3b6ffe377b5e5166c",
+      "offset": 331547280,
+      "size": 30418,
+      "md5": "4b10ee2b4b34b062f29222eed2a64981",
       "flags": 0
     },
     {
       "index": 19935,
       "path": "game/actor.gdshader",
-      "offset": 331566000,
+      "offset": 331577712,
       "size": 8950,
       "md5": "3a5d6715f0d8ec79a01749be04a89625",
       "flags": 0
@@ -159499,7 +159499,7 @@
     {
       "index": 19936,
       "path": "game/anim_db.gd.remap",
-      "offset": 357731760,
+      "offset": 359388912,
       "size": 39,
       "md5": "d1ef44ad3c951894318142303b730658",
       "flags": 0
@@ -159507,7 +159507,7 @@
     {
       "index": 19937,
       "path": "game/anim_db.gdc",
-      "offset": 331574960,
+      "offset": 331586672,
       "size": 33548,
       "md5": "458b09bd20875adf1251ab74bb0d0285",
       "flags": 0
@@ -159515,7 +159515,7 @@
     {
       "index": 19938,
       "path": "game/art.gd.remap",
-      "offset": 357731808,
+      "offset": 359388960,
       "size": 35,
       "md5": "0d371c7a802ecf3a66071f80133434fa",
       "flags": 0
@@ -159523,7 +159523,7 @@
     {
       "index": 19939,
       "path": "game/art.gdc",
-      "offset": 331608512,
+      "offset": 331620224,
       "size": 11601,
       "md5": "951e377b25976da7db3ec8fb14117157",
       "flags": 0
@@ -159531,7 +159531,7 @@
     {
       "index": 19940,
       "path": "game/bestiary_view.gd.remap",
-      "offset": 357731856,
+      "offset": 359389008,
       "size": 45,
       "md5": "4ba5aff09458a52fed8ab26869194116",
       "flags": 0
@@ -159539,7 +159539,7 @@
     {
       "index": 19941,
       "path": "game/bestiary_view.gdc",
-      "offset": 331620128,
+      "offset": 331631840,
       "size": 13859,
       "md5": "de6bd677426a4f0dd30c48e795cf73df",
       "flags": 0
@@ -159547,7 +159547,7 @@
     {
       "index": 19942,
       "path": "game/bg_layer.gdshader",
-      "offset": 331634000,
+      "offset": 331645712,
       "size": 1001,
       "md5": "10d080feaa54cfb44df025b42f197ea3",
       "flags": 0
@@ -159555,7 +159555,7 @@
     {
       "index": 19943,
       "path": "game/combat_log.gd.remap",
-      "offset": 357731904,
+      "offset": 359389056,
       "size": 42,
       "md5": "e75c672120bbfa6db428047793035c39",
       "flags": 0
@@ -159563,7 +159563,7 @@
     {
       "index": 19944,
       "path": "game/combat_log.gdc",
-      "offset": 331635008,
+      "offset": 331646720,
       "size": 12110,
       "md5": "11bc9db82d65bb7e06cd87e259214e9c",
       "flags": 0
@@ -159571,7 +159571,7 @@
     {
       "index": 19945,
       "path": "game/comp_follower.gd.remap",
-      "offset": 357731952,
+      "offset": 359389104,
       "size": 45,
       "md5": "87426879322be9aafdca9832a00beeab",
       "flags": 0
@@ -159579,7 +159579,7 @@
     {
       "index": 19946,
       "path": "game/comp_follower.gdc",
-      "offset": 331647120,
+      "offset": 331658832,
       "size": 3185,
       "md5": "e6eeb06b191451aa95c2159628e84d94",
       "flags": 0
@@ -159587,7 +159587,7 @@
     {
       "index": 19947,
       "path": "game/cube_view.gd.remap",
-      "offset": 357732000,
+      "offset": 359389152,
       "size": 41,
       "md5": "62b26cebddbc3cc9baa6bfcef7ee4202",
       "flags": 0
@@ -159595,7 +159595,7 @@
     {
       "index": 19948,
       "path": "game/cube_view.gdc",
-      "offset": 331650320,
+      "offset": 331662032,
       "size": 49295,
       "md5": "5189712f4bb5a786b6f4a0688a6401c9",
       "flags": 0
@@ -159603,7 +159603,7 @@
     {
       "index": 19949,
       "path": "game/dk_store_lite.gd.remap",
-      "offset": 357732048,
+      "offset": 359389200,
       "size": 45,
       "md5": "ba72c6ede7c4a23fb9ebafd5320a9383",
       "flags": 0
@@ -159611,7 +159611,7 @@
     {
       "index": 19950,
       "path": "game/dk_store_lite.gdc",
-      "offset": 331699616,
+      "offset": 331711328,
       "size": 729,
       "md5": "b1866330c98e70ab80d5c91406416b07",
       "flags": 0
@@ -159619,7 +159619,7 @@
     {
       "index": 19951,
       "path": "game/fog.gdshader",
-      "offset": 331700352,
+      "offset": 331712064,
       "size": 2373,
       "md5": "ff24f901da79367854a88f17ac79c909",
       "flags": 0
@@ -159627,7 +159627,7 @@
     {
       "index": 19952,
       "path": "game/fx.gd.remap",
-      "offset": 357732096,
+      "offset": 359389248,
       "size": 34,
       "md5": "46a3a218c01543c16f44fca9e9138046",
       "flags": 0
@@ -159635,7 +159635,7 @@
     {
       "index": 19953,
       "path": "game/fx.gdc",
-      "offset": 331702736,
+      "offset": 331714448,
       "size": 53731,
       "md5": "7a488f1da5fe77e474166420a42774aa",
       "flags": 0
@@ -159643,7 +159643,7 @@
     {
       "index": 19954,
       "path": "game/fx_db.gd.remap",
-      "offset": 357732144,
+      "offset": 359389296,
       "size": 37,
       "md5": "b1d19e1bce504b6785da136d5ae92188",
       "flags": 0
@@ -159651,7 +159651,7 @@
     {
       "index": 19955,
       "path": "game/fx_db.gdc",
-      "offset": 331756480,
+      "offset": 331768192,
       "size": 2921,
       "md5": "92a88648743627a769fe2489b0ce7f16",
       "flags": 0
@@ -159659,7 +159659,7 @@
     {
       "index": 19956,
       "path": "game/fx_ramp.gdshader",
-      "offset": 331759408,
+      "offset": 331771120,
       "size": 1055,
       "md5": "2a623cb38531cababc963483516d9f33",
       "flags": 0
@@ -159667,7 +159667,7 @@
     {
       "index": 19957,
       "path": "game/game_window.gd.remap",
-      "offset": 357732192,
+      "offset": 359389344,
       "size": 43,
       "md5": "f39efd4a044acbe1ef3fdc6542d4c033",
       "flags": 0
@@ -159675,7 +159675,7 @@
     {
       "index": 19958,
       "path": "game/game_window.gdc",
-      "offset": 331760464,
+      "offset": 331772176,
       "size": 12064,
       "md5": "01003e15fba35c2b28ee6899a493ad02",
       "flags": 0
@@ -159683,7 +159683,7 @@
     {
       "index": 19959,
       "path": "game/guide_data.gd.remap",
-      "offset": 357732240,
+      "offset": 359389392,
       "size": 42,
       "md5": "7996c71661f18651c148f1d6212b0179",
       "flags": 0
@@ -159691,15 +159691,15 @@
     {
       "index": 19960,
       "path": "game/guide_data.gdc",
-      "offset": 331772528,
-      "size": 36946,
-      "md5": "3d51d241cdccd042c1b9a97241f51e00",
+      "offset": 331784240,
+      "size": 37337,
+      "md5": "38ed43ddccc71be78686b693391dbe81",
       "flags": 0
     },
     {
       "index": 19961,
       "path": "game/guide_view.gd.remap",
-      "offset": 357732288,
+      "offset": 359389440,
       "size": 42,
       "md5": "05b3d8c6dfea3fcd79dd8d2051e68b8e",
       "flags": 0
@@ -159707,7 +159707,7 @@
     {
       "index": 19962,
       "path": "game/guide_view.gdc",
-      "offset": 331809488,
+      "offset": 331821584,
       "size": 18211,
       "md5": "9610066cd73ec73c0cdab264d3307bf4",
       "flags": 0
@@ -159715,7 +159715,7 @@
     {
       "index": 19963,
       "path": "game/held_data.gd.remap",
-      "offset": 357732336,
+      "offset": 359389488,
       "size": 41,
       "md5": "dbe94dbe3f0d6cc3cc7a7536a568e40f",
       "flags": 0
@@ -159723,7 +159723,7 @@
     {
       "index": 19964,
       "path": "game/held_data.gdc",
-      "offset": 331827712,
+      "offset": 331839808,
       "size": 11792,
       "md5": "393489edf7ef7baae1524e0d60a7e90a",
       "flags": 0
@@ -159731,7 +159731,7 @@
     {
       "index": 19965,
       "path": "game/hud.gd.remap",
-      "offset": 357732384,
+      "offset": 359389536,
       "size": 35,
       "md5": "b99950bcd963ce6b03715e59e76b561c",
       "flags": 0
@@ -159739,15 +159739,15 @@
     {
       "index": 19966,
       "path": "game/hud.gdc",
-      "offset": 331839504,
-      "size": 116817,
-      "md5": "658f0740113d67db4ca988df8a43df32",
+      "offset": 331851600,
+      "size": 117497,
+      "md5": "40e2c26060a90b11f99cfdddff4ce905",
       "flags": 0
     },
     {
       "index": 19967,
       "path": "game/i18n.gd.remap",
-      "offset": 357732432,
+      "offset": 359389584,
       "size": 36,
       "md5": "843cbd60d0913dea92cc2ce9ca2bbb66",
       "flags": 0
@@ -159755,15 +159755,15 @@
     {
       "index": 19968,
       "path": "game/i18n.gdc",
-      "offset": 331956336,
-      "size": 127286,
-      "md5": "89fbdb5fc2614aa96f0ac61a9fd88d71",
+      "offset": 331969104,
+      "size": 127650,
+      "md5": "cc03ddd9efbe7c59b135cb9107ffe560",
       "flags": 0
     },
     {
       "index": 19969,
       "path": "game/inv_stage.gd.remap",
-      "offset": 357732480,
+      "offset": 359389632,
       "size": 41,
       "md5": "aacbc4a16f32c5290a0300e07291817e",
       "flags": 0
@@ -159771,7 +159771,7 @@
     {
       "index": 19970,
       "path": "game/inv_stage.gdc",
-      "offset": 332083632,
+      "offset": 332096768,
       "size": 5380,
       "md5": "37555eab2ed067ad2790bcb521d854ae",
       "flags": 0
@@ -159779,7 +159779,7 @@
     {
       "index": 19971,
       "path": "game/lang_picker.gd.remap",
-      "offset": 357732528,
+      "offset": 359389680,
       "size": 43,
       "md5": "6e1e4c722b3b9f9f8d4cbf781acf54bb",
       "flags": 0
@@ -159787,7 +159787,7 @@
     {
       "index": 19972,
       "path": "game/lang_picker.gdc",
-      "offset": 332089024,
+      "offset": 332102160,
       "size": 3779,
       "md5": "c08339fddcc58d53f4dc187fc76654e3",
       "flags": 0
@@ -159795,7 +159795,7 @@
     {
       "index": 19973,
       "path": "game/life_tree.gd.remap",
-      "offset": 357732576,
+      "offset": 359389728,
       "size": 41,
       "md5": "45f0aafde482578dacaa52cfc7668a3a",
       "flags": 0
@@ -159803,7 +159803,7 @@
     {
       "index": 19974,
       "path": "game/life_tree.gdc",
-      "offset": 332092816,
+      "offset": 332105952,
       "size": 10749,
       "md5": "3d93ccd44bd0ffd3f17ecc0ce26d77be",
       "flags": 0
@@ -159811,7 +159811,7 @@
     {
       "index": 19975,
       "path": "game/log_view.gd.remap",
-      "offset": 357732624,
+      "offset": 359389776,
       "size": 40,
       "md5": "5c66a814fe27026bb46cc16e500e2751",
       "flags": 0
@@ -159819,7 +159819,7 @@
     {
       "index": 19976,
       "path": "game/log_view.gdc",
-      "offset": 332103568,
+      "offset": 332116704,
       "size": 20196,
       "md5": "4b87255aed8282a609ebed347e732924",
       "flags": 0
@@ -159827,7 +159827,7 @@
     {
       "index": 19977,
       "path": "game/loot_filter_view.gd.remap",
-      "offset": 357732672,
+      "offset": 359389824,
       "size": 48,
       "md5": "b0f811bf5ba41990eae97ebe7772d4cf",
       "flags": 0
@@ -159835,15 +159835,15 @@
     {
       "index": 19978,
       "path": "game/loot_filter_view.gdc",
-      "offset": 332123776,
-      "size": 33492,
-      "md5": "e9c851eff296a9c8fd65df15fcf9ccb2",
+      "offset": 332136912,
+      "size": 33491,
+      "md5": "e402ccc33e58d13a5b5d2ad6e6817e42",
       "flags": 0
     },
     {
       "index": 19979,
       "path": "game/main.gd.remap",
-      "offset": 357732720,
+      "offset": 359389872,
       "size": 36,
       "md5": "dde28395b20d1aba01200bbd42940c93",
       "flags": 0
@@ -159851,7 +159851,7 @@
     {
       "index": 19980,
       "path": "game/main.gdc",
-      "offset": 332157280,
+      "offset": 332170416,
       "size": 89106,
       "md5": "8ca5e5fd5e8a6d3c49e0e9e6d4b4afeb",
       "flags": 0
@@ -159859,7 +159859,7 @@
     {
       "index": 19981,
       "path": "game/main.tscn.remap",
-      "offset": 357732768,
+      "offset": 359389920,
       "size": 97,
       "md5": "6a3ed2767d12a1ec6e164a3bf0fe418f",
       "flags": 0
@@ -159867,7 +159867,7 @@
     {
       "index": 19982,
       "path": "game/main_menu.gd.remap",
-      "offset": 357732880,
+      "offset": 359390032,
       "size": 41,
       "md5": "65f05565478db926879f3b8c65b13cf2",
       "flags": 0
@@ -159875,7 +159875,7 @@
     {
       "index": 19983,
       "path": "game/main_menu.gdc",
-      "offset": 332247296,
+      "offset": 332260432,
       "size": 52657,
       "md5": "ca07f0d917e664916d79a9d3ed662e7b",
       "flags": 0
@@ -159883,7 +159883,7 @@
     {
       "index": 19984,
       "path": "game/market.gd.remap",
-      "offset": 357732928,
+      "offset": 359390080,
       "size": 38,
       "md5": "042f46a1a1121c37d3dd19734ed5090c",
       "flags": 0
@@ -159891,7 +159891,7 @@
     {
       "index": 19985,
       "path": "game/market.gdc",
-      "offset": 332299968,
+      "offset": 332313104,
       "size": 8343,
       "md5": "f522ed8eed63d88b3541e9a18ac1d586",
       "flags": 0
@@ -159899,7 +159899,7 @@
     {
       "index": 19986,
       "path": "game/menu.gd.remap",
-      "offset": 357732976,
+      "offset": 359390128,
       "size": 36,
       "md5": "b2fb31fa4001a4da906f797ad577d8ae",
       "flags": 0
@@ -159907,15 +159907,15 @@
     {
       "index": 19987,
       "path": "game/menu.gdc",
-      "offset": 332308320,
-      "size": 643323,
-      "md5": "09f24f07dd1326ef2cbd6d143af6e862",
+      "offset": 332321456,
+      "size": 642942,
+      "md5": "518d8106ce3977413df825732f489890",
       "flags": 0
     },
     {
       "index": 19988,
       "path": "game/net_client.gd.remap",
-      "offset": 357733024,
+      "offset": 359390176,
       "size": 42,
       "md5": "36b38be5f01b2348617a550aebd7cb88",
       "flags": 0
@@ -159923,7 +159923,7 @@
     {
       "index": 19989,
       "path": "game/net_client.gdc",
-      "offset": 332951648,
+      "offset": 332964400,
       "size": 18963,
       "md5": "0bed82fd47e8f8eafaa9d61201d2afa1",
       "flags": 0
@@ -159931,7 +159931,7 @@
     {
       "index": 19990,
       "path": "game/net_http.gd.remap",
-      "offset": 357733072,
+      "offset": 359390224,
       "size": 40,
       "md5": "6a8cec7e605455227860f3551fa5553a",
       "flags": 0
@@ -159939,7 +159939,7 @@
     {
       "index": 19991,
       "path": "game/net_http.gdc",
-      "offset": 332970624,
+      "offset": 332983376,
       "size": 3516,
       "md5": "848bfd7a511e5cf3d28c40e6f6f25470",
       "flags": 0
@@ -159947,7 +159947,7 @@
     {
       "index": 19992,
       "path": "game/net_market.gd.remap",
-      "offset": 357733120,
+      "offset": 359390272,
       "size": 42,
       "md5": "9d00792d27d7e303c66f3ddf89279815",
       "flags": 0
@@ -159955,7 +159955,7 @@
     {
       "index": 19993,
       "path": "game/net_market.gdc",
-      "offset": 332974144,
+      "offset": 332986896,
       "size": 3475,
       "md5": "334e41c329b9aeed772329a0892c7f3e",
       "flags": 0
@@ -159963,7 +159963,7 @@
     {
       "index": 19994,
       "path": "game/notice_list.gd.remap",
-      "offset": 357733168,
+      "offset": 359390320,
       "size": 43,
       "md5": "6a72bbc65f8f64eec3a7eda1d7923c57",
       "flags": 0
@@ -159971,7 +159971,7 @@
     {
       "index": 19995,
       "path": "game/notice_list.gdc",
-      "offset": 332977632,
+      "offset": 332990384,
       "size": 3324,
       "md5": "2d264b0c8bf9b02a57f6209a6c1d4d3b",
       "flags": 0
@@ -159979,7 +159979,7 @@
     {
       "index": 19996,
       "path": "game/offline_view.gd.remap",
-      "offset": 357733216,
+      "offset": 359390368,
       "size": 44,
       "md5": "c69bac5d8bfa492321b97fe490eedd64",
       "flags": 0
@@ -159987,7 +159987,7 @@
     {
       "index": 19997,
       "path": "game/offline_view.gdc",
-      "offset": 332980960,
+      "offset": 332993712,
       "size": 6022,
       "md5": "5d2c95e16e90688515236a6260600393",
       "flags": 0
@@ -159995,7 +159995,7 @@
     {
       "index": 19998,
       "path": "game/outfit_view.gd.remap",
-      "offset": 357733264,
+      "offset": 359390416,
       "size": 43,
       "md5": "91dddf97a3d15d51464a30982d169ec8",
       "flags": 0
@@ -160003,7 +160003,7 @@
     {
       "index": 19999,
       "path": "game/outfit_view.gdc",
-      "offset": 332986992,
+      "offset": 332999744,
       "size": 9035,
       "md5": "cc74853cc6d2324ee6ffba34b3f3f146",
       "flags": 0
@@ -160011,7 +160011,7 @@
     {
       "index": 20000,
       "path": "game/patch_notes.gd.remap",
-      "offset": 357733312,
+      "offset": 359390464,
       "size": 43,
       "md5": "ae4a41b4c5ec58dc66fd44b3e81cd48f",
       "flags": 0
@@ -160019,15 +160019,15 @@
     {
       "index": 20001,
       "path": "game/patch_notes.gdc",
-      "offset": 332996032,
-      "size": 12254,
-      "md5": "aa22e3e9e4ff81eadaff598a627aa960",
+      "offset": 333008784,
+      "size": 12679,
+      "md5": "64f330f3490f113dd95ad52bfca7ce71",
       "flags": 0
     },
     {
       "index": 20002,
       "path": "game/patch_notes_view.gd.remap",
-      "offset": 357733360,
+      "offset": 359390512,
       "size": 48,
       "md5": "9167188b57064088c345dff5a02932d1",
       "flags": 0
@@ -160035,7 +160035,7 @@
     {
       "index": 20003,
       "path": "game/patch_notes_view.gdc",
-      "offset": 333008288,
+      "offset": 333021472,
       "size": 10096,
       "md5": "b60531225459cc938eb5620fe231804e",
       "flags": 0
@@ -160043,7 +160043,7 @@
     {
       "index": 20004,
       "path": "game/pixel.gdshader",
-      "offset": 333018384,
+      "offset": 333031568,
       "size": 585,
       "md5": "9dad78e6b0f5e1c7bb33807357fa5faf",
       "flags": 0
@@ -160051,7 +160051,7 @@
     {
       "index": 20005,
       "path": "game/profile_view.gd.remap",
-      "offset": 357733408,
+      "offset": 359390560,
       "size": 44,
       "md5": "a3fc9d2b7fadf7b250b8d1f5a39e39e2",
       "flags": 0
@@ -160059,7 +160059,7 @@
     {
       "index": 20006,
       "path": "game/profile_view.gdc",
-      "offset": 333018976,
+      "offset": 333032160,
       "size": 13959,
       "md5": "d13086318bb698db5085ce8947be6259",
       "flags": 0
@@ -160067,7 +160067,7 @@
     {
       "index": 20007,
       "path": "game/rank_fx.gd.remap",
-      "offset": 357733456,
+      "offset": 359390608,
       "size": 39,
       "md5": "6ebdada4b536593333fae00f88c19f9c",
       "flags": 0
@@ -160075,7 +160075,7 @@
     {
       "index": 20008,
       "path": "game/rank_fx.gdc",
-      "offset": 333032944,
+      "offset": 333046128,
       "size": 20663,
       "md5": "9c52c05bb91dd0e850a610e8350b8b75",
       "flags": 0
@@ -160083,7 +160083,7 @@
     {
       "index": 20009,
       "path": "game/rank_fx.gdshader",
-      "offset": 333053616,
+      "offset": 333066800,
       "size": 44241,
       "md5": "d14064b8568c29b7bf82fdf225fde336",
       "flags": 0
@@ -160091,7 +160091,7 @@
     {
       "index": 20010,
       "path": "game/rank_view.gd.remap",
-      "offset": 357733504,
+      "offset": 359390656,
       "size": 41,
       "md5": "7c7f5290c59f20aa251dfaa9a967322f",
       "flags": 0
@@ -160099,7 +160099,7 @@
     {
       "index": 20011,
       "path": "game/rank_view.gdc",
-      "offset": 333097872,
+      "offset": 333111056,
       "size": 18136,
       "md5": "30eaa25f1fa242d436b04c35c77a590a",
       "flags": 0
@@ -160107,7 +160107,7 @@
     {
       "index": 20012,
       "path": "game/rich_tip.gd.remap",
-      "offset": 357733552,
+      "offset": 359390704,
       "size": 40,
       "md5": "142bdfe72b66f476cdc860df13a28e34",
       "flags": 0
@@ -160115,7 +160115,7 @@
     {
       "index": 20013,
       "path": "game/rich_tip.gdc",
-      "offset": 333116016,
+      "offset": 333129200,
       "size": 4560,
       "md5": "5fa926f79027fe3181a9a6cce3f86378",
       "flags": 0
@@ -160123,7 +160123,7 @@
     {
       "index": 20014,
       "path": "game/save.gd.remap",
-      "offset": 357733600,
+      "offset": 359390752,
       "size": 36,
       "md5": "576ad7c1e115d31df4cf231e6c787581",
       "flags": 0
@@ -160131,7 +160131,7 @@
     {
       "index": 20015,
       "path": "game/save.gdc",
-      "offset": 333120576,
+      "offset": 333133760,
       "size": 1981,
       "md5": "78829e0f3295c48224649c561b421df3",
       "flags": 0
@@ -160139,7 +160139,7 @@
     {
       "index": 20016,
       "path": "game/sfx.gd.remap",
-      "offset": 357733648,
+      "offset": 359390800,
       "size": 35,
       "md5": "27275d780aa9dcbccf3c2d676e01c586",
       "flags": 0
@@ -160147,7 +160147,7 @@
     {
       "index": 20017,
       "path": "game/sfx.gdc",
-      "offset": 333122560,
+      "offset": 333135744,
       "size": 8665,
       "md5": "3db214f6f6d750145d9de501853c87d1",
       "flags": 0
@@ -160155,7 +160155,7 @@
     {
       "index": 20018,
       "path": "game/shift_fx.gd.remap",
-      "offset": 357733696,
+      "offset": 359390848,
       "size": 40,
       "md5": "229cc234f2aaf20fecc1533904868271",
       "flags": 0
@@ -160163,7 +160163,7 @@
     {
       "index": 20019,
       "path": "game/shift_fx.gdc",
-      "offset": 333131232,
+      "offset": 333144416,
       "size": 5053,
       "md5": "627df8fb882afc89a6025b37d3b77bae",
       "flags": 0
@@ -160171,7 +160171,7 @@
     {
       "index": 20020,
       "path": "game/shiny_icon.gdshader",
-      "offset": 333136288,
+      "offset": 333149472,
       "size": 1409,
       "md5": "673f0ff007cacdcacd757115e814f00c",
       "flags": 0
@@ -160179,7 +160179,7 @@
     {
       "index": 20021,
       "path": "game/shop_client.gd.remap",
-      "offset": 357733744,
+      "offset": 359390896,
       "size": 43,
       "md5": "19e68314b90884816a7fe8b62c85972c",
       "flags": 0
@@ -160187,7 +160187,7 @@
     {
       "index": 20022,
       "path": "game/shop_client.gdc",
-      "offset": 333137712,
+      "offset": 333150896,
       "size": 2016,
       "md5": "b2ad78a64e2fe91fd3e04bf51ebd8ff9",
       "flags": 0
@@ -160195,7 +160195,7 @@
     {
       "index": 20023,
       "path": "game/shop_view.gd.remap",
-      "offset": 357733792,
+      "offset": 359390944,
       "size": 41,
       "md5": "60ddc5330ae5ac1a6ea16f69f3f85cf8",
       "flags": 0
@@ -160203,7 +160203,7 @@
     {
       "index": 20024,
       "path": "game/shop_view.gdc",
-      "offset": 333139728,
+      "offset": 333152912,
       "size": 45136,
       "md5": "dc453ce0fbe3fe4e2a6802d45f6ca9f0",
       "flags": 0
@@ -160211,7 +160211,7 @@
     {
       "index": 20025,
       "path": "game/skin_aura.gd.remap",
-      "offset": 357733840,
+      "offset": 359390992,
       "size": 41,
       "md5": "bcdd743d03c4b74c69dad035701ec050",
       "flags": 0
@@ -160219,7 +160219,7 @@
     {
       "index": 20026,
       "path": "game/skin_aura.gdc",
-      "offset": 333184864,
+      "offset": 333198048,
       "size": 9235,
       "md5": "3d8d42ba75ec4ce8f3d38177c9689587",
       "flags": 0
@@ -160227,7 +160227,7 @@
     {
       "index": 20027,
       "path": "game/skin_aura.gdshader",
-      "offset": 333194112,
+      "offset": 333207296,
       "size": 3068,
       "md5": "1b595c07091311ab8f7ad98a357789de",
       "flags": 0
@@ -160235,7 +160235,7 @@
     {
       "index": 20028,
       "path": "game/skin_dragon_aura.gdshader",
-      "offset": 333197184,
+      "offset": 333210368,
       "size": 11831,
       "md5": "ef3e707078131b3dfed89d7b06c17ab3",
       "flags": 0
@@ -160243,7 +160243,7 @@
     {
       "index": 20029,
       "path": "game/skin_dragon_spirit.gdshader",
-      "offset": 333209024,
+      "offset": 333222208,
       "size": 4607,
       "md5": "625754f0bed9d022cfa1e65f9b62afe7",
       "flags": 0
@@ -160251,7 +160251,7 @@
     {
       "index": 20030,
       "path": "game/skin_dragon_wings.gdshader",
-      "offset": 333213632,
+      "offset": 333226816,
       "size": 5858,
       "md5": "8e44bffd3cb2cfd20630a92bf378d9f7",
       "flags": 0
@@ -160259,7 +160259,7 @@
     {
       "index": 20031,
       "path": "game/skin_extras.gd.remap",
-      "offset": 357733888,
+      "offset": 359391040,
       "size": 43,
       "md5": "548a41df389a2fac852d8ac1fa66d442",
       "flags": 0
@@ -160267,7 +160267,7 @@
     {
       "index": 20032,
       "path": "game/skin_extras.gdc",
-      "offset": 333219504,
+      "offset": 333232688,
       "size": 57744,
       "md5": "58556eee4a33fb3af8aae3f063578df6",
       "flags": 0
@@ -160275,7 +160275,7 @@
     {
       "index": 20033,
       "path": "game/skin_fire_blade.gdshader",
-      "offset": 333277248,
+      "offset": 333290432,
       "size": 2705,
       "md5": "17832c9e8d4ecc550d41c4ffeb982503",
       "flags": 0
@@ -160283,7 +160283,7 @@
     {
       "index": 20034,
       "path": "game/skin_fire_part.gdshader",
-      "offset": 333279968,
+      "offset": 333293152,
       "size": 5142,
       "md5": "d40df05209bc24b134fb24957ec6e188",
       "flags": 0
@@ -160291,7 +160291,7 @@
     {
       "index": 20035,
       "path": "game/skin_fox_aura.gdshader",
-      "offset": 333285120,
+      "offset": 333298304,
       "size": 2596,
       "md5": "a749c73cc752f4ac1f97056b54e97f15",
       "flags": 0
@@ -160299,7 +160299,7 @@
     {
       "index": 20036,
       "path": "game/skin_fox_floor.gdshader",
-      "offset": 333287728,
+      "offset": 333300912,
       "size": 2183,
       "md5": "d271e862a9a7be1e31a0fd460593cd4b",
       "flags": 0
@@ -160307,7 +160307,7 @@
     {
       "index": 20037,
       "path": "game/skin_frost_aura.gdshader",
-      "offset": 333289920,
+      "offset": 333303104,
       "size": 4191,
       "md5": "08be28b8e4f1a2ee28931f7fe5de7571",
       "flags": 0
@@ -160315,7 +160315,7 @@
     {
       "index": 20038,
       "path": "game/skin_frost_floor.gdshader",
-      "offset": 333294112,
+      "offset": 333307296,
       "size": 2442,
       "md5": "0ace43b7aa329fef577b9d6a0c6e4335",
       "flags": 0
@@ -160323,7 +160323,7 @@
     {
       "index": 20039,
       "path": "game/skin_gilded_floor.gdshader",
-      "offset": 333296560,
+      "offset": 333309744,
       "size": 2454,
       "md5": "ddec95462965bef2e384e0eb1ce09a25",
       "flags": 0
@@ -160331,7 +160331,7 @@
     {
       "index": 20040,
       "path": "game/skin_heat.gdshader",
-      "offset": 333299024,
+      "offset": 333312208,
       "size": 1203,
       "md5": "c7cb38ee63151939235516992e77b2e3",
       "flags": 0
@@ -160339,7 +160339,7 @@
     {
       "index": 20041,
       "path": "game/skin_ice_weapon.gdshader",
-      "offset": 333300240,
+      "offset": 333313424,
       "size": 708,
       "md5": "9baf588ebdf6f213297bc6ca3b96c343",
       "flags": 0
@@ -160347,7 +160347,7 @@
     {
       "index": 20042,
       "path": "game/skin_prism_aura.gdshader",
-      "offset": 333300960,
+      "offset": 333314144,
       "size": 6391,
       "md5": "a88f009809218bee5d7407d967486480",
       "flags": 0
@@ -160355,7 +160355,7 @@
     {
       "index": 20043,
       "path": "game/skin_prism_floor.gdshader",
-      "offset": 333307360,
+      "offset": 333320544,
       "size": 2923,
       "md5": "e37a43486fac3021b173c54765a1a0ea",
       "flags": 0
@@ -160363,7 +160363,7 @@
     {
       "index": 20044,
       "path": "game/skin_shadow_aura.gdshader",
-      "offset": 333310288,
+      "offset": 333323472,
       "size": 3156,
       "md5": "07d9f202fe2cf83e2644ed4b3f9aab30",
       "flags": 0
@@ -160371,7 +160371,7 @@
     {
       "index": 20045,
       "path": "game/skin_thorn_floor.gdshader",
-      "offset": 333313456,
+      "offset": 333326640,
       "size": 2920,
       "md5": "c80ce8036d1bc8785475d4397bf63ec7",
       "flags": 0
@@ -160379,7 +160379,7 @@
     {
       "index": 20046,
       "path": "game/skin_tiger_aura.gdshader",
-      "offset": 333316384,
+      "offset": 333329568,
       "size": 4496,
       "md5": "6a28699c2b99ab9398ba1368b601fe1a",
       "flags": 0
@@ -160387,7 +160387,7 @@
     {
       "index": 20047,
       "path": "game/skin_tiger_floor.gdshader",
-      "offset": 333320880,
+      "offset": 333334064,
       "size": 2030,
       "md5": "129a20e5786b51a7c2302068705a41d2",
       "flags": 0
@@ -160395,7 +160395,7 @@
     {
       "index": 20048,
       "path": "game/skin_wings.gdshader",
-      "offset": 333322912,
+      "offset": 333336096,
       "size": 3297,
       "md5": "ad747357005acba7a7d69ff9d611ebdf",
       "flags": 0
@@ -160403,7 +160403,7 @@
     {
       "index": 20049,
       "path": "game/skin_wood_weapon.gdshader",
-      "offset": 333326224,
+      "offset": 333339408,
       "size": 754,
       "md5": "a8bbb2fca30da1f01a143209c71695ac",
       "flags": 0
@@ -160411,7 +160411,7 @@
     {
       "index": 20050,
       "path": "game/stage_map.gd.remap",
-      "offset": 357733936,
+      "offset": 359391088,
       "size": 41,
       "md5": "ee35b068fcd97efe83bef51f2183ec9f",
       "flags": 0
@@ -160419,15 +160419,15 @@
     {
       "index": 20051,
       "path": "game/stage_map.gdc",
-      "offset": 333326992,
-      "size": 50901,
-      "md5": "476938165eed35c0d5874d05a7dd735a",
+      "offset": 333340176,
+      "size": 51384,
+      "md5": "a2980f71e78acaf824e1a4cf250cbad1",
       "flags": 0
     },
     {
       "index": 20052,
       "path": "game/steam_link.gd.remap",
-      "offset": 357733984,
+      "offset": 359391136,
       "size": 42,
       "md5": "0db37797e6b4373b022974ddf30aa4d7",
       "flags": 0
@@ -160435,7 +160435,7 @@
     {
       "index": 20053,
       "path": "game/steam_link.gdc",
-      "offset": 333377904,
+      "offset": 333391568,
       "size": 1148,
       "md5": "5d6a40d05522326d59655ebd3adaf17c",
       "flags": 0
@@ -160443,7 +160443,7 @@
     {
       "index": 20054,
       "path": "game/steam_session.gd.remap",
-      "offset": 357734032,
+      "offset": 359391184,
       "size": 45,
       "md5": "3752b0d9f74f7fd18d721370656aebe5",
       "flags": 0
@@ -160451,7 +160451,7 @@
     {
       "index": 20055,
       "path": "game/steam_session.gdc",
-      "offset": 333379056,
+      "offset": 333392720,
       "size": 4764,
       "md5": "fc5242067d0ef466fe744e0735a8b4e5",
       "flags": 0
@@ -160459,7 +160459,7 @@
     {
       "index": 20056,
       "path": "game/style_poses.gd.remap",
-      "offset": 357734080,
+      "offset": 359391232,
       "size": 43,
       "md5": "20b901e8f3708d6176c7037f87ead87b",
       "flags": 0
@@ -160467,7 +160467,7 @@
     {
       "index": 20057,
       "path": "game/style_poses.gdc",
-      "offset": 333383824,
+      "offset": 333397488,
       "size": 4951,
       "md5": "efe9818b597fd1b30157d4f1bf81da06",
       "flags": 0
@@ -160475,7 +160475,7 @@
     {
       "index": 20058,
       "path": "game/talent_tree.gd.remap",
-      "offset": 357734128,
+      "offset": 359391280,
       "size": 43,
       "md5": "79a538177425f3c480c1d442c4ce26a1",
       "flags": 0
@@ -160483,7 +160483,7 @@
     {
       "index": 20059,
       "path": "game/talent_tree.gdc",
-      "offset": 333388784,
+      "offset": 333402448,
       "size": 50140,
       "md5": "a58368d8d6c717f8ecdce3f8be2d5312",
       "flags": 0
@@ -160491,7 +160491,7 @@
     {
       "index": 20060,
       "path": "game/terms_data.gd.remap",
-      "offset": 357734176,
+      "offset": 359391328,
       "size": 42,
       "md5": "80ca5841393b18412028bc10766b0c4e",
       "flags": 0
@@ -160499,7 +160499,7 @@
     {
       "index": 20061,
       "path": "game/terms_data.gdc",
-      "offset": 333438928,
+      "offset": 333452592,
       "size": 6490,
       "md5": "49a7cb253b3dfee0dfd1b4ede6995dff",
       "flags": 0
@@ -160507,7 +160507,7 @@
     {
       "index": 20062,
       "path": "game/terms_view.gd.remap",
-      "offset": 357734224,
+      "offset": 359391376,
       "size": 42,
       "md5": "51d02f86fef3bcda867c991c68a0023f",
       "flags": 0
@@ -160515,7 +160515,7 @@
     {
       "index": 20063,
       "path": "game/terms_view.gdc",
-      "offset": 333445424,
+      "offset": 333459088,
       "size": 2583,
       "md5": "5541eb4f059d8ef5a154b921bdb89b9f",
       "flags": 0
@@ -160523,7 +160523,7 @@
     {
       "index": 20064,
       "path": "game/trade_view.gd.remap",
-      "offset": 357734272,
+      "offset": 359391424,
       "size": 42,
       "md5": "b164c2ee977718018a28e7e8bf1e7dd4",
       "flags": 0
@@ -160531,7 +160531,7 @@
     {
       "index": 20065,
       "path": "game/trade_view.gdc",
-      "offset": 333448016,
+      "offset": 333461680,
       "size": 81497,
       "md5": "bb5c6a5d12408bffc4462bbb7554cf31",
       "flags": 0
@@ -160539,7 +160539,7 @@
     {
       "index": 20066,
       "path": "game/trail.gd.remap",
-      "offset": 357734320,
+      "offset": 359391472,
       "size": 37,
       "md5": "435a73a019bc916324128183fca377df",
       "flags": 0
@@ -160547,7 +160547,7 @@
     {
       "index": 20067,
       "path": "game/trail.gdc",
-      "offset": 333529520,
+      "offset": 333543184,
       "size": 1339,
       "md5": "4ca81ae4b4e143f361bcca5de7b594e3",
       "flags": 0
@@ -160555,7 +160555,7 @@
     {
       "index": 20068,
       "path": "game/tutorial.gd.remap",
-      "offset": 357734368,
+      "offset": 359391520,
       "size": 40,
       "md5": "301f93a2720fcb4aebe882d6565cbe0e",
       "flags": 0
@@ -160563,7 +160563,7 @@
     {
       "index": 20069,
       "path": "game/tutorial.gdc",
-      "offset": 333530864,
+      "offset": 333544528,
       "size": 24754,
       "md5": "800ea0e54b2fc4ed23ac02568ebf0c30",
       "flags": 0
@@ -160571,7 +160571,7 @@
     {
       "index": 20070,
       "path": "game/ui_fx.gd.remap",
-      "offset": 357734416,
+      "offset": 359391568,
       "size": 37,
       "md5": "2e4ef5fc8b0e5c4c857c4c69a4d32e23",
       "flags": 0
@@ -160579,7 +160579,7 @@
     {
       "index": 20071,
       "path": "game/ui_fx.gdc",
-      "offset": 333555632,
+      "offset": 333569296,
       "size": 25195,
       "md5": "abfb7fdd7adc987187f14652484ab025",
       "flags": 0
@@ -160587,7 +160587,7 @@
     {
       "index": 20072,
       "path": "game/ui_metal.gd.remap",
-      "offset": 357734464,
+      "offset": 359391616,
       "size": 40,
       "md5": "607c62b28143abf9d342f808b365b002",
       "flags": 0
@@ -160595,7 +160595,7 @@
     {
       "index": 20073,
       "path": "game/ui_metal.gdc",
-      "offset": 333580832,
+      "offset": 333594496,
       "size": 5409,
       "md5": "6f250062a7bf21036ddfb27300197855",
       "flags": 0
@@ -160603,7 +160603,7 @@
     {
       "index": 20074,
       "path": "game/ui_theme.gd.remap",
-      "offset": 357734512,
+      "offset": 359391664,
       "size": 40,
       "md5": "7ceed9236004668a6b8f0b69ab8e6d27",
       "flags": 0
@@ -160611,15 +160611,15 @@
     {
       "index": 20075,
       "path": "game/ui_theme.gdc",
-      "offset": 333586256,
-      "size": 32251,
-      "md5": "6637eba9ef6e0634b9584e793608cd3b",
+      "offset": 333599920,
+      "size": 32507,
+      "md5": "8948852402da7dd36c8a3241343c85cb",
       "flags": 0
     },
     {
       "index": 20076,
       "path": "game/weapon_poses.gd.remap",
-      "offset": 357734560,
+      "offset": 359391712,
       "size": 44,
       "md5": "a44769012d5915169bcfbc1a3ac68b68",
       "flags": 0
@@ -160627,7 +160627,7 @@
     {
       "index": 20077,
       "path": "game/weapon_poses.gdc",
-      "offset": 333618512,
+      "offset": 333632432,
       "size": 4426,
       "md5": "34d1cc7615389bc7b9c874e8da17efb2",
       "flags": 0
@@ -160635,7 +160635,7 @@
     {
       "index": 20078,
       "path": "game/world.gd.remap",
-      "offset": 357734608,
+      "offset": 359391760,
       "size": 37,
       "md5": "ce0337010ac65cca2f005b1c5ec9474f",
       "flags": 0
@@ -160643,15 +160643,15 @@
     {
       "index": 20079,
       "path": "game/world.gdc",
-      "offset": 333622944,
-      "size": 179703,
-      "md5": "12c4845762a69964b95cfc859a46c918",
+      "offset": 333636864,
+      "size": 180613,
+      "md5": "cfaf3a329acc1eb88e77da4aace7cc4f",
       "flags": 0
     },
     {
       "index": 20080,
       "path": "game/wyrm_aura.gd.remap",
-      "offset": 357734656,
+      "offset": 359391808,
       "size": 41,
       "md5": "e37e4fd61741a1e98a238ef44c792456",
       "flags": 0
@@ -160659,7 +160659,7 @@
     {
       "index": 20081,
       "path": "game/wyrm_aura.gdc",
-      "offset": 333802656,
+      "offset": 333817488,
       "size": 5941,
       "md5": "ee8924801c7e35034f336ce5f6f895d3",
       "flags": 0
@@ -160667,7 +160667,7 @@
     {
       "index": 20082,
       "path": "game/wyrm_floor.gdshader",
-      "offset": 333808608,
+      "offset": 333823440,
       "size": 5237,
       "md5": "1b743e1d2282fbe2ef60de5fd1b450f7",
       "flags": 0
@@ -160675,7 +160675,7 @@
     {
       "index": 20083,
       "path": "icon.ico",
-      "offset": 348396992,
+      "offset": 359282544,
       "size": 104920,
       "md5": "8f4eb5df1bc4fce903d866816e3d2126",
       "flags": 0
@@ -160683,7 +160683,7 @@
     {
       "index": 20084,
       "path": "icon.png",
-      "offset": 357751520,
+      "offset": 359408672,
       "size": 68860,
       "md5": "6571301b815bc3956b6be4713ced32e1",
       "flags": 0
@@ -160691,7 +160691,7 @@
     {
       "index": 20085,
       "path": "icon.png.import",
-      "offset": 348554256,
+      "offset": 359282336,
       "size": 193,
       "md5": "a42325e39dbd53028f15fa03e51801d7",
       "flags": 0
@@ -160699,135 +160699,135 @@
     {
       "index": 20086,
       "path": "lang/de.json",
-      "offset": 333813856,
-      "size": 874832,
-      "md5": "4e4bec1d3c48cf6b9d4864ce310be508",
+      "offset": 333828688,
+      "size": 900515,
+      "md5": "88a883aa400eefd10b0bdd7efe038e0c",
       "flags": 0
     },
     {
       "index": 20087,
       "path": "lang/en_src.json",
-      "offset": 334688688,
-      "size": 666521,
-      "md5": "2ec23773a7ca9be97a2257def5884d98",
+      "offset": 334729216,
+      "size": 671726,
+      "md5": "a8e8df3047056a7734ee6f74891f44a8",
       "flags": 0
     },
     {
       "index": 20088,
       "path": "lang/es-419.json",
-      "offset": 335355216,
-      "size": 879412,
-      "md5": "19d904c60febe9ba5ec79d8e97a9d963",
+      "offset": 335400944,
+      "size": 905063,
+      "md5": "39697e428fb772617f9d0780bcecb2c0",
       "flags": 0
     },
     {
       "index": 20089,
       "path": "lang/es.json",
-      "offset": 336234640,
-      "size": 879274,
-      "md5": "aff47f39cca290ee86a076cb44870216",
+      "offset": 336306016,
+      "size": 904922,
+      "md5": "53140e3c69af16e922acd8ba076aca4a",
       "flags": 0
     },
     {
       "index": 20090,
       "path": "lang/fr.json",
-      "offset": 337113920,
-      "size": 899292,
-      "md5": "0faff3cfab6172e5fef35665cc949041",
+      "offset": 337210944,
+      "size": 925206,
+      "md5": "3fcd0fb771607170ce03aff6df230511",
       "flags": 0
     },
     {
       "index": 20091,
       "path": "lang/id.json",
-      "offset": 338013216,
-      "size": 851405,
-      "md5": "c7514c15b13b58a241065e0e4afbf3b4",
+      "offset": 338136160,
+      "size": 876993,
+      "md5": "cb80f33994874fd6407447f44b7fd07a",
       "flags": 0
     },
     {
       "index": 20092,
       "path": "lang/ja.json",
-      "offset": 338864624,
-      "size": 934723,
-      "md5": "4676f09a0f1f2e92e7705d4ea4a03888",
+      "offset": 339013168,
+      "size": 961218,
+      "md5": "ce5b619fe1c25a1528f94985ef1f1060",
       "flags": 0
     },
     {
       "index": 20093,
       "path": "lang/ko.json",
-      "offset": 339799360,
-      "size": 901954,
-      "md5": "b0ed853484883f72281a25fe7bacaac1",
+      "offset": 339974400,
+      "size": 927898,
+      "md5": "e9a9492eeab37e5e7f0e6a2f405915f1",
       "flags": 0
     },
     {
       "index": 20094,
       "path": "lang/pl.json",
-      "offset": 340701328,
-      "size": 870140,
-      "md5": "2f542b1c67fa09b87004f2ed90ceab69",
+      "offset": 340902304,
+      "size": 895834,
+      "md5": "dc786581f20094aa42676fc1444be78b",
       "flags": 0
     },
     {
       "index": 20095,
       "path": "lang/pt-BR.json",
-      "offset": 341571472,
-      "size": 862239,
-      "md5": "b97dca881a34b9ef882de838d9b25ca0",
+      "offset": 341798144,
+      "size": 887830,
+      "md5": "648a0cab72792a02f10f26f713523065",
       "flags": 0
     },
     {
       "index": 20096,
       "path": "lang/ru.json",
-      "offset": 342433712,
-      "size": 1159757,
-      "md5": "0539a80382ffab082af41a4d6a61f243",
+      "offset": 342685984,
+      "size": 1188189,
+      "md5": "32b7946e444ee41cc306581bbe16edf5",
       "flags": 0
     },
     {
       "index": 20097,
       "path": "lang/th.json",
-      "offset": 343593472,
-      "size": 1407278,
-      "md5": "fa4230e7081791ed951a97ece26bfe28",
+      "offset": 343874176,
+      "size": 1438201,
+      "md5": "b8de8fab7691bdce1a104cd936752eb1",
       "flags": 0
     },
     {
       "index": 20098,
       "path": "lang/tr.json",
-      "offset": 345000752,
-      "size": 859409,
-      "md5": "4b761ef30341cf56d2b79d504dda751d",
+      "offset": 345312384,
+      "size": 885040,
+      "md5": "327e66cbe9a2bf3b836e357ab54708a2",
       "flags": 0
     },
     {
       "index": 20099,
       "path": "lang/vi.json",
-      "offset": 345860176,
-      "size": 927763,
-      "md5": "050ad6bb28fedb0d632db4bead6d9e5c",
+      "offset": 346197424,
+      "size": 953797,
+      "md5": "7ad28b7468fd55c03b4345904ba04371",
       "flags": 0
     },
     {
       "index": 20100,
       "path": "lang/zh-CN.json",
-      "offset": 346787952,
-      "size": 804496,
-      "md5": "77300ac630b0f6c30b0a64ea03a54e74",
+      "offset": 347151232,
+      "size": 829351,
+      "md5": "22c7dfd258381124a544bb9aef9fa32e",
       "flags": 0
     },
     {
       "index": 20101,
       "path": "lang/zh-TW.json",
-      "offset": 347592448,
-      "size": 804529,
-      "md5": "f6f0a2fe64187a87da609b9e5ac20ef0",
+      "offset": 347980592,
+      "size": 829384,
+      "md5": "13ac3514c87ebadbaf1911fa5e9aa608",
       "flags": 0
     },
     {
       "index": 20102,
       "path": "project.binary",
-      "offset": 358361728,
+      "offset": 360024800,
       "size": 1933,
       "md5": "87afbefc87147a6e07cf18248a103cd8",
       "flags": 0
@@ -160835,9 +160835,9 @@
     {
       "index": 20103,
       "path": "steam/itemdefs.json",
-      "offset": 348554464,
-      "size": 9175841,
-      "md5": "7f47400d2dac5e682a3ad989f040c41b",
+      "offset": 348809984,
+      "size": 10420005,
+      "md5": "7e6995ae42459de85628977e47ece0c2",
       "flags": 0
     }
   ]

@@ -2638,14 +2638,14 @@ func refresh() -> void :
 	if endless:
 
 		var en: int = int(st["endless"])
-		_zone.text = L.t("uber_endless") if EndlessData.is_uber(en) else L.t("endless")
+		_zone.text = UITheme.endless_name(en)
 		_zone.add_theme_color_override("font_color", UITheme.endless_col(en))
 		_wave.text = L.t("endless_done", [en]) if cleared else L.t("endless_wave", [en, wave, waves])
 		_stage.text = "E-%d" % en
 		_inf.visible = not sim.endless_mods().is_empty()
 
 		var e_tips: Array = [L.t("endless_stage", [en]), L.t("endless_mods_tip")]
-		for m3: String in sim.endless_mods():
+		for m3: String in sim.endless_mods() + sim.abyss_mods():
 			e_tips.append("%s: %s" % [L.t("trait_" + m3), L.t("trait_%s_tip" % m3)])
 		if sim.endless_curse() != "":
 			e_tips.append("%s: %s" % [L.t("curse_" + sim.endless_curse()), L.t("curse_tip", [_curse_text(sim)])])
@@ -2660,8 +2660,11 @@ func refresh() -> void :
 		var wave_we: float = UITheme.font_body.get_string_size(_wave.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
 		var mod_names: Array = []
 		var mod_tips: Array = []
-		for m2: String in sim.endless_mods():
-			mod_names.append(L.t("trait_" + m2))
+		var am: Array = sim.abyss_mods()
+		for m2: String in sim.endless_mods() + am:
+
+			if am.is_empty() or am.has(m2):
+				mod_names.append(L.t("trait_" + m2))
 			mod_tips.append("%s: %s" % [L.t("trait_" + m2), L.t("trait_%s_tip" % m2)])
 		if sim.endless_curse() != "":
 
@@ -2888,7 +2891,12 @@ func refresh() -> void :
 		_boss_name.text = "%s  ·  %s  ·  %s" % [tag, top_name, L.t("lvl_short", [int(top["lvl"])])]
 		_boss_name.add_theme_color_override("font_color", UITheme.GOLD if top_rank == 3 and not top.get("cb", false) else bar_col.lightened(0.35))
 		_boss_bar.fill = bar_col
-		_boss_bar.set_value(float(top["hp"]) / float(top["mhp"]), "%s / %s" % [L.short(int(top["hp"])), L.short(int(top["mhp"]))])
+		if int(top.get("sl", 0)) > 0:
+
+			_boss_bar.fill = Actor.SHIELD_COL.darkened(0.35)
+			_boss_bar.set_value(float(top.get("sv", 0)) / float(EndlessData.SH_LAYER), L.t("abyss_shield_bar", [L.num(int(top["sl"])), L.short(EndlessData.SH_LAYER)]))
+		else:
+			_boss_bar.set_value(float(top["hp"]) / float(top["mhp"]), "%s / %s" % [L.short(int(top["hp"])), L.short(int(top["mhp"]))])
 
 	var aegis: bool = top_rank > 0 and int(top.get("ssh", 0)) > 0
 	_aegis_bar.visible = aegis

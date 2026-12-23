@@ -344,7 +344,7 @@ func calculate(raw: Dictionary) -> Dictionary:
 		if not Defs.STATUS.has(sid): b.calc.status.erase(sid)
 		else: b.calc.status[sid] = mini(int(b.calc.status[sid]), sim.status_max(sid))
 	sim = fresh(b, 73487)
-	var out = {"version":"1.24.0","gameVersion":Defs.BUILD,"stats":sim.hs,"skills":[],"pet":[],"options":available,"unarmed":not b.g.has("weapon")}
+	var out = {"version":"1.25.0","gameVersion":Defs.BUILD,"stats":sim.hs,"skills":[],"pet":[],"options":available,"unarmed":not b.g.has("weapon")}
 	for i in 4:
 		out.skills.append(run_cast(b,i) if b.sk[i] != null else null)
 	out.auras = []

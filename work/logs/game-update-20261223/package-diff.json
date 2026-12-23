@@ -1,0 +1,296 @@
+{
+  "sha256": "ccc67bd4e3d68bdf3f0772755a8055db68a15011a12e083b8bc7d86d5022f21d",
+  "oldCount": 20104,
+  "newCount": 20104,
+  "changes": [
+    {
+      "index": 9933,
+      "path": ".godot/uid_cache.bin",
+      "offset": 359477536,
+      "size": 547201,
+      "md5": "97261a618b2fc370007c7ed4fbf79db3",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19884,
+      "path": "core/defs.gdc",
+      "offset": 329624688,
+      "size": 39572,
+      "md5": "8cc1f15cbdc4a28657215bae4c11b17f",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19890,
+      "path": "core/endless_data.gdc",
+      "offset": 329697328,
+      "size": 6591,
+      "md5": "b32b182f5b29b89754bed70adc663436",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19892,
+      "path": "core/forge_data.gdc",
+      "offset": 329703920,
+      "size": 19385,
+      "md5": "293bf753199379934fd5488544e16bc9",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19920,
+      "path": "core/sim.gdc",
+      "offset": 330505968,
+      "size": 386547,
+      "md5": "5118513935360245df22c3b2a9334b30",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19934,
+      "path": "game/actor.gdc",
+      "offset": 331547280,
+      "size": 30418,
+      "md5": "4b10ee2b4b34b062f29222eed2a64981",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19960,
+      "path": "game/guide_data.gdc",
+      "offset": 331784240,
+      "size": 37337,
+      "md5": "38ed43ddccc71be78686b693391dbe81",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19966,
+      "path": "game/hud.gdc",
+      "offset": 331851600,
+      "size": 117497,
+      "md5": "40e2c26060a90b11f99cfdddff4ce905",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19968,
+      "path": "game/i18n.gdc",
+      "offset": 331969104,
+      "size": 127650,
+      "md5": "cc03ddd9efbe7c59b135cb9107ffe560",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19978,
+      "path": "game/loot_filter_view.gdc",
+      "offset": 332136912,
+      "size": 33491,
+      "md5": "e402ccc33e58d13a5b5d2ad6e6817e42",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 19987,
+      "path": "game/menu.gdc",
+      "offset": 332321456,
+      "size": 642942,
+      "md5": "518d8106ce3977413df825732f489890",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20001,
+      "path": "game/patch_notes.gdc",
+      "offset": 333008784,
+      "size": 12679,
+      "md5": "64f330f3490f113dd95ad52bfca7ce71",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20051,
+      "path": "game/stage_map.gdc",
+      "offset": 333340176,
+      "size": 51384,
+      "md5": "a2980f71e78acaf824e1a4cf250cbad1",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20075,
+      "path": "game/ui_theme.gdc",
+      "offset": 333599920,
+      "size": 32507,
+      "md5": "8948852402da7dd36c8a3241343c85cb",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20079,
+      "path": "game/world.gdc",
+      "offset": 333636864,
+      "size": 180613,
+      "md5": "cfaf3a329acc1eb88e77da4aace7cc4f",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20086,
+      "path": "lang/de.json",
+      "offset": 333828688,
+      "size": 900515,
+      "md5": "88a883aa400eefd10b0bdd7efe038e0c",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20087,
+      "path": "lang/en_src.json",
+      "offset": 334729216,
+      "size": 671726,
+      "md5": "a8e8df3047056a7734ee6f74891f44a8",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20088,
+      "path": "lang/es-419.json",
+      "offset": 335400944,
+      "size": 905063,
+      "md5": "39697e428fb772617f9d0780bcecb2c0",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20089,
+      "path": "lang/es.json",
+      "offset": 336306016,
+      "size": 904922,
+      "md5": "53140e3c69af16e922acd8ba076aca4a",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20090,
+      "path": "lang/fr.json",
+      "offset": 337210944,
+      "size": 925206,
+      "md5": "3fcd0fb771607170ce03aff6df230511",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20091,
+      "path": "lang/id.json",
+      "offset": 338136160,
+      "size": 876993,
+      "md5": "cb80f33994874fd6407447f44b7fd07a",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20092,
+      "path": "lang/ja.json",
+      "offset": 339013168,
+      "size": 961218,
+      "md5": "ce5b619fe1c25a1528f94985ef1f1060",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20093,
+      "path": "lang/ko.json",
+      "offset": 339974400,
+      "size": 927898,
+      "md5": "e9a9492eeab37e5e7f0e6a2f405915f1",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20094,
+      "path": "lang/pl.json",
+      "offset": 340902304,
+      "size": 895834,
+      "md5": "dc786581f20094aa42676fc1444be78b",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20095,
+      "path": "lang/pt-BR.json",
+      "offset": 341798144,
+      "size": 887830,
+      "md5": "648a0cab72792a02f10f26f713523065",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20096,
+      "path": "lang/ru.json",
+      "offset": 342685984,
+      "size": 1188189,
+      "md5": "32b7946e444ee41cc306581bbe16edf5",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20097,
+      "path": "lang/th.json",
+      "offset": 343874176,
+      "size": 1438201,
+      "md5": "b8de8fab7691bdce1a104cd936752eb1",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20098,
+      "path": "lang/tr.json",
+      "offset": 345312384,
+      "size": 885040,
+      "md5": "327e66cbe9a2bf3b836e357ab54708a2",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20099,
+      "path": "lang/vi.json",
+      "offset": 346197424,
+      "size": 953797,
+      "md5": "7ad28b7468fd55c03b4345904ba04371",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20100,
+      "path": "lang/zh-CN.json",
+      "offset": 347151232,
+      "size": 829351,
+      "md5": "22c7dfd258381124a544bb9aef9fa32e",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20101,
+      "path": "lang/zh-TW.json",
+      "offset": 347980592,
+      "size": 829384,
+      "md5": "13ac3514c87ebadbaf1911fa5e9aa608",
+      "flags": 0,
+      "change": "changed"
+    },
+    {
+      "index": 20103,
+      "path": "steam/itemdefs.json",
+      "offset": 348809984,
+      "size": 10420005,
+      "md5": "7e6995ae42459de85628977e47ece0c2",
+      "flags": 0,
+      "change": "changed"
+    }
+  ],
+  "removed": []
+}

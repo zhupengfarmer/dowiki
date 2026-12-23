@@ -171,9 +171,9 @@ const T_OPTIONAL: = {"pot_acc": TYPE_INT, "tr_acc": TYPE_INT, "hrun": TYPE_BOOL,
 
 const ENEMY_KEYS: Array[String] = ["t", "boss", "mini", "elite", "lvl", "hp", "mhp", "dmg", "dmin", "dmax", "armor", "mres", "aspd", "ch", "ab", "cds", 
 	"lock", "ph", "bf", "dist", "lane", "size", "sp", "ranged", "dt", "mvp", "crit", "critdmg", "dodge", "xp", "big", "cor", "cb", "tr", "dead", "rev", 
-	"fx", "chan", "ten", "ts", "ten_t", "lsw", "mv", "wait", "lc"]
+	"fx", "chan", "ten", "ts", "ten_t", "lsw", "mv", "wait", "lc", "sm", "sl", "sv"]
 const ROSTER_KEYS: Array[String] = ["t", "boss", "mini", "elite", "lvl", "mhp", "dmg", "dmin", "dmax", "armor", "mres", "aspd", "size", "sp", "ranged", 
-	"dt", "mvp", "crit", "critdmg", "dodge", "xp", "big", "cor", "cb", "tr"]
+	"dt", "mvp", "crit", "critdmg", "dodge", "xp", "big", "cor", "cb", "tr", "sm"]
 
 
 
@@ -1319,6 +1319,15 @@ func set_transient(t: Variant) -> bool:
 		var gone: bool = own.get("dead", false)
 		out["hp"] = 0 if gone else mini(int(e["hp"]), int(own["mhp"]))
 
+		var o_sm: int = int(own.get("sm", 0))
+		out["sm"] = o_sm
+		if o_sm > 0 and not gone and typeof(e.get("sl")) == TYPE_INT and typeof(e.get("sv")) == TYPE_INT:
+			out["sl"] = clampi(int(e["sl"]), 0, o_sm)
+			out["sv"] = clampi(int(e["sv"]), 1, EndlessData.SH_LAYER) if int(out["sl"]) > 0 else 0
+		else:
+			out["sl"] = 0 if gone or o_sm <= 0 else o_sm
+			out["sv"] = EndlessData.SH_LAYER if int(out["sl"]) > 0 else 0
+
 		for k: String in out.keys():
 			if not (k in ENEMY_KEYS):
 				out.erase(k)
@@ -1477,6 +1486,8 @@ func seal_parts() -> Dictionary:
 	var en: = 0
 	for e: Dictionary in st["enemies"]:
 		en = (en * 33 + int(e["hp"]) + int(e["mhp"]) * 5 + int(e.get("lvl", 0)) * 3) & 281474976710655
+		if int(e.get("sm", 0)) > 0:
+			en = (en * 33 + int(e.get("sl", 0)) * 7 + int(e.get("sv", 0)) % 1000000007) & 281474976710655
 	return {"hp": int(h["hp"]), "mana": int(st.get("mana", 0)), "potions": int(st.get("potions", 0)), "gold": int(h["gold"]), 
 		"xp": int(h["xp"]), "lvl": int(h["lvl"]), "plvl": int(h.get("plvl", 0)), "stats": hs.hash(), 
 		"elixir": str(st.get("elixir", {})).hash(), "enemies": en}
@@ -1534,6 +1545,8 @@ func seal() -> int:
 	x += int(st.get("elixir", {}).get("t", 0)) * 11 + str(st.get("elixir", {}).get("id", "")).hash()
 	for e: Dictionary in st["enemies"]:
 		x = (x * 33 + int(e["hp"]) + int(e["mhp"]) * 5 + int(e.get("lvl", 0)) * 3) & 281474976710655
+		if int(e.get("sm", 0)) > 0:
+			x = (x * 33 + int(e.get("sl", 0)) * 7 + int(e.get("sv", 0)) % 1000000007) & 281474976710655
 	return x
 
 
@@ -2204,8 +2217,9 @@ func _t_legal(t: Dictionary, mine: Array) -> bool:
 	for aid: String in t["cd"]:
 		if int(t["cd"][aid]) < 0 or int(t["cd"][aid]) > (int(Defs.ABILITIES[aid]["cd"]) + 600000) * 100:
 			return _tno("legal6")
+
 	if int(t["gcd"]) > Defs.GLOBAL_COOLDOWN_MS + Defs.TICK_MS or int(t["lock"]) > 60000 or int(t["pot_cd"]) > 6000 or int(t["pot_cd"]) < -1\
-	or int(t["pot_hot"]) < 0 or int(t["pot_hot"]) > 600 or int(t["pot_tick"]) < 0 or int(t["pot_tick"]) > max_hp\
+	or int(t["pot_hot"]) < 0 or int(t["pot_hot"]) > 600 or int(t["pot_tick"]) < 0 or int(t["pot_tick"]) > max_hp * 4\
 	or int(t["h_ch"]) < 0 or int(t["h_ch"]) > int(hs["atk_need"]) * 2 + 2000000 or int(t["shield"]) < 0:
 		return _tno("legal7")
 	for k: String in t["tc"]:
@@ -4621,7 +4635,7 @@ func _rdo(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 				events.append({"e": "gold", "i": enemies.find(e), "n": pile})
 		"cull":
 
-			if e != null and int(e["hp"]) > 0 and not e["boss"] and not e.get("mini", false) and int(e["hp"]) * 100 < int(e["mhp"]) * int(a[1]):
+			if e != null and int(e["hp"]) > 0 and not e["boss"] and not e.get("mini", false) and int(e.get("sl", 0)) <= 0 and int(e["hp"]) * 100 < int(e["mhp"]) * int(a[1]):
 				e["hp"] = 0
 				events.append({"e": "exec", "i": enemies.find(e)})
 		"cleanse":
@@ -4762,7 +4776,7 @@ func _rdo(a: Array, r: Dictionary, id: String, ctx: Dictionary) -> void :
 		"potion":
 			st["potions"] = mini(max_potions(), int(st["potions"]) + int(a[1]) / 10000)
 		"kill":
-			if e != null and int(e["hp"]) > 0 and not e["boss"] and not e.get("mini", false):
+			if e != null and int(e["hp"]) > 0 and not e["boss"] and not e.get("mini", false) and int(e.get("sl", 0)) <= 0:
 				e["hp"] = 0
 		"knock":
 			if e != null:
@@ -9000,6 +9014,10 @@ func _make_enemy(type: String, lvl: int, _index: int, _row: int = 0, elite: bool
 			aspd = Sim.mulq(aspd, int(tr.get("aspd", 100)), 100)
 			move = Sim.mulq(move, int(tr.get("move", 100)), 100)
 		hp = mini(hp, EndlessData.HP_CAP)
+	var sh_n: = 0
+	if is_endless() and not endless_weak:
+
+		sh_n = EndlessData.shield_layers(int(st["endless"]), "boss" if lead == 2 else ("mini" if lead == 1 else ("elite" if elite else "normal")))
 	var ab: Array = _extra_abil(d, lead, elite, lvl, _index, _row)
 	return {
 		"t": type, "boss": lead == 2, "mini": lead == 1, "elite": elite, "lvl": lvl, "hp": hp, "mhp": hp, 
@@ -9008,6 +9026,7 @@ func _make_enemy(type: String, lvl: int, _index: int, _row: int = 0, elite: bool
 		"dist": Defs.SPAWN_DIST, "lane": 0, "size": int(d["size"]) * (11 if elite else 10) / 10, "sp": int(d["sp"]), 
 		"ranged": bool(d["ranged"]), "dt": str(d["dt"]), "mvp": move, "crit": int(d["crit_bp"]), "critdmg": int(d["critdmg_bp"]), 
 		"dodge": int(d["dodge_bp"]), "xp": xp, "big": false, "cor": corrupted(), 
+		"sm": sh_n, "sl": sh_n, "sv": EndlessData.SH_LAYER if sh_n > 0 else 0, 
 	}
 
 
@@ -10099,7 +10118,7 @@ func _hero_hit(idx: int, g: Dictionary, ctx: Dictionary) -> Array:
 	if int(e["hp"]) > 0 and not fx.is_empty():
 		_react(e, idx, type, ctx)
 	_hit_effects(e, g, ctx, hc)
-	if g.has("exec") and int(e["hp"]) > 0 and not e["boss"] and not e.get("mini", false)\
+	if g.has("exec") and int(e["hp"]) > 0 and not e["boss"] and not e.get("mini", false) and int(e.get("sl", 0)) <= 0\
 	and int(e["hp"]) * 100 < int(e["mhp"]) * (int(g["exec"][0]) + int(g["exec"][1]) * int(ctx.get("spent", 0))):
 		e["hp"] = 0
 		events.append({"e": "exec", "i": idx})
@@ -10218,6 +10237,8 @@ func _enemy_take(e: Dictionary, d: int, type: String) -> int:
 		d = maxi(1, Sim.mulq(d, (100 - int(wtr["ward_pct"])), 100))
 	if e.has("stk"):
 		d = maxi(1, Sim.mulq(d, int(e["stk"]), 10000))
+	if int(e.get("sl", 0)) > 0:
+		return _abyss_shield_take(e, d)
 	if int(e.get("ssh", 0)) > 0:
 
 		e["ssh"] = maxi(0, int(e["ssh"]) - d)
@@ -10231,6 +10252,35 @@ func _enemy_take(e: Dictionary, d: int, type: String) -> int:
 	return d
 
 
+
+
+
+
+func _abyss_shield_take(e: Dictionary, d: int) -> int:
+	var sl: int = int(e["sl"])
+	var sv: int = int(e.get("sv", EndlessData.SH_LAYER))
+	if d < sv:
+		e["sv"] = sv - d
+		return d
+	var rest: int = d - sv
+	var broke: int = 1
+	sl -= 1
+	if sl > 0 and rest > 0:
+		var more: int = mini(sl, rest / EndlessData.SH_LAYER)
+		broke += more
+		sl -= more
+		rest -= more * EndlessData.SH_LAYER
+	if sl > 0:
+		e["sl"] = sl
+		e["sv"] = maxi(1, EndlessData.SH_LAYER - rest)
+		rest = 0
+	else:
+		e["sl"] = 0
+		e["sv"] = 0
+	events.append({"e": "shb", "i": st["enemies"].find(e), "n": broke, "l": sl})
+	if rest > 0:
+		e["hp"] = int(e["hp"]) - rest
+	return d
 
 
 static var det_hits: = false
@@ -10305,6 +10355,8 @@ func _apply_status(e: Dictionary, sid: String, stacks: int, lv: int) -> void :
 		potency += int(tpot[sid][0])
 		dur = dur * (10000 + int(tpot[sid][1])) / 10000 + int(tpot[sid][2])
 	if (kind == "cc" or kind == "slow" or kind == "root") and str(e.get("tr", "")) == "u_unstop":
+		return
+	if (kind == "cc" or kind == "root") and int(e.get("sl", 0)) > 0 and _amod("a_unstop"):
 		return
 	if kind == "cc" or kind == "slow" or kind == "root":
 
@@ -11890,6 +11942,8 @@ func _enemy_dmg(e: Dictionary) -> int:
 	var rtr: Dictionary = _trait_with(e, "rage_at")
 	if not rtr.is_empty() and int(e["hp"]) * 100 < int(e["mhp"]) * int(rtr["rage_at"]):
 		d = Sim.mulq(d, int(rtr["rage_dmg"]), 100)
+	if int(e.get("sl", 0)) > 0:
+		d = Sim.mulq(d, EndlessData.SH_DMG_PCT, 100)
 	return d
 
 
@@ -11980,7 +12034,7 @@ func _enemy_hit(i: int, e: Dictionary, pm: int, type: String, can_crit: bool, ba
 	if bfv("invuln") > 0:
 		events.append({"e": "miss", "i": i, "k": "block"})
 		return false
-	if direct:
+	if direct and not _amod("a_sure"):
 		var dodge: int = cur_dodge()
 		if dodge > 0 and rng.chance_bp(dodge):
 			events.append({"e": "miss", "i": i, "k": "dodge"})
@@ -12011,9 +12065,21 @@ func _enemy_hit(i: int, e: Dictionary, pm: int, type: String, can_crit: bool, ba
 	if int(hs.get("bigdr_bp", 0)) > 0 and big(e):
 		d = maxi(1, Sim.mulq(d, (10000 - int(hs.get("bigdr_bp", 0))), 10000))
 		pre_bp = Sim.mulq(pre_bp, (10000 - int(hs.get("bigdr_bp", 0))), 10000)
-	_pierce = str(e.get("tr", "")) == "u_pierce"
+	_pierce = str(e.get("tr", "")) == "u_pierce" or _amod("a_pierce")
 	var dealt: int = _hero_take(d, type, int(e["lvl"]), -1, pre_bp)
 	_pierce = false
+	if dealt > 0 and int(st["hero"]["hp"]) > 0 and _amod("a_crush"):
+
+		var cr: int = maxi(1, int(hs["max_hp"]) / 10000 * EndlessData.A_CRUSH_BP + int(hs["max_hp"]) % 10000 * EndlessData.A_CRUSH_BP / 10000)
+		if cr >= int(st["hero"]["hp"]) and bfv("nodeath") > 0:
+			cr = int(st["hero"]["hp"]) - 1
+		if st.get("beast", false):
+			cr = 0
+		st["hero"]["hp"] = int(st["hero"]["hp"]) - cr
+		dealt += cr
+	if dealt > 0 and int(st["hero"]["hp"]) > 0 and _amod("a_venom"):
+		for _vi in EndlessData.A_VENOM_STACKS:
+			_hero_status("e_poison", e)
 	if dealt > 0 and str(e.get("tr", "")) == "u_prism" and int(st["hero"]["hp"]) > 0:
 
 		for psid: String in ["e_burn", "e_chill", "e_poison"]:
@@ -12665,6 +12731,21 @@ func endless_curse() -> String:
 
 func endless_mods() -> Array:
 	return EndlessData.mods(int(st.get("endless", 0))) if is_endless() else []
+
+
+
+var _am_n: = -1
+var _am: Array = []
+func abyss_mods() -> Array:
+	var n: int = int(st.get("endless", 0)) if is_endless() else 0
+	if n != _am_n:
+		_am_n = n
+		_am = EndlessData.abyss_mods(n)
+	return _am
+
+
+func _amod(k: String) -> bool:
+	return int(st.get("endless", 0)) >= EndlessData.ABYSS_FROM and is_endless() and abyss_mods().has(k)
 
 
 func _endless_set(n: int) -> void :

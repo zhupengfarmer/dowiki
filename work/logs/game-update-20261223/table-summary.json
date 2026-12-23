@@ -1,0 +1,780 @@
+[
+  {
+    "file": "endless_data",
+    "table": "SH_KIND",
+    "id": "normal",
+    "after": "1"
+  },
+  {
+    "file": "endless_data",
+    "table": "SH_KIND",
+    "id": "elite",
+    "after": "3"
+  },
+  {
+    "file": "endless_data",
+    "table": "SH_KIND",
+    "id": "mini",
+    "after": "6"
+  },
+  {
+    "file": "endless_data",
+    "table": "SH_KIND",
+    "id": "boss",
+    "after": "12"
+  },
+  {
+    "file": "endless_data",
+    "table": "ABYSS_MODS",
+    "after": "[\"a_pierce\",\"a_sure\",\"a_venom\",\"a_crush\",\"a_unstop\"]"
+  },
+  {
+    "file": "endless_data",
+    "table": "ABYSS_MODS_AT",
+    "after": "[[6001,1],[7000,2],[8500,3],[10000,4],[11000,5]]"
+  },
+  {
+    "file": "forge_data",
+    "table": "UPRINT_STEPS",
+    "before": "[4000,4500,5000,5500,6000]",
+    "after": "[4000,4500,5000,5500,6000,6500,7000,7500,8000,8500,9000,9500,10000,10500,11000,11500,12000]"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_helm_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"helm\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_shoulders_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"shoulders\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_chest_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"chest\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_gloves_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"gloves\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_belt_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"belt\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_pants_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"pants\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_boots_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"boots\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_necklace_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"necklace\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_ring_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"ring\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_6500",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":6500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_7000",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":7000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_7500",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":7500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_8000",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":8000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_8500",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":8500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_9000",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":9000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_9500",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":9500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_10000",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":10000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_10500",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":10500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_11000",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":11000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_11500",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":11500,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCHES",
+    "id": "urp_weapon_12000",
+    "after": "{\"mat\":\"\",\"urp\":\"weapon\",\"b\":12000,\"rar\":5,\"ult\":true,\"uber\":true,\"print\":true,\"lvl\":1}"
+  },
+  {
+    "file": "forge_data",
+    "table": "POUCH_ORDER",
+    "before": "[\"small_500\",\"small_1000\",\"small_5000\",\"flame_3\",\"flame_6\",\"flame_9\",\"flame_15\",\"gold_25k\",\"gold_100k\",\"gold_5",
+    "after": "[\"small_500\",\"small_1000\",\"small_5000\",\"flame_3\",\"flame_6\",\"flame_9\",\"flame_15\",\"gold_25k\",\"gold_100k\",\"gold_500k\",\"gold_1m\",\"pet_5\",\"pet_10\",\"cube_2\",\"cube_5\","
+  },
+  {
+    "file": "sim",
+    "table": "ENEMY_KEYS",
+    "before": "[\"t\",\"boss\",\"mini\",\"elite\",\"lvl\",\"hp\",\"mhp\",\"dmg\",\"dmin\",\"dmax\",\"armor\",\"mres\",\"aspd\",\"ch\",\"ab\",\"cds\",\"lock\",\"",
+    "after": "[\"t\",\"boss\",\"mini\",\"elite\",\"lvl\",\"hp\",\"mhp\",\"dmg\",\"dmin\",\"dmax\",\"armor\",\"mres\",\"aspd\",\"ch\",\"ab\",\"cds\",\"lock\",\"ph\",\"bf\",\"dist\",\"lane\",\"size\",\"sp\",\"ranged\",\"dt\",\""
+  },
+  {
+    "file": "sim",
+    "table": "ROSTER_KEYS",
+    "before": "[\"t\",\"boss\",\"mini\",\"elite\",\"lvl\",\"mhp\",\"dmg\",\"dmin\",\"dmax\",\"armor\",\"mres\",\"aspd\",\"size\",\"sp\",\"ranged\",\"dt\",\"mv",
+    "after": "[\"t\",\"boss\",\"mini\",\"elite\",\"lvl\",\"mhp\",\"dmg\",\"dmin\",\"dmax\",\"armor\",\"mres\",\"aspd\",\"size\",\"sp\",\"ranged\",\"dt\",\"mvp\",\"crit\",\"critdmg\",\"dodge\",\"xp\",\"big\",\"cor\",\"cb\","
+  }
+]

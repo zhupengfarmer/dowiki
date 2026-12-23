@@ -5,7 +5,24 @@
 class_name EndlessData
 extends RefCounted
 
-const MAX: = 6000
+const MAX: = 12000
+
+
+
+
+const ABYSS_FROM: = 6001
+const OLD6_MAX: = 6000
+const SH_LAYER: = 1000000000000000
+const SH_START: = 5.0
+const SH_GROW: = 0.0011
+const SH_KIND: = {"normal": 1, "elite": 3, "mini": 6, "boss": 12}
+const SH_DMG_PCT: = 130
+const ABYSS_DMG_GROW: = 1
+
+const ABYSS_MODS: Array[String] = ["a_pierce", "a_sure", "a_venom", "a_crush", "a_unstop"]
+const ABYSS_MODS_AT: Array = [[6001, 1], [7000, 2], [8500, 3], [10000, 4], [11000, 5]]
+const A_VENOM_STACKS: = 2
+const A_CRUSH_BP: = 150
 
 
 
@@ -60,6 +77,7 @@ const DQ_BP: = 50
 
 
 static func dq_bonus_bp(n: int) -> int:
+	n = mini(n, OLD6_MAX)
 	return 0 if n < DQ_FROM else ((n - DQ_FROM) / DQ_STEP + 1) * DQ_BP
 
 
@@ -123,7 +141,7 @@ static func curse_mods(c: String, n: int) -> Array:
 
 
 static func bonus_mult_pct(n: int) -> int:
-	return 100 + BONUS_STEP_PCT * (clampi(n, 0, MAX) / 100)
+	return 100 + BONUS_STEP_PCT * (clampi(n, 0, OLD6_MAX) / 100)
 
 
 
@@ -158,7 +176,7 @@ static func hp_pct(n: int) -> int:
 	var v: float = float(HP_START) * pow(1.0 + HP_GROW_PM / 1000.0, float(mini(k, LATE_FROM) - 1))
 	if k > LATE_FROM:
 		v *= pow(1.0 + HP_LATE_PM / 10000.0, float(k - LATE_FROM))
-	v *= _uber_mult(n, UBER_HP_PCT, UBER_HP_GROW)
+	v *= _uber_mult(mini(n, OLD6_MAX), UBER_HP_PCT, UBER_HP_GROW)
 	return int(round(v))
 
 
@@ -193,7 +211,47 @@ static func dmg_pct(n: int) -> int:
 
 	if k < DMG_SOFT_UNTIL:
 		v *= float(DMG_SOFT_PCT) / 100.0
-	return int(round(minf(v, dmg_cap_pct(k)) * _uber_mult(n, UBER_DMG_PCT, UBER_DMG_GROW)))
+	return int(round(minf(v, dmg_cap_pct(k)) * _uber_mult(mini(n, OLD6_MAX), UBER_DMG_PCT, UBER_DMG_GROW) * _abyss_dmg(n)))
+
+
+
+static func _abyss_dmg(n: int) -> float:
+	if n < ABYSS_FROM:
+		return 1.0
+	return pow(1.0 + ABYSS_DMG_GROW / 10000.0, float(mini(n, MAX) - OLD6_MAX))
+
+
+static func is_abyss(n: int) -> bool:
+	return n >= ABYSS_FROM
+
+
+
+static func shield_layers(n: int, kind: String) -> int:
+	if n < ABYSS_FROM:
+		return 0
+	var base: float = SH_START * pow(1.0 + SH_GROW, float(mini(n, MAX) - ABYSS_FROM))
+	return maxi(1, int(round(base))) * int(SH_KIND.get(kind, 1))
+
+
+static func abyss_mod_count(n: int) -> int:
+	var k: = 0
+	for m: Array in ABYSS_MODS_AT:
+		if n >= int(m[0]):
+			k = int(m[1])
+	return k
+
+
+static func abyss_mods(n: int) -> Array:
+	if n < ABYSS_FROM:
+		return []
+	var r: = DRng.new(Sim.mix32(n * 15485863 + 32452843))
+	var pool: Array = ABYSS_MODS.duplicate()
+	var out: Array = []
+	for i in mini(abyss_mod_count(n), pool.size()):
+		var j: int = r.range_i(0, pool.size() - 1)
+		out.append(pool[j])
+		pool.remove_at(j)
+	return out
 
 
 

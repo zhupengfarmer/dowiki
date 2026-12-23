@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=require('./env.cjs').setup();
 const input=process.argv[2]||'F:/steam/steamapps/common/Dungekon Online/DungekonOnline.pck';
-const log=path.join(root,'work/logs/game-update-current');fs.mkdirSync(log,{recursive:true});
+const log=path.resolve(root,process.env.DOWIKI_UPDATE_LOG||'work/logs/game-update-current');fs.mkdirSync(log,{recursive:true});
 if(!fs.realpathSync(log).toLowerCase().startsWith('e:\\codex\\'))throw Error('Storage boundary');
 const data=fs.readFileSync(input),sha=(b,a='sha256')=>crypto.createHash(a).update(b).digest('hex');
 if(data.toString('ascii',0,4)!=='GDPC'||data.readUInt32LE(4)!==3)throw Error('Unsupported PCK');

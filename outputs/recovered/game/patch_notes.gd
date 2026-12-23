@@ -11,6 +11,20 @@ extends RefCounted
 
 const PATCHES: Array = [
 	{
+		"ver": "0.53.182", 
+		"head": "The Abyss", 
+		"art": "ui/splash/elementalist", 
+		"cards": [
+			{"cat": "new", "img": "icons/ui/crown", "title": "The Abyss", "lines": [
+				"Endless now goes up to Endless-12000. From Endless-6001 on you enter the Abyss and everything glows turquoise.", 
+				"Every Abyss monster carries shield layers in front of its life, each one holds 1 Qa of damage. Big hits break several at once, and elites, mini-bosses and bosses carry many more.", 
+			]}, 
+			{"cat": "fix", "img": "icons/ui/dock_npc", "title": "Fixes", "lines": [
+				"Auto Craft now only stops when one of the values you picked reaches its target tier. A T1 on another value no longer stops it.", 
+			]}, 
+		]
+	}, 
+	{
 		"ver": "0.53.181", 
 		"head": "Uber Endless", 
 		"art": "ui/splash/elementalist", 

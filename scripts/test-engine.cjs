@@ -4,6 +4,7 @@ const {setup}=require('./env.cjs'),root=setup(),children=require('./track-childr
 const {createPlannerService}=require('../outputs/攻略站统计服务/planner-service.cjs');
 (async()=>{
  const proofPath=path.join(root,'work/deps/planner-engine/provenance.json');if(fs.existsSync(proofPath)&&JSON.parse(fs.readFileSync(proofPath)).gameVersion==='0.53.181'){await require('./test-planner-0181.cjs')();}
+ if(fs.existsSync(proofPath)&&JSON.parse(fs.readFileSync(proofPath)).gameVersion==='0.53.182')await require('./test-planner-0182.cjs')();
  process.env.PLANNER_GODOT||='E:/codex/workspace/地下城/work/deps/godot-4.6.2/Godot_v4.6.2-stable_win64_console.exe';
  const tests=path.join(root,'work/tests');fs.mkdirSync(tests,{recursive:true});const temp=fs.mkdtempSync(path.join(tests,'git-engine-'));
  const engine=path.join(root,'work/deps/planner-engine'),planner=createPlannerService({engine,bin:process.env.PLANNER_GODOT,root:path.join(root,'outputs/攻略站'),runtime:temp});

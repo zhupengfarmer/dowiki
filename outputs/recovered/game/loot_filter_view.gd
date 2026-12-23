@@ -449,7 +449,7 @@ class Editor extends Control:
 		z_index = 5
 		for k in 2:
 			var le: = LineEdit.new()
-			le.max_length = 4
+			le.max_length = 5
 			le.alignment = HORIZONTAL_ALIGNMENT_CENTER
 			le.visible = false
 			le.add_theme_font_size_override("font_size", 13)

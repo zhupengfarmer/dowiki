@@ -4,7 +4,7 @@
 
 - 代码仓库：[zhupengfarmer/dowiki](https://github.com/zhupengfarmer/dowiki)
 - 网站：[do.baizhigame.cn](https://do.baizhigame.cn/) · [dungekon.baizhigame.cn](https://dungekon.baizhigame.cn/)
-- 当前代码 **v1.24.0**，游戏资料 **0.53.181**；线上版本以部署记录为准。2026-12-20 将已有项目迁入 Git，迁移本身未改变线上版本。
+- 当前代码 **v1.25.0**，游戏资料 **0.53.182**；线上版本以部署记录为准。2026-12-20 将已有项目迁入 Git，迁移本身未改变线上版本。
 
 ## 运行
 
@@ -44,7 +44,7 @@ npm run package
 npm run test:package
 ```
 
-`npm test` 检查中英文 HTML 资源引用、JavaScript 语法、版本一致性、可疑私密文件和服务接口。`npm run test:engine` 验证当前版本的 29 组原生案例和完整接口结果，需要 Godot。`npm run package` 从当前 Git 快照生成完整部署包，重建压缩资源，不依赖旧的增量包；运行时另行安装。`npm run test:package` 解包后核验文件哈希、服务和全部配装向量，需要设置 `PLANNER_GODOT`。
+`npm test` 检查中英文 HTML 资源引用、JavaScript 语法、版本一致性、可疑私密文件和服务接口。`npm run test:engine` 验证当前版本的 33 组原生案例和完整接口结果，需要 Godot。`npm run package` 从当前 Git 快照生成完整部署包，重建压缩资源，不依赖旧的增量包；运行时另行安装。`npm run test:package` 解包后核验文件哈希、服务和全部配装向量，需要设置 `PLANNER_GODOT`。
 
 ## 目录
 
