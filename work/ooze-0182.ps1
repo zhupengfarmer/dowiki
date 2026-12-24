@@ -1,5 +1,5 @@
 param(
-    [ValidateSet('waist','variants','life','check')][string]$Mode = 'waist',
+    [ValidateSet('waist','variants','life','check','stars')][string]$Mode = 'waist',
     [string]$Godot = $env:PLANNER_GODOT
 )
 $ErrorActionPreference = 'Stop'
@@ -25,7 +25,7 @@ try {
     $lines = Get-Content -Encoding UTF8 -LiteralPath "$logs/$Mode.log"
     if ($lines -match 'SCRIPT ERROR|ERROR:') { throw "Check $logs/$Mode.log" }
     $runs = @($lines | Where-Object { $_.StartsWith('{') } | ConvertFrom-Json)
-    $expected = @{waist=216; variants=48; life=72; check=96}
+    $expected = @{waist=216; variants=48; life=72; check=96; stars=72}
     if ($runs.Count -ne $expected[$Mode]) { throw "Incomplete run: $($runs.Count) rows" }
     $runs | Group-Object id,skill,n | ForEach-Object {
         $pass = @($_.Group | Where-Object phase -eq 'done')

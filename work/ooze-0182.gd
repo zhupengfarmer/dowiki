@@ -2,13 +2,41 @@ extends SceneTree
 const cls="elementalist"
 var cfg={}
 
+# Each row encodes left, middle and right ranks. Last value is the special index.
+const BOARDS={
+	"conqueror":["323 010 223 000 320 010 021",2],
+	"titan_ironhide":["120 013 020 300 120",2],
+	"conqueror_warcaller":["320 300 003 011 020",1],
+	"huntress_deadeye":["320 300 002 003 020",1],
+	"sage_runebinder":["003 003 120 310 002",0],
+	"artificer_tinker":["023 300 300 010 003",0]
+}
+
+func allocate(s,boards):
+	for slot in boards.size():
+		var board=boards[slot]
+		var err=s.set_star_slot(slot,board)
+		assert(err=="",str([board,err]))
+		var rows=BOARDS[board][0].split(" ")
+		for row in rows.size():
+			for col in 3:
+				var id="st_%s_%d_%d"%[board,row,col]
+				for rank in int(rows[row][col]):
+					assert(s.skill_error(id)=="",str([id,s.skill_error(id)]))
+					s.st.hero.sk[id]=rank+1
+		var special="sp_%s_%d"%[board,BOARDS[board][1]]
+		assert(s.skill_error(special)=="",special)
+		s.st.hero.sk[special]=1
+	assert(s.skill_points_free()==0)
+
 func fresh(n:int,seednum:int,sid:String):
 	var s=Sim.new(Sim.new_state(seednum,cls))
 	var h=s.st.hero
 	h.lvl=70
 	h.equip={}
 	h.sk={}
-	h.stars=[]
+	h.stars=["","","",""]
+	if cfg.has("boards"):allocate(s,cfg.boards)
 	h.asc=cfg.asc
 	h.an=[]
 	for num in cfg.nodes:
@@ -145,7 +173,17 @@ func _initialize():
 		cfg.seed=241
 		cfg.reps=24
 		cfg.cases=cfg.cases.filter(func(v):return v.id in ["CA","GCA","CW","GW"])
-	if args[0] in ["life","check"]:
+	if args[0]=="stars":
+		var cases=[]
+		for item in cfg.cases:
+			if item.id not in ["CW","CA"]:continue
+			var options=["conqueror_warcaller"] if item.id=="CW" else ["sage_runebinder","artificer_tinker"]
+			for board in options:
+				cases.append(item.merged({"id":item.id+":"+board,"boards":["conqueror","titan_ironhide",board,"huntress_deadeye"]},true))
+		cfg.cases=cases
+		cfg.seed=241
+		cfg.reps=24
+	if args[0] in ["life","check","stars"]:
 		cfg.floors=[12000]
 		cfg.cube="hhpphhpph ddddddddp hhpphhpph phhpphhpp xxmmavceb hhpphhppz"
 	var base=cfg.duplicate(true)
