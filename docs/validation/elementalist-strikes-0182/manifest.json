@@ -1,4 +1,5 @@
 {
+  "hashEncoding": "UTF-8 with CRLF normalized to LF",
   "dataSha256": "9140a33cfd8eb53ff86d13041a44cdf224dab2c69ab17ba4f6f08ff1c61cf92e",
   "sources": {
     "work/strike-0182.gd": "48e09ce829a3bcbd2311a8716ca208943cc437827f0b4aebb6829624072052d8",

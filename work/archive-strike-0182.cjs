@@ -38,6 +38,6 @@ for(const table of [native.kon,native.uniques,native.divine,native.boards,native
 const sum={screenCases:768,skillVariants:19,weaponPairs:36,equivalentWeaponComparisons:equivalentWeapons,fullNativeRuns:names.filter(n=>!n.startsWith('dummy')).reduce((s,n)=>s+results[n].length,0),sling:stats(sling),arc:stats(arc),routes:stats(results.routes),zeroCdrIdentical:6};
 const archive={game:'0.53.182',date:'2026-12-25',provenance:JSON.parse(fs.readFileSync(path.join(dir,'provenance.json'),'utf8')),scope:'Unmodified original Sim rules; generated theoretical equipment and isolated independent floors. No player save, cube, paragon or online play. Dummy diagnostics are not clears.',summary:sum,experiments,results,build,namesZh};
 fs.writeFileSync(path.join(out,'data.json'),JSON.stringify(archive,null,2));
-const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({dataSha256:sha(path.join(out,'data.json')),sources:Object.fromEntries(['work/strike-0182.gd','work/strike-dump-0182.gd','work/prepare-strike-0182.cjs','work/run-strike-0182.ps1'].map(f=>[f,sha(path.join(root,f))])),summary:sum},null,2));
+const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f,'utf8').replaceAll(String.fromCharCode(13,10),String.fromCharCode(10))).digest('hex');
+fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({hashEncoding:'UTF-8 with CRLF normalized to LF',dataSha256:sha(path.join(out,'data.json')),sources:Object.fromEntries(['work/strike-0182.gd','work/strike-dump-0182.gd','work/prepare-strike-0182.cjs','work/run-strike-0182.ps1'].map(f=>[f,sha(path.join(root,f))])),summary:sum},null,2));
 console.log(JSON.stringify(sum));

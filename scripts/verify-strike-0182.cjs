@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const root=require('./env.cjs').setup(),dir=path.join(root,'docs/validation/elementalist-strikes-0182');
 const a=require('../docs/validation/elementalist-strikes-0182/data.json'),m=require('../docs/validation/elementalist-strikes-0182/manifest.json');
-const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f,'utf8').replaceAll(String.fromCharCode(13,10),String.fromCharCode(10))).digest('hex');
 assert.equal(sha(path.join(dir,'data.json')),m.dataSha256);
 for(const[f,h]of Object.entries(m.sources))assert.equal(sha(path.join(root,f)),h,f);
 for(const[name,r]of Object.entries(a.results)){
@@ -10,7 +10,7 @@ for(const[name,r]of Object.entries(a.results)){
  assert.equal(r.length,planned,name);
  const expected=new Set();
  for(const v of c.cases)for(const skill of v.skills)for(const n of c.floors)for(let i=0;i<c.reps;i++)expected.add([v.id,skill,n,c.seed+i].join('|'));
- if(!name.startsWith('dummy'))for(const x of r){assert(expected.delete([x.id,x.skill,x.n,x.seed].join('|')),name);assert(x.speed_min>=100000,name);} 
+ if(!name.startsWith('dummy'))for(const x of r){assert(expected.delete([x.id,x.skill,x.n,x.seed].join('|')),name);assert(x.speed_min>=100000,name);}
  if(!name.startsWith('dummy'))assert.equal(expected.size,0);
 }
 const screen=['dummy0','dummy1','dummy2'].flatMap(n=>a.results[n]);
