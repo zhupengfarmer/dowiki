@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-25",
+  "repositoryChecks": {
+    "passed": true,
+    "siteVersion": "1.25.0",
+    "gameVersion": "0.53.182",
+    "trackedCandidates": 13185,
+    "htmlPages": 8150,
+    "htmlReferences": 74101,
+    "javascriptFiles": 1386,
+    "credentialFindings": 0
+  },
+  "serviceChecks": 26,
+  "engine": {
+    "passed": true,
+    "vectors": [
+      {
+        "name": "legacy-level-default",
+        "passed": true
+      },
+      {
+        "name": "explicit-il-700",
+        "passed": true
+      },
+      {
+        "name": "uberforged-no-stat-multiplier",
+        "passed": true
+      },
+      {
+        "name": "il-7600",
+        "passed": true
+      },
+      {
+        "name": "uber-rare-seven-affixes",
+        "passed": true
+      },
+      {
+        "name": "bound-rule",
+        "passed": true
+      },
+      {
+        "name": "fixed-rule",
+        "passed": true
+      },
+      {
+        "name": "duplicate-fixed-and-bound-rule",
+        "passed": true
+      },
+      {
+        "name": "independent-fixed-and-bound-rules",
+        "passed": true
+      },
+      {
+        "name": "worn-charm",
+        "passed": true
+      },
+      {
+        "name": "fixed-charm",
+        "passed": true
+      },
+      {
+        "name": "duplicate-fixed-and-worn-charm",
+        "passed": true
+      },
+      {
+        "name": "sigil-mods-bound",
+        "passed": true
+      },
+      {
+        "name": "sigil-mods-fixed",
+        "passed": true
+      },
+      {
+        "name": "sigil-mods-stacked",
+        "passed": true
+      },
+      {
+        "name": "cube-charm",
+        "passed": true
+      },
+      {
+        "name": "duplicate-cube-fixed-worn-charm",
+        "passed": true
+      },
+      {
+        "name": "hound-0",
+        "passed": true
+      },
+      {
+        "name": "hound-1",
+        "passed": true
+      },
+      {
+        "name": "hound-4000",
+        "passed": true
+      },
+      {
+        "name": "hound-4001",
+        "passed": true
+      },
+      {
+        "name": "hound-6000",
+        "passed": true
+      },
+      {
+        "name": "hound-6001",
+        "passed": true
+      },
+      {
+        "name": "hound-12000",
+        "passed": true
+      },
+      {
+        "name": "control-0",
+        "passed": true
+      },
+      {
+        "name": "control-1",
+        "passed": true
+      },
+      {
+        "name": "control-4000",
+        "passed": true
+      },
+      {
+        "name": "control-4001",
+        "passed": true
+      },
+      {
+        "name": "control-6000",
+        "passed": true
+      },
+      {
+        "name": "control-6001",
+        "passed": true
+      },
+      {
+        "name": "control-12000",
+        "passed": true
+      },
+      {
+        "name": "range-0",
+        "passed": true
+      },
+      {
+        "name": "range-2",
+        "passed": true
+      }
+    ]
+  },
+  "archiveEntryReplay": {
+    "experiment": "cdrzero",
+    "runs": 6,
+    "identical": true
+  },
+  "cleanup": {
+    "draftFilesRemoved": 10,
+    "fixture": "work/tests/strike-0182",
+    "fileCount": 66,
+    "bytes": 5752715,
+    "reparsePoints": 0,
+    "processesRunning": 0,
+    "removed": false,
+    "reason": "Automatic approval rejected deletion: blocked by policy"
+  }
+}

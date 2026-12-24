@@ -1,0 +1,44 @@
+{
+  "dataSha256": "9140a33cfd8eb53ff86d13041a44cdf224dab2c69ab17ba4f6f08ff1c61cf92e",
+  "sources": {
+    "work/strike-0182.gd": "48e09ce829a3bcbd2311a8716ca208943cc437827f0b4aebb6829624072052d8",
+    "work/strike-dump-0182.gd": "9411ba70fbafd86568191d2bcf715120c2ec9a134e6bcf80cc6921161e03202f",
+    "work/prepare-strike-0182.cjs": "b0549c394493f4a0c65bf869038dae1b8fcba09bc12f86a1b26b3cf515e90953",
+    "work/run-strike-0182.ps1": "70487d1e65a94e7410ff3538ae6bb15184b20d8d7a797cb42917e8401933dd11"
+  },
+  "summary": {
+    "screenCases": 768,
+    "skillVariants": 19,
+    "weaponPairs": 36,
+    "equivalentWeaponComparisons": 360,
+    "fullNativeRuns": 98,
+    "sling": {
+      "runs": 24,
+      "passed": 24,
+      "meanSeconds": 194.12083333333337,
+      "minSeconds": 162.8,
+      "maxSeconds": 270.1,
+      "lowestHpFraction": 0.044,
+      "lowestSpeed": 129600
+    },
+    "arc": {
+      "runs": 12,
+      "passed": 12,
+      "meanSeconds": 286.7,
+      "minSeconds": 245.2,
+      "maxSeconds": 391.1,
+      "lowestHpFraction": 0.16,
+      "lowestSpeed": 129600
+    },
+    "routes": {
+      "runs": 12,
+      "passed": 12,
+      "meanSeconds": 190.44166666666663,
+      "minSeconds": 119.1,
+      "maxSeconds": 281.5,
+      "lowestHpFraction": 0.189,
+      "lowestSpeed": 129600
+    },
+    "zeroCdrIdentical": 6
+  }
+}
