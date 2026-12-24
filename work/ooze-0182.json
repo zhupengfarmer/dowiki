@@ -1,0 +1,67 @@
+{
+  "cube": "fffffffff ddddddddf fffffffff fffffffff xxmmavceb hhpphhppz",
+  "sec": ["s q r", "s q b", "s q b", "s q r", "s q r", "s q r", "s q r", "s q j", "s q t", "s q t", "s q o"],
+  "rows": ["m e c v", "h p m d", "h p m e", "h p m e", "h p m a", "h p a e", "h p c v", "h p c v", "h p c v", "h p c v", "h p x v"],
+  "pg": {
+    "crit": 600,
+    "critdmg": 275,
+    "cdr": 50,
+    "loh": 25,
+    "regen": 50
+  },
+  "ticks": 5000,
+  "vary": true,
+  "reps": 12,
+  "skills": ["el_wisps"],
+  "seed": 141,
+  "offset": 0,
+  "asc": "thunderborn",
+  "nodes": [
+    1,
+    3,
+    4,
+    6,
+    8
+  ],
+  "charms": ["warding", "aegis", "ascension", "opening", "echoes", "colossus"],
+  "tier": 3,
+  "cases": [
+    {
+      "id": "GW",
+      "sig": ["p_el_tune", "pk_untouched", "pk_bulwark_spaulders", "pk_spellproof_mail", "pk_fencers_gloves", "pk_girdle_of_the_giant", "pk_pilgrims_breeches", "m_harbingers_tread", "pk_pendant_of_echoes", "pk_loaded_die", "pk_high_roller"],
+      "uf": ["", "", "s:pk_second_skin", "s:l_wardens_plate", "", "", "", "", "", "", ""]
+    },
+    {
+      "id": "CA",
+      "sig": ["p_el_tune", "pk_untouched", "pk_bulwark_spaulders", "pk_spellproof_mail", "pk_fencers_gloves", "pk_censer_belt", "pk_second_swing", "m_harbingers_tread", "pk_pendant_of_echoes", "pk_loaded_die", "pk_high_roller"],
+      "uf": ["", "", "s:pk_second_skin", "s:l_wardens_plate", "", "", "", "", "", "", ""]
+    },
+    {
+      "id": "CW",
+      "sig": ["p_el_tune", "pk_untouched", "pk_bulwark_spaulders", "pk_spellproof_mail", "pk_fencers_gloves", "pk_censer_belt", "pk_pilgrims_breeches", "m_harbingers_tread", "pk_pendant_of_echoes", "pk_loaded_die", "pk_high_roller"],
+      "uf": ["", "", "s:pk_second_skin", "s:l_wardens_plate", "", "", "", "", "", "", ""]
+    },
+    {
+      "id": "GCA",
+      "sig": ["p_el_tune", "pk_untouched", "pk_bulwark_spaulders", "pk_spellproof_mail", "pk_fencers_gloves", "pk_censer_belt", "pk_second_swing", "m_harbingers_tread", "pk_pendant_of_echoes", "pk_loaded_die", "pk_high_roller"],
+      "uf": ["", "", "s:pk_second_skin", "s:l_wardens_plate", "", "s:pk_girdle_of_the_giant", "", "", "", "", ""]
+    },
+    {
+      "id": "GCW",
+      "sig": ["p_el_tune", "pk_untouched", "pk_bulwark_spaulders", "pk_spellproof_mail", "pk_fencers_gloves", "pk_censer_belt", "pk_pilgrims_breeches", "m_harbingers_tread", "pk_pendant_of_echoes", "pk_loaded_die", "pk_high_roller"],
+      "uf": ["", "", "s:pk_second_skin", "s:l_wardens_plate", "", "s:pk_girdle_of_the_giant", "", "", "", "", ""]
+    },
+    {
+      "id": "CAW",
+      "sig": ["p_el_tune", "pk_untouched", "pk_bulwark_spaulders", "pk_spellproof_mail", "pk_fencers_gloves", "pk_censer_belt", "pk_second_swing", "m_harbingers_tread", "pk_pendant_of_echoes", "pk_loaded_die", "pk_high_roller"],
+      "uf": ["", "", "s:pk_second_skin", "s:l_wardens_plate", "", "", "s:pk_pilgrims_breeches", "", "", "", ""]
+    }
+  ],
+  "panel": true,
+  "bl": ["u_summons", "u_eternity", "phoenix", "winter"],
+  "floors": [
+    11975,
+    11998,
+    12000
+  ]
+}
