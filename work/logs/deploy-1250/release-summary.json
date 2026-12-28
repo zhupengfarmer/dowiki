@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "siteVersion": "1.25.0",
+  "gameVersion": "0.53.182",
+  "sourceCommit": "2d2df9a765c553562047b1a9d1fdd6ac8a14575d",
+  "archiveSha256": "4286ff864930bb436ed016bfd57673c807ea414c8677870cf3c43dd7b8843e02",
+  "releaseDirectory": "/opt/dungekon-wiki/releases/v1.25.0",
+  "backupDirectory": "/opt/dungekon-wiki/backups/v1.25.0-20261228T095556Z",
+  "domains": ["dungekon.baizhigame.cn", "do.baizhigame.cn"],
+  "packageFilesVerified": 13358,
+  "linuxEngineVectors": 33,
+  "productionEngineVectors": 3,
+  "httpsRoutes": 28,
+  "desktopBrowserChecks": 36,
+  "preservedPrivateRows": 48,
+  "statisticsKeyPreserved": true,
+  "queueService": "inactive/disabled",
+  "localBrowserCacheCleanup": "blocked by automatic approval review; retained without retry",
+  "remoteTemporaryFilesRemoved": true
+}

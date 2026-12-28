@@ -1,0 +1,249 @@
+{
+  "pass": true,
+  "siteVersion": "1.25.0",
+  "gameVersion": "0.53.182",
+  "checks": 36,
+  "results": [
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "floor": 6000,
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "floor": 6001,
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "floor": 12000,
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "route": "guide/systems/version-0182",
+      "title": "0.53.182：深渊 6001–12000 层与破盾",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "route": "guide/systems/combat",
+      "title": "伤害与战斗机制",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "route": "world/uber",
+      "title": "至尊地图",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "route": "planner/",
+      "title": "配装模拟器",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "route": "updates/",
+      "title": "更新记录",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "",
+      "plannerLayer": 12000,
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "floor": 6000,
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "floor": 6001,
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "floor": 12000,
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "route": "guide/systems/version-0182",
+      "title": "0.53.182: the Abyss, stages 6001–12000 and shields",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "route": "guide/systems/combat",
+      "title": "Damage & combat",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "route": "world/uber",
+      "title": "Uber maps",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "route": "planner/",
+      "title": "Build planner",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "route": "updates/",
+      "title": "Update history",
+      "pass": true
+    },
+    {
+      "host": "dungekon.baizhigame.cn",
+      "locale": "en/",
+      "plannerLayer": 12000,
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "floor": 6000,
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "floor": 6001,
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "floor": 12000,
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "route": "guide/systems/version-0182",
+      "title": "0.53.182：深渊 6001–12000 层与破盾",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "route": "guide/systems/combat",
+      "title": "伤害与战斗机制",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "route": "world/uber",
+      "title": "至尊地图",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "route": "planner/",
+      "title": "配装模拟器",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "route": "updates/",
+      "title": "更新记录",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "",
+      "plannerLayer": 12000,
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "floor": 6000,
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "floor": 6001,
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "floor": 12000,
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "route": "guide/systems/version-0182",
+      "title": "0.53.182: the Abyss, stages 6001–12000 and shields",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "route": "guide/systems/combat",
+      "title": "Damage & combat",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "route": "world/uber",
+      "title": "Uber maps",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "route": "planner/",
+      "title": "Build planner",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "route": "updates/",
+      "title": "Update history",
+      "pass": true
+    },
+    {
+      "host": "do.baizhigame.cn",
+      "locale": "en/",
+      "plannerLayer": 12000,
+      "pass": true
+    }
+  ],
+  "events": {
+    "exceptions": [],
+    "network": [],
+    "console": []
+  }
+}

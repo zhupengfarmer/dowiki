@@ -38,6 +38,10 @@ Thumbs.db
 /work/downloads/*
 !/work/downloads/planner/
 /work/logs/*
+!/work/logs/deploy-1250/
+/work/logs/deploy-1250/*
+!/work/logs/deploy-1250/browser-validation.json
+!/work/logs/deploy-1250/release-summary.json
 !/work/logs/game-update-current/
 /work/logs/game-update-current/*
 !/work/logs/game-update-current/source-provenance.json

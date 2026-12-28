@@ -4,7 +4,7 @@
 
 - 代码仓库：[zhupengfarmer/dowiki](https://github.com/zhupengfarmer/dowiki)
 - 网站：[do.baizhigame.cn](https://do.baizhigame.cn/) · [dungekon.baizhigame.cn](https://dungekon.baizhigame.cn/)
-- 当前代码 **v1.25.0**，游戏资料 **0.53.182**；线上版本以部署记录为准。2026-12-20 将已有项目迁入 Git，迁移本身未改变线上版本。
+- 当前代码与线上站点 **v1.25.0**，游戏资料 **0.53.182**；[上线与回归记录](docs/maintenance/2026-12-28-release-1250.md)。2026-12-20 将已有项目迁入 Git，迁移本身未改变线上版本。
 - [以太软泥冲 12000 层：双终极护符、腰裤与魔方](outputs/以太软泥12000层构筑-0.53.182.md) · [离线模拟记录](docs/maintenance/2026-12-24-ooze-0182.md)
 - [元素师打击流冲 12000 层：无魔方、无巅峰](outputs/元素师打击流12000层-0.53.182.md) · [测试记录](docs/maintenance/2026-12-25-elementalist-strikes.md)
 
